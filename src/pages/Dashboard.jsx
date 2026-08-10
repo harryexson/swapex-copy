@@ -57,6 +57,9 @@ import ElevatedHeroCarCard from "../components/dashboard/ElevatedHeroCarCard";
 import WishlistCard from "../components/dashboard/WishlistCard";
 import SortAndFilterDrawer from "../components/dashboard/SortAndFilterDrawer";
 import MobileElevatedNav from "../components/dashboard/MobileElevatedNav";
+import FloatingHeroFilterBar from "../components/dashboard/FloatingHeroFilterBar";
+import VehicleHistoryReportModal from "../components/vehicle/VehicleHistoryReportModal";
+import { seedAllTestData } from "@/services/seedDataService";
 
 // Curated Showcase Hero Vehicles for Elevated Mobile & Web Screen 1 style
 const HERO_SHOWCASE_VEHICLES = [
@@ -160,6 +163,7 @@ export default function Dashboard() {
   const [searchKeyword, setSearchKeyword] = useState("");
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [activeViewMode, setActiveViewMode] = useState("catalog"); // 'catalog', 'wishlist', 'hero'
+  const [reportVehicle, setReportVehicle] = useState(null);
 
   const [savedFavorites, setSavedFavorites] = useState(() => {
     try {
@@ -463,7 +467,55 @@ export default function Dashboard() {
           })}
         </div>
 
-        {/* ─── 4. DREAM SEARCH BAR & MARKETPLACE CHANNELS ─── */}
+        {/* ─── 4. FLOATING HERO FILTER BAR (Attached Image 2 Inspiration) ─── */}
+        <FloatingHeroFilterBar
+          onFilterSubmit={({ tab, vehicleType, location, targetMakeModel }) => {
+            if (tab) setActiveMarketplaceChannel(tab);
+            if (location) setCurrentLocation(location);
+            if (targetMakeModel) setSearchKeyword(targetMakeModel.split(',')[0]);
+          }}
+        />
+
+        {/* ─── QUICK ESCROW APPOINTMENT & TEST SEED BAR ─── */}
+        <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[28px] p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-lg">
+              🛡️
+            </div>
+            <div>
+              <h4 className="text-sm sm:text-base font-extrabold text-white">
+                Book Safe Escrow & 150-Point Parity Inspection
+              </h4>
+              <p className="text-xs text-slate-300">
+                Lock verified appointments with certified inspectors, title parity guarantee & Stripe Escrow.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={async () => {
+                const res = await seedAllTestData();
+                alert(`Test data seeded successfully! Created ${res.vehiclesCreated} vehicles.`);
+                window.location.reload();
+              }}
+              className="rounded-full bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700 text-xs font-bold px-4 py-5"
+            >
+              ⚡ Seed Test Data
+            </Button>
+
+            <Link to={createPageUrl("AppointmentBooking")}>
+              <Button className="rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs px-5 py-5 shadow-md">
+                <span>Book Appointment</span>
+                <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+
+        {/* ─── 5. DREAM SEARCH BAR & MARKETPLACE CHANNELS ─── */}
         <DreamSearchPill
           activeMarketplace={activeMarketplaceChannel}
           onMarketplaceChange={setActiveMarketplaceChannel}
@@ -474,7 +526,7 @@ export default function Dashboard() {
           }}
         />
 
-        {/* ─── 5. HERO CARDS SECTION (Screen 1 Inspiration Style) ─── */}
+        {/* ─── 6. HERO CARDS SECTION (Screen 1 Inspiration Style) ─── */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
@@ -621,6 +673,13 @@ export default function Dashboard() {
           if (sb) setSortBy(sb === "Price High" ? "price_desc" : sb === "Price Low" ? "price_asc" : "best_match");
           if (maxPrice) setFilters(prev => ({ ...prev, maxPrice }));
         }}
+      />
+
+      {/* ─── VEHICLE HISTORY REPORT MODAL ─── */}
+      <VehicleHistoryReportModal
+        isOpen={!!reportVehicle}
+        onClose={() => setReportVehicle(null)}
+        vehicle={reportVehicle}
       />
 
       {/* ─── 11. FLOATING ISLAND NAVIGATION DOCK (Mobile Screen 1 & 3 Style) ─── */}

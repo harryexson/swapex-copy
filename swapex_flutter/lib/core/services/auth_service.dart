@@ -100,6 +100,6 @@ final currentUserProvider = FutureProvider<AppUser?>((ref) async {
       return ref.read(authServiceProvider).getCurrentUser();
     },
     loading: () => null,
-    error: (_, __) => null,
+    error: (err, stack) => null,
   );
 });

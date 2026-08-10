@@ -21,6 +21,7 @@ import '../../features/compare/compare_vehicles_screen.dart';
 import '../../features/financing/financing_tools_screen.dart';
 import '../../features/saved_searches/saved_searches_screen.dart';
 import '../../features/notifications/notification_settings_screen.dart';
+import '../../features/escrow/appointment_booking_screen.dart';
 import '../../features/admin/admin_dashboard_screen.dart';
 import '../../features/admin/admin_users_screen.dart';
 import '../../features/admin/admin_vehicles_screen.dart';
@@ -135,6 +136,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/saved-searches',
             builder: (context, state) => const SavedSearchesScreen(),
+          ),
+          GoRoute(
+            path: '/appointment-booking',
+            builder: (context, state) => const AppointmentBookingScreen(),
           ),
           GoRoute(
             path: '/notification-settings',

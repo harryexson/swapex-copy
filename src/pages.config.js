@@ -39,6 +39,7 @@ import AllMyListings from './pages/AllMyListings';
 import Home from './pages/Home';
 import AdminVehicleManagement from './pages/AdminVehicleManagement';
 import FinancingTools from './pages/FinancingTools';
+import AppointmentBooking from './pages/AppointmentBooking';
 import __Layout from './Layout.jsx';
 
 
@@ -84,6 +85,7 @@ export const PAGES = {
     "Home": Home,
     "AdminVehicleManagement": AdminVehicleManagement,
     "FinancingTools": FinancingTools,
+    "AppointmentBooking": AppointmentBooking,
 }
 
 export const pagesConfig = {
