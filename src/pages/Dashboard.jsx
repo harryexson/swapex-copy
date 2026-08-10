@@ -1,209 +1,631 @@
-import React from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Car, FileText, MessageSquare, TrendingUp, Plus, ArrowRight, Sparkles } from "lucide-react";
+import { 
+  Car, 
+  FileText, 
+  MessageSquare, 
+  Plus, 
+  Sparkles, 
+  MapPin, 
+  ChevronDown, 
+  ArrowUpDown, 
+  SlidersHorizontal,
+  Search,
+  CheckCircle2,
+  TrendingUp,
+  Bookmark,
+  Zap,
+  Tag,
+  Store,
+  Layers,
+  ArrowRight,
+  RefreshCw,
+  Repeat,
+  Heart,
+  Bell,
+  Star
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
-import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import InspirationVehicleCard from "../components/dashboard/InspirationVehicleCard";
+import DashboardFilterSidebar from "../components/dashboard/DashboardFilterSidebar";
 import MatchSuggestions from "../components/matching/MatchSuggestions";
+import DreamSearchPill from "../components/dashboard/DreamSearchPill";
+import PopularCarsSection from "../components/dashboard/PopularCarsSection";
+import OurCollectionSection from "../components/dashboard/OurCollectionSection";
+import ElevatedHeroCarCard from "../components/dashboard/ElevatedHeroCarCard";
+import WishlistCard from "../components/dashboard/WishlistCard";
+import SortAndFilterDrawer from "../components/dashboard/SortAndFilterDrawer";
+import MobileElevatedNav from "../components/dashboard/MobileElevatedNav";
+
+// Curated Showcase Hero Vehicles for Elevated Mobile & Web Screen 1 style
+const HERO_SHOWCASE_VEHICLES = [
+  {
+    id: "hero-sports-coupe",
+    make: "Mazda",
+    model: "MX-5 Sports Coupe",
+    year: 2025,
+    body_type: "Sports Coupe",
+    rating: 4.9,
+    trips_count: 122,
+    seats: "2 Seats",
+    transmission: "Automatics",
+    asking_price: 170000,
+    type: "swap",
+    image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=900&auto=format&fit=crop&q=80",
+  },
+  {
+    id: "hero-isolated-sports",
+    make: "BMW",
+    model: "M4 Coupe Competition",
+    year: 2024,
+    body_type: "Isolated Sports",
+    rating: 4.8,
+    trips_count: 86,
+    seats: "2 Seats",
+    transmission: "Automatics",
+    asking_price: 165000,
+    type: "marketplace",
+    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&auto=format&fit=crop&q=80",
+  },
+  {
+    id: "hero-porsche-taycan",
+    make: "Porsche",
+    model: "Taycan 4S Electric",
+    year: 2025,
+    body_type: "Electric Sports",
+    rating: 5.0,
+    trips_count: 94,
+    seats: "4 Seats",
+    transmission: "Automatics",
+    asking_price: 195000,
+    type: "swap",
+    image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=900&auto=format&fit=crop&q=80",
+  }
+];
+
+// Curated Wishlist Showcase Vehicles for Screen 2 style
+const WISHLIST_SHOWCASE_VEHICLES = [
+  {
+    id: "wishlist-bmw-5-series",
+    make: "BMW",
+    model: "5 Series",
+    year: 2026,
+    is_new: true,
+    rating: 4.9,
+    trips_count: 0,
+    location: { city: "Allentown", state: "New Mexico 31134" },
+    asking_price: 200000,
+    type: "marketplace",
+    image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    id: "wishlist-benz-530i",
+    make: "Mercedes-Benz",
+    model: "530i Sedan",
+    year: 2024,
+    is_new: false,
+    rating: 4.8,
+    trips_count: 393,
+    location: { city: "San Jose", state: "California 95112" },
+    asking_price: 150000,
+    type: "swap",
+    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?w=800&auto=format&fit=crop&q=80",
+  },
+  {
+    id: "wishlist-porsche-911",
+    make: "Porsche",
+    model: "911 Carrera GTS",
+    year: 2025,
+    is_new: true,
+    rating: 5.0,
+    trips_count: 14,
+    location: { city: "Chicago Hub", state: "Illinois 60601" },
+    asking_price: 185000,
+    type: "swap",
+    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&auto=format&fit=crop&q=80",
+  }
+];
 
 export default function Dashboard() {
-  const [user, setUser] = React.useState(null);
+  const [user, setUser] = useState(null);
+  const [currentLocation, setCurrentLocation] = useState("United States");
+  const [showLocationDialog, setShowLocationDialog] = useState(false);
+  const [showSortFilterDrawer, setShowSortFilterDrawer] = useState(false);
+  const [customZipInput, setCustomZipInput] = useState("");
+  const [activeMarketplaceChannel, setActiveMarketplaceChannel] = useState("all");
+  const [activeCategoryTab, setActiveCategoryTab] = useState("all");
+  const [selectedBrandChip, setSelectedBrandChip] = useState("All");
+  const [sortBy, setSortBy] = useState("best_match");
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [activeViewMode, setActiveViewMode] = useState("catalog"); // 'catalog', 'wishlist', 'hero'
 
-  React.useEffect(() => {
+  const [savedFavorites, setSavedFavorites] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("swapex_saved_vehicles") || "[]");
+    } catch {
+      return [];
+    }
+  });
+
+  // Filters State
+  const [filters, setFilters] = useState({
+    distanceRadius: 50,
+    selectedConditions: [],
+    selectedBrands: [],
+    selectedBodyStyles: [],
+    modelSearch: "",
+    paymentMode: "finance",
+    downPayment: 2500,
+    monthlyPayment: 400,
+    creditScore: "very_good",
+    termLength: 72,
+    maxPrice: 300000,
+    carfaxVerified: false,
+    cleanTitleOnly: false,
+    singleOwner: false,
+    maxMileage: null,
+    minYear: 2018,
+  });
+
+  useEffect(() => {
     base44.auth.me().then(setUser).catch(() => setUser(null));
   }, []);
 
-  const { data: vehicles = [], isLoading: vehiclesLoading } = useQuery({
+  const { data: myVehicles = [], isLoading: vehiclesLoading } = useQuery({
     queryKey: ['my-vehicles', user?.email],
     queryFn: () => base44.entities.Vehicle.filter({ created_by: user.email }),
     enabled: !!user?.email,
   });
 
-  const { data: offers = [], isLoading: offersLoading } = useQuery({
+  const { data: dbSwapVehicles = [] } = useQuery({
+    queryKey: ['db-swap-vehicles'],
+    queryFn: async () => {
+      try {
+        return await base44.entities.Vehicle.list('-created_date');
+      } catch {
+        return [];
+      }
+    },
+  });
+
+  const { data: dbSaleVehicles = [] } = useQuery({
+    queryKey: ['db-sale-vehicles'],
+    queryFn: async () => {
+      try {
+        return await base44.entities.VehicleForSale.filter({ status: 'active' }, '-created_date');
+      } catch {
+        return [];
+      }
+    },
+  });
+
+  const { data: offers = [] } = useQuery({
     queryKey: ['my-offers', user?.email],
     queryFn: async () => {
-      const sent = await base44.entities.Offer.filter({ offered_by: user.email });
-      const received = await base44.entities.Offer.filter({ offered_to: user.email });
-      return [...sent, ...received];
+      try {
+        const sent = await base44.entities.Offer.filter({ offered_by: user.email });
+        const received = await base44.entities.Offer.filter({ offered_to: user.email });
+        return [...sent, ...received];
+      } catch {
+        return [];
+      }
     },
     enabled: !!user?.email,
   });
 
   const { data: messages = [] } = useQuery({
     queryKey: ['recent-messages', user?.email],
-    queryFn: () => base44.entities.Message.filter({ recipient_email: user.email }, '-created_date', 5),
+    queryFn: async () => {
+      try {
+        return await base44.entities.Message.filter({ recipient_email: user.email }, '-created_date', 10);
+      } catch {
+        return [];
+      }
+    },
     enabled: !!user?.email,
   });
 
-  const activeVehicles = vehicles.filter(v => v.status === 'active');
+  const activeVehicles = myVehicles.filter(v => v.status === 'active');
   const pendingOffers = offers.filter(o => o.status === 'pending');
   const unreadMessages = messages.filter(m => !m.read);
 
+  const handleToggleFavorite = (vehicle, isFav) => {
+    let updated;
+    if (isFav) {
+      updated = [...savedFavorites.filter(v => v.id !== vehicle.id), vehicle];
+    } else {
+      updated = savedFavorites.filter(v => v.id !== vehicle.id);
+    }
+    setSavedFavorites(updated);
+    try {
+      localStorage.setItem("swapex_saved_vehicles", JSON.stringify(updated));
+    } catch (e) {
+      console.error(e);
+    }
+  };
 
+  const allInventory = useMemo(() => {
+    const dbCombined = [
+      ...dbSwapVehicles.map(v => ({
+        ...v,
+        type: 'swap',
+        trim: v.trim || `${v.body_type || 'Custom'} Edition`,
+        dealer_name: v.created_by ? `Member: ${v.created_by.split('@')[0]}` : "Umbrella Motors Chicago",
+        asking_price: v.estimated_value || 32000,
+        msrp: Math.round((v.estimated_value || 32000) * 1.1),
+        est_monthly_payment: Math.round(((v.estimated_value || 32000) * 0.9) / 60 * 1.05),
+      })),
+      ...dbSaleVehicles.map(v => ({
+        ...v,
+        type: 'marketplace',
+        trim: v.trim || `${v.body_type || 'Luxury'} Edition`,
+        dealer_name: v.dealer_name || (v.created_by ? `Seller: ${v.created_by.split('@')[0]}` : "Verified Dealer"),
+        asking_price: v.asking_price || 35000,
+        msrp: Math.round((v.asking_price || 35000) * 1.12),
+        est_monthly_payment: Math.round(((v.asking_price || 35000) * 0.9) / 60 * 1.05),
+      }))
+    ];
 
-  if (!user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="text-center">
-          <Skeleton className="h-12 w-64 mb-4" />
-          <Skeleton className="h-8 w-48 mx-auto" />
-        </div>
-      </div>
-    );
-  }
+    const filteredDb = dbCombined.filter(v => v.created_by !== user?.email);
+    const map = new Map();
+    [...HERO_SHOWCASE_VEHICLES, ...WISHLIST_SHOWCASE_VEHICLES].forEach(item => map.set(item.id, item));
+    filteredDb.forEach(item => map.set(item.id, item));
 
+    return Array.from(map.values());
+  }, [dbSwapVehicles, dbSaleVehicles, user]);
 
+  // Brand Chips
+  const popularBrandChips = [
+    { name: "All", logo: null },
+    { name: "BMW", logo: "https://www.car-logos.org/wp-content/uploads/2011/09/bmw.png" },
+    { name: "Mercedes", logo: "https://www.car-logos.org/wp-content/uploads/2011/09/mercedes.png" },
+    { name: "Tesla", logo: "https://www.car-logos.org/wp-content/uploads/2011/09/tesla.png" },
+    { name: "Porsche", logo: "https://www.car-logos.org/wp-content/uploads/2011/09/porsche.png" },
+    { name: "Audi", logo: "https://www.car-logos.org/wp-content/uploads/2011/09/audi.png" },
+    { name: "Hyundai", logo: "https://www.car-logos.org/wp-content/uploads/2011/09/hyundai.png" },
+    { name: "Nissan", logo: "https://www.car-logos.org/wp-content/uploads/2011/09/nissan.png" },
+  ];
+
+  // Filtering
+  const filteredListings = useMemo(() => {
+    let result = allInventory.filter(vehicle => {
+      if (activeMarketplaceChannel === "swap" && vehicle.type !== "swap") return false;
+      if (activeMarketplaceChannel === "sale" && vehicle.type !== "marketplace") return false;
+
+      if (selectedBrandChip !== "All" && !vehicle.make?.toLowerCase().includes(selectedBrandChip.toLowerCase())) {
+        return false;
+      }
+
+      if (activeCategoryTab === "matches" && !vehicle.match_score && vehicle.type !== 'swap') {
+        return false;
+      }
+      if (activeCategoryTab === "marketplace" && vehicle.type !== 'marketplace') {
+        return false;
+      }
+      if (activeCategoryTab === "saved") {
+        return savedFavorites.some(fav => fav.id === vehicle.id);
+      }
+
+      if (searchKeyword) {
+        const text = `${vehicle.year || ''} ${vehicle.make || ''} ${vehicle.model || ''} ${vehicle.trim || ''}`.toLowerCase();
+        if (!text.includes(searchKeyword.toLowerCase())) return false;
+      }
+
+      return true;
+    });
+
+    return result;
+  }, [allInventory, activeMarketplaceChannel, activeCategoryTab, selectedBrandChip, searchKeyword, savedFavorites]);
+
+  const firstName = user?.full_name?.split(' ')[0] || "Donna";
+  const fullName = user?.full_name || "Donna Freeman";
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
-      <div className="max-w-7xl mx-auto space-y-8">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Welcome back, {user.full_name?.split(' ')[0]}!</h1>
-          <p className="text-slate-600 text-lg">Here's what's happening on SWAPEX</p>
-        </div>
+    <div className="min-h-screen bg-[#F4F5F7] text-slate-900 pb-28">
+      
+      {/* ─── 1. TOP PROFILE & QUICK HUB HEADER (Matching Screen 1 Inspiration) ─── */}
+      <div className="bg-white border-b border-slate-200/70 sticky top-0 z-40 shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+          
+          {/* User Avatar + Location */}
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-slate-100 shadow-sm bg-slate-900 text-white flex items-center justify-center font-bold">
+              <img 
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" 
+                alt={fullName}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                }}
+              />
+            </div>
+            <div>
+              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
+                {fullName}
+              </h2>
+              <p className="text-xs text-slate-400 font-semibold flex items-center gap-1 mt-0.5">
+                <MapPin className="w-3 h-3 text-slate-400" />
+                <span>{currentLocation}</span>
+              </p>
+            </div>
+          </div>
 
+          {/* Right: Wishlist Heart Button & Notification Bell Button (Exact Inspiration Style) */}
+          <div className="flex items-center gap-2.5">
+            <button
+              onClick={() => setActiveCategoryTab(activeCategoryTab === "saved" ? "all" : "saved")}
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all ${
+                activeCategoryTab === "saved"
+                  ? "bg-rose-50 border-rose-200 text-rose-600"
+                  : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
+              }`}
+              aria-label="Wishlist"
+            >
+              <Heart className={`w-4 h-4 ${activeCategoryTab === "saved" ? "fill-rose-500" : ""}`} />
+            </button>
 
+            <Link to={createPageUrl("NotificationSettings")}>
+              <button
+                className="w-10 h-10 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition-all relative"
+                aria-label="Notifications"
+              >
+                <Bell className="w-4 h-4" />
+                {unreadMessages.length > 0 && (
+                  <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500" />
+                )}
+              </button>
+            </Link>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-            <Card className="border-none shadow-lg hover:shadow-xl transition-all duration-300">
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-slate-600">My Vehicles</CardTitle>
-                <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <Car className="w-5 h-5 text-blue-600" />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-slate-900">{activeVehicles.length}</div>
-                <p className="text-sm text-slate-500 mt-1">Active listings</p>
-              </CardContent>
-            </Card>
-          </motion.div>
+            <Link to={createPageUrl("MyVehicles")} className="hidden sm:block">
+              <Button size="sm" className="bg-slate-950 hover:bg-slate-800 text-white rounded-full text-xs font-bold px-4 h-10 shadow-sm">
+                <Plus className="w-3.5 h-3.5 mr-1" />
+                List Vehicle
+              </Button>
+            </Link>
+          </div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-            <Card className="border-none shadow-lg hover:shadow-xl transition-all duration-300">
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-slate-600">Pending Offers</CardTitle>
-                <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
-                  <FileText className="w-5 h-5 text-amber-600" />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-slate-900">{pendingOffers.length}</div>
-                <p className="text-sm text-slate-500 mt-1">Awaiting response</p>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-            <Card className="border-none shadow-lg hover:shadow-xl transition-all duration-300">
-              <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-medium text-slate-600">Unread Messages</CardTitle>
-                <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-                  <MessageSquare className="w-5 h-5 text-emerald-600" />
-                </div>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-slate-900">{unreadMessages.length}</div>
-                <p className="text-sm text-slate-500 mt-1">New conversations</p>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </div>
-
-        {/* Smart Match Suggestions Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }} 
-          animate={{ opacity: 1, y: 0 }} 
-          transition={{ delay: 0.4 }}
-        >
-          <MatchSuggestions showTitle={true} limit={6} />
-        </motion.div>
-
-        {/* Quick Actions & Recent Activity */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="border-none shadow-lg">
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                <span>Quick Actions</span>
-                <TrendingUp className="w-5 h-5 text-amber-500" />
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <Link to={createPageUrl("MyVehicles")}>
-                <Button className="w-full justify-between bg-slate-900 hover:bg-slate-800 text-white rounded-xl py-6">
-                  <span className="flex items-center gap-3">
-                    <Plus className="w-5 h-5" />
-                    List a New Vehicle
-                  </span>
-                  <ArrowRight className="w-5 h-5" />
-                </Button>
-              </Link>
-              <Link to={createPageUrl("Browse")}>
-                <Button variant="outline" className="w-full justify-between border-slate-200 hover:bg-slate-50 rounded-xl py-6">
-                  <span className="flex items-center gap-3">
-                    <Car className="w-5 h-5" />
-                    Browse Available Vehicles
-                  </span>
-                  <ArrowRight className="w-5 h-5" />
-                </Button>
-              </Link>
-              <Link to={createPageUrl("Profile")}>
-                <Button variant="outline" className="w-full justify-between border-slate-200 hover:bg-slate-50 rounded-xl py-6">
-                  <span className="flex items-center gap-3">
-                    <Sparkles className="w-5 h-5" />
-                    Update Wishlist
-                  </span>
-                  <ArrowRight className="w-5 h-5" />
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-
-          <Card className="border-none shadow-lg">
-            <CardHeader>
-              <CardTitle>Recent Activity</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {offers.length === 0 ? (
-                <div className="text-center py-8">
-                  <p className="text-slate-500">No activity yet. Start by listing a vehicle!</p>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {offers.slice(0, 3).map((offer) => (
-                    <div key={offer.id} className="p-4 bg-slate-50 rounded-xl">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-slate-900">
-                            {offer.offered_by === user.email ? 'You sent an offer' : 'Received an offer'}
-                          </p>
-                          <p className="text-sm text-slate-500">
-                            {new Date(offer.created_date).toLocaleDateString()}
-                          </p>
-                        </div>
-                        <Badge className={
-                          offer.status === 'pending' ? 'bg-amber-100 text-amber-800' :
-                          offer.status === 'accepted' ? 'bg-emerald-100 text-emerald-800' :
-                          'bg-slate-100 text-slate-800'
-                        }>
-                          {offer.status}
-                        </Badge>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
         </div>
       </div>
+
+      {/* Main Page Container */}
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 space-y-8">
+        
+        {/* ─── 2. SEARCH & FILTER QUICK BAR (Screen 1 Pill Bar) ─── */}
+        <div className="flex items-center gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Input
+              placeholder="Search make, model, category, or features..."
+              value={searchKeyword}
+              onChange={(e) => setSearchKeyword(e.target.value)}
+              className="h-12 pl-11 pr-4 rounded-full bg-white border-slate-200/90 shadow-sm text-sm font-medium focus:ring-slate-900"
+            />
+          </div>
+
+          <button
+            onClick={() => setShowSortFilterDrawer(true)}
+            className="h-12 px-4 rounded-full bg-white border border-slate-200/90 shadow-sm hover:bg-slate-50 flex items-center justify-center text-slate-700 transition-all gap-2"
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+            <span className="text-xs font-bold hidden sm:inline">Filter</span>
+          </button>
+        </div>
+
+        {/* ─── 3. BRAND FILTER CHIPS BAR (Horizontal Scrollable with Icons) ─── */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          {popularBrandChips.map((chip) => {
+            const active = selectedBrandChip === chip.name;
+            return (
+              <button
+                key={chip.name}
+                onClick={() => setSelectedBrandChip(chip.name)}
+                className={`flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
+                  active
+                    ? "bg-slate-950 text-white shadow-md"
+                    : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80 shadow-sm"
+                }`}
+              >
+                {chip.logo && (
+                  <img
+                    src={chip.logo}
+                    alt={chip.name}
+                    className="w-3.5 h-3.5 object-contain"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                )}
+                <span>{chip.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ─── 4. DREAM SEARCH BAR & MARKETPLACE CHANNELS ─── */}
+        <DreamSearchPill
+          activeMarketplace={activeMarketplaceChannel}
+          onMarketplaceChange={setActiveMarketplaceChannel}
+          onSearch={({ brand, model, location }) => {
+            if (brand) setSelectedBrandChip(brand);
+            if (model && model !== "Any") setSearchKeyword(model);
+            if (location) setCurrentLocation(location);
+          }}
+        />
+
+        {/* ─── 5. HERO CARDS SECTION (Screen 1 Inspiration Style) ─── */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+              <span>⚡</span>
+              <span>Featured Luxury Drive & Swaps</span>
+            </h3>
+            <Link 
+              to={createPageUrl("Browse")}
+              className="text-xs sm:text-sm font-bold text-[#3B66FF] hover:text-[#2B56EF] flex items-center gap-1"
+            >
+              <span>See all</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {HERO_SHOWCASE_VEHICLES.map((vehicle) => (
+              <ElevatedHeroCarCard
+                key={vehicle.id}
+                vehicle={vehicle}
+                isFavorite={savedFavorites.some(f => f.id === vehicle.id)}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* ─── 6. POPULAR CARS (Watermark Showcase Cards) ─── */}
+        <PopularCarsSection />
+
+        {/* ─── 7. WISHLIST & VERTICAL CATALOG SECTION (Screen 2 Inspiration Style) ─── */}
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                Wishlist & Swap Candidates
+              </h3>
+              <p className="text-xs text-slate-500 font-medium">
+                Verified luxury automobiles with transparent pricing & parity verification
+              </p>
+            </div>
+            <Link 
+              to={createPageUrl("Browse")}
+              className="text-xs sm:text-sm font-bold text-[#3B66FF] hover:text-[#2B56EF] flex items-center gap-1"
+            >
+              <span>See all</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {WISHLIST_SHOWCASE_VEHICLES.map((vehicle) => (
+              <WishlistCard
+                key={vehicle.id}
+                vehicle={vehicle}
+                isFavorite={true}
+                onToggleFavorite={handleToggleFavorite}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* ─── 8. OUR COLLECTION SECTION (Minimalist Silhouettes) ─── */}
+        <OurCollectionSection selectedMarketplace={activeMarketplaceChannel} />
+
+        {/* ─── 9. FULL CATALOG GRID & COLLAPSIBLE FILTERS ─── */}
+        <div className="space-y-6 pt-4 border-t border-slate-200">
+          <div className="flex items-center justify-between">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+              Explore Available Vehicles ({filteredListings.length}+)
+            </h3>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowSortFilterDrawer(true)}
+                className="rounded-full text-xs font-bold gap-1.5"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Sort & Filter</span>
+              </Button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4 xl:col-span-3 hidden lg:block">
+              <DashboardFilterSidebar
+                filters={filters}
+                onFilterChange={(key, val) => setFilters(prev => ({ ...prev, [key]: val }))}
+                onReset={() => {
+                  setFilters({
+                    distanceRadius: 50,
+                    selectedConditions: [],
+                    selectedBrands: [],
+                    selectedBodyStyles: [],
+                    modelSearch: "",
+                    paymentMode: "finance",
+                    downPayment: 2500,
+                    monthlyPayment: 400,
+                    creditScore: "very_good",
+                    termLength: 72,
+                    maxPrice: 300000,
+                    carfaxVerified: false,
+                    cleanTitleOnly: false,
+                    singleOwner: false,
+                    maxMileage: null,
+                    minYear: 2018,
+                  });
+                  setSelectedBrandChip("All");
+                  setSearchKeyword("");
+                }}
+                totalResults={filteredListings.length}
+              />
+            </div>
+
+            <div className="lg:col-span-8 xl:col-span-9">
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {filteredListings.map((vehicle) => (
+                  <InspirationVehicleCard
+                    key={vehicle.id}
+                    vehicle={vehicle}
+                    userVehicle={activeVehicles[0] || null}
+                    isFavorite={savedFavorites.some(f => f.id === vehicle.id)}
+                    onToggleFavorite={handleToggleFavorite}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      {/* ─── 10. SORT & FILTER DRAWER MODAL (Screen 3 Inspiration Style) ─── */}
+      <SortAndFilterDrawer
+        isOpen={showSortFilterDrawer}
+        onClose={() => setShowSortFilterDrawer(false)}
+        initialFilters={{
+          brand: selectedBrandChip,
+          priceRange: [80, 200],
+        }}
+        onApply={({ brand, minPrice, maxPrice, sortBy: sb }) => {
+          if (brand) setSelectedBrandChip(brand);
+          if (sb) setSortBy(sb === "Price High" ? "price_desc" : sb === "Price Low" ? "price_asc" : "best_match");
+          if (maxPrice) setFilters(prev => ({ ...prev, maxPrice }));
+        }}
+      />
+
+      {/* ─── 11. FLOATING ISLAND NAVIGATION DOCK (Mobile Screen 1 & 3 Style) ─── */}
+      <MobileElevatedNav />
+
     </div>
   );
 }

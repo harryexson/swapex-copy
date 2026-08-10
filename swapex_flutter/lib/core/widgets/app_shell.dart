@@ -7,7 +7,7 @@ import '../services/auth_service.dart';
 import '../providers/app_providers.dart';
 import 'app_sidebar.dart';
 
-/// Responsive app shell: sidebar on desktop, bottom nav on mobile
+/// Responsive app shell: sidebar on desktop, elevated floating island dock on mobile
 class AppShell extends ConsumerStatefulWidget {
   final Widget child;
 
@@ -21,11 +21,11 @@ class _AppShellState extends ConsumerState<AppShell> {
   int _selectedIndex = 0;
 
   static const _mobileNavItems = [
-    _NavItem(icon: Icons.dashboard_rounded, label: 'Home', path: '/dashboard'),
-    _NavItem(icon: Icons.directions_car_rounded, label: 'Browse', path: '/browse'),
-    _NavItem(icon: Icons.swap_horiz_rounded, label: 'Offers', path: '/offers'),
-    _NavItem(icon: Icons.chat_bubble_outline_rounded, label: 'Messages', path: '/messages'),
-    _NavItem(icon: Icons.person_outline_rounded, label: 'Profile', path: '/profile'),
+    _NavItem(icon: Icons.home_rounded, unselectedIcon: Icons.home_outlined, label: 'Home', path: '/dashboard'),
+    _NavItem(icon: Icons.shopping_cart_rounded, unselectedIcon: Icons.shopping_cart_outlined, label: 'Browse', path: '/browse'),
+    _NavItem(icon: Icons.chat_bubble_rounded, unselectedIcon: Icons.chat_bubble_outline_rounded, label: 'Messages', path: '/messages'),
+    _NavItem(icon: Icons.credit_card_rounded, unselectedIcon: Icons.credit_card_outlined, label: 'Offers', path: '/offers'),
+    _NavItem(icon: Icons.person_rounded, unselectedIcon: Icons.person_outline_rounded, label: 'Profile', path: '/profile'),
   ];
 
   @override
@@ -87,15 +87,12 @@ class _DesktopLayout extends ConsumerWidget {
             unreadMessages: unreadCount,
             onLogout: () => ref.read(authServiceProvider).signOut(),
           ),
-          // Vertical divider
           Container(width: 1, color: AppColors.divider),
-          // Main content
           Expanded(
             child: Column(
               children: [
                 _DesktopTopBar(
-                  unreadNotifications:
-                      ref.watch(unreadNotificationsCountProvider),
+                  unreadNotifications: ref.watch(unreadNotificationsCountProvider),
                 ),
                 Expanded(
                   child: child,
@@ -126,7 +123,6 @@ class _DesktopTopBar extends StatelessWidget {
       child: Row(
         children: [
           const Spacer(),
-          // Notification bell
           Stack(
             children: [
               IconButton(
@@ -164,7 +160,7 @@ class _DesktopTopBar extends StatelessWidget {
   }
 }
 
-/// Mobile: content + bottom nav
+/// Mobile: content + floating island dock nav (Inspiration Screen 1 & 3)
 class _MobileLayout extends ConsumerWidget {
   final int selectedIndex;
   final ValueChanged<int> onTap;
@@ -181,39 +177,38 @@ class _MobileLayout extends ConsumerWidget {
     final unreadCount = ref.watch(unreadCountProvider).valueOrNull ?? 0;
 
     return Scaffold(
+      extendBody: true,
       body: child,
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 20,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: List.generate(
-                _AppShellState._mobileNavItems.length,
-                (index) {
-                  final item = _AppShellState._mobileNavItems[index];
-                  final isSelected = index == selectedIndex;
-                  return _MobileNavItem(
-                    icon: item.icon,
-                    label: item.label,
-                    isSelected: isSelected,
-                    badge: item.label == 'Messages' && unreadCount > 0
-                        ? unreadCount
-                        : null,
-                    onTap: () => onTap(index),
-                  );
-                },
+      bottomNavigationBar: SafeArea(
+        child: Container(
+          margin: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.95),
+            borderRadius: BorderRadius.circular(36),
+            border: Border.all(color: const Color(0xFFE2E8F0)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.12),
+                blurRadius: 28,
+                offset: const Offset(0, 8),
               ),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: List.generate(
+              _AppShellState._mobileNavItems.length,
+              (index) {
+                final item = _AppShellState._mobileNavItems[index];
+                final isSelected = index == selectedIndex;
+                return _FloatingDockItem(
+                  icon: isSelected ? item.icon : item.unselectedIcon,
+                  isSelected: isSelected,
+                  badge: item.label == 'Messages' && unreadCount > 0 ? unreadCount : null,
+                  onTap: () => onTap(index),
+                );
+              },
             ),
           ),
         ),
@@ -222,16 +217,14 @@ class _MobileLayout extends ConsumerWidget {
   }
 }
 
-class _MobileNavItem extends StatelessWidget {
+class _FloatingDockItem extends StatelessWidget {
   final IconData icon;
-  final String label;
   final bool isSelected;
   final int? badge;
   final VoidCallback onTap;
 
-  const _MobileNavItem({
+  const _FloatingDockItem({
     required this.icon,
-    required this.label,
     required this.isSelected,
     this.badge,
     required this.onTap,
@@ -243,56 +236,53 @@ class _MobileNavItem extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        duration: const Duration(milliseconds: 220),
+        width: 46,
+        height: 46,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.accentSurface : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Icon(
-                  icon,
-                  size: 24,
-                  color: isSelected ? AppColors.accent : AppColors.textTertiary,
-                ),
-                if (badge != null)
-                  Positioned(
-                    right: -8,
-                    top: -4,
-                    child: Container(
-                      padding: const EdgeInsets.all(3),
-                      decoration: const BoxDecoration(
-                        color: AppColors.error,
-                        shape: BoxShape.circle,
-                      ),
-                      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
-                      child: Text(
-                        '$badge',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 9,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
+          color: isSelected ? const Color(0xFF0F172A) : Colors.transparent,
+          shape: BoxShape.circle,
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.25),
+                    blurRadius: 10,
+                    offset: const Offset(0, 3),
                   ),
-              ],
+                ]
+              : null,
+        ),
+        child: Stack(
+          alignment: Alignment.center,
+          clipBehavior: Clip.none,
+          children: [
+            Icon(
+              icon,
+              size: 22,
+              color: isSelected ? Colors.white : const Color(0xFF64748B),
             ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                color: isSelected ? AppColors.accent : AppColors.textTertiary,
+            if (badge != null && badge! > 0)
+              Positioned(
+                right: 4,
+                top: 4,
+                child: Container(
+                  padding: const EdgeInsets.all(3),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFEF4444),
+                    shape: BoxShape.circle,
+                  ),
+                  constraints: const BoxConstraints(minWidth: 14, minHeight: 14),
+                  child: Text(
+                    '$badge',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 8,
+                      fontWeight: FontWeight.w800,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
-            ),
           ],
         ),
       ),
@@ -302,7 +292,13 @@ class _MobileNavItem extends StatelessWidget {
 
 class _NavItem {
   final IconData icon;
+  final IconData unselectedIcon;
   final String label;
   final String path;
-  const _NavItem({required this.icon, required this.label, required this.path});
+  const _NavItem({
+    required this.icon,
+    required this.unselectedIcon,
+    required this.label,
+    required this.path,
+  });
 }

@@ -20,7 +20,7 @@ class MatchSuggestionsWidget extends ConsumerWidget {
         height: 220,
         child: Center(child: CircularProgressIndicator()),
       ),
-      error: (_, __) => const SizedBox.shrink(),
+      error: (err, stack) => const SizedBox.shrink(),
       data: (vehicles) {
         if (vehicles.isEmpty) return const SizedBox.shrink();
 
@@ -65,7 +65,7 @@ class MatchSuggestionsWidget extends ConsumerWidget {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: suggestions.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 16),
+                separatorBuilder: (context, index) => const SizedBox(width: 16),
                 itemBuilder: (context, index) {
                   final vehicle = suggestions[index];
                   return _SuggestionCard(vehicle: vehicle, index: index);
