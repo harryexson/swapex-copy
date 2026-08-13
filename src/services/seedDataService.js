@@ -101,12 +101,27 @@ export async function seedAllTestData() {
 
   try {
     for (const vehicle of SAMPLE_SEED_VEHICLES) {
+      // 1. Seed Swap Exchange vehicle
       try {
-        await base44.entities.Vehicle.create(vehicle);
+        await base44.entities.Vehicle.create({
+          ...vehicle,
+          created_by: "demo_user@swapex.com"
+        });
         results.vehiclesCreated++;
       } catch (err) {
-        // Continue if entity create has unique constraint or base44 client mock
-        console.warn(`Note on vehicle seed: ${err.message}`);
+        console.warn(`Note on swap vehicle seed: ${err.message}`);
+      }
+
+      // 2. Seed Direct Sale Marketplace vehicle
+      try {
+        await base44.entities.VehicleForSale.create({
+          ...vehicle,
+          created_by: "demo_user@swapex.com",
+          status: "active"
+        });
+        results.vehiclesCreated++;
+      } catch (err) {
+        console.warn(`Note on sale vehicle seed: ${err.message}`);
       }
     }
   } catch (e) {

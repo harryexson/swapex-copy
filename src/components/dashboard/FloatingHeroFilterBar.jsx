@@ -80,7 +80,18 @@ export default function FloatingHeroFilterBar({
       {/* Top Channel Pill Tabs (Attached Image 2) */}
       <div className="flex items-center gap-2 pb-4 border-b border-slate-100/80 mb-4 overflow-x-auto scrollbar-none">
         <button
-          onClick={() => setActiveTab("swap")}
+          onClick={() => {
+            setActiveTab("swap");
+            if (onFilterSubmit) {
+              onFilterSubmit({
+                tab: "swap",
+                vehicleType,
+                location: currentLocation,
+                targetMakeModel,
+                schedule: swapSchedule,
+              });
+            }
+          }}
           className={`text-xs px-5 py-2.5 rounded-full font-bold transition-all ${
             activeTab === "swap"
               ? "bg-slate-950 text-white shadow-sm"
@@ -91,7 +102,18 @@ export default function FloatingHeroFilterBar({
         </button>
 
         <button
-          onClick={() => setActiveTab("sale")}
+          onClick={() => {
+            setActiveTab("sale");
+            if (onFilterSubmit) {
+              onFilterSubmit({
+                tab: "sale",
+                vehicleType,
+                location: currentLocation,
+                targetMakeModel,
+                schedule: swapSchedule,
+              });
+            }
+          }}
           className={`text-xs px-5 py-2.5 rounded-full font-bold transition-all ${
             activeTab === "sale"
               ? "bg-slate-950 text-white shadow-sm"
@@ -102,7 +124,18 @@ export default function FloatingHeroFilterBar({
         </button>
 
         <button
-          onClick={() => setActiveTab("escrow")}
+          onClick={() => {
+            setActiveTab("escrow");
+            if (onFilterSubmit) {
+              onFilterSubmit({
+                tab: "escrow",
+                vehicleType,
+                location: currentLocation,
+                targetMakeModel,
+                schedule: swapSchedule,
+              });
+            }
+          }}
           className={`text-xs px-5 py-2.5 rounded-full font-bold transition-all ${
             activeTab === "escrow"
               ? "bg-slate-950 text-white shadow-sm"

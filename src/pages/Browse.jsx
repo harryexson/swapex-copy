@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { useLocation } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
@@ -32,9 +33,29 @@ export default function BrowsePage() {
   const [sortBy, setSortBy] = useState('date_newest');
   const [user, setUser] = useState(null);
 
+  const location = useLocation();
+
   React.useEffect(() => {
     base44.auth.me().then(setUser).catch(() => setUser(null));
-  }, []);
+    
+    const params = new URLSearchParams(location.search);
+    const qMake = params.get('make');
+    const qModel = params.get('model');
+    const qLocation = params.get('location');
+    const qBodyType = params.get('bodyType');
+    
+    if (qMake || qModel || qLocation || qBodyType) {
+      setFilters(prev => ({
+        ...prev,
+        make: qMake || prev.make,
+        model: qModel || prev.model,
+        bodyType: qBodyType || prev.bodyType,
+      }));
+      if (qLocation) {
+        setSearchTerm(qLocation);
+      }
+    }
+  }, [location.search]);
 
   const { data: vehicles = [], isLoading, error } = useQuery({
     queryKey: ['vehicles'],
@@ -65,6 +86,8 @@ export default function BrowsePage() {
           vehicle.model?.toLowerCase().includes(searchLower) ||
           vehicle.year?.toString().includes(searchLower) ||
           vehicle.color?.toLowerCase().includes(searchLower) ||
+          vehicle.location?.city?.toLowerCase().includes(searchLower) ||
+          vehicle.location?.state?.toLowerCase().includes(searchLower) ||
           `${vehicle.year} ${vehicle.make} ${vehicle.model}`.toLowerCase().includes(searchLower);
         
         if (!matchesSearch) return false;

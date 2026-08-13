@@ -315,13 +315,17 @@ export default function Dashboard() {
   // Filtering
   const filteredListings = useMemo(() => {
     let result = allInventory.filter(vehicle => {
+      // 1. Top Channel filter
       if (activeMarketplaceChannel === "swap" && vehicle.type !== "swap") return false;
       if (activeMarketplaceChannel === "sale" && vehicle.type !== "marketplace") return false;
+      if (activeMarketplaceChannel === "escrow" && !vehicle.carfax_verified && !vehicle.ownership_verified) return false;
 
+      // 2. Brand Chips filter
       if (selectedBrandChip !== "All" && !vehicle.make?.toLowerCase().includes(selectedBrandChip.toLowerCase())) {
         return false;
       }
 
+      // 3. Category Tabs filter
       if (activeCategoryTab === "matches" && !vehicle.match_score && vehicle.type !== 'swap') {
         return false;
       }
@@ -332,16 +336,39 @@ export default function Dashboard() {
         return savedFavorites.some(fav => fav.id === vehicle.id);
       }
 
+      // 4. Search Keyword filter
       if (searchKeyword) {
-        const text = `${vehicle.year || ''} ${vehicle.make || ''} ${vehicle.model || ''} ${vehicle.trim || ''}`.toLowerCase();
+        const text = `${vehicle.year || ''} ${vehicle.make || ''} ${vehicle.model || ''} ${vehicle.trim || ''} ${vehicle.body_type || ''}`.toLowerCase();
         if (!text.includes(searchKeyword.toLowerCase())) return false;
       }
+
+      // 5. Body Style filter (sedan, coupe, hatchback, suv, convertible, etc.)
+      if (filters.selectedBodyStyles && filters.selectedBodyStyles.length > 0) {
+        const matchesBody = filters.selectedBodyStyles.some(style => 
+          vehicle.body_type?.toLowerCase() === style.toLowerCase() || 
+          vehicle.trim?.toLowerCase().includes(style.toLowerCase()) ||
+          vehicle.model?.toLowerCase().includes(style.toLowerCase())
+        );
+        if (!matchesBody) return false;
+      }
+
+      // 6. Max Price filter
+      if (filters.maxPrice && (vehicle.asking_price || vehicle.estimated_value) > filters.maxPrice) return false;
+
+      // 7. Max Mileage filter
+      if (filters.maxMileage && vehicle.mileage > filters.maxMileage) return false;
+
+      // 8. Min Year filter
+      if (filters.minYear && vehicle.year < filters.minYear) return false;
+
+      // 9. Verified filter
+      if (filters.carfaxVerified && !vehicle.carfax_verified) return false;
 
       return true;
     });
 
     return result;
-  }, [allInventory, activeMarketplaceChannel, activeCategoryTab, selectedBrandChip, searchKeyword, savedFavorites]);
+  }, [allInventory, activeMarketplaceChannel, activeCategoryTab, selectedBrandChip, searchKeyword, savedFavorites, filters]);
 
   const firstName = user?.full_name?.split(' ')[0] || "Donna";
   const fullName = user?.full_name || "Donna Freeman";
@@ -437,6 +464,43 @@ export default function Dashboard() {
           </button>
         </div>
 
+        {/* ─── BODY STYLE VEHICLE TYPE PILLS (Sedan, Coupe, Hatchback, SUV, Convertible) ─── */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          {[
+            { name: "All Types", value: "all" },
+            { name: "Sedan", value: "sedan" },
+            { name: "Coupe", value: "coupe" },
+            { name: "Hatchback", value: "hatchback" },
+            { name: "SUV", value: "suv" },
+            { name: "Convertible", value: "convertible" },
+            { name: "Truck", value: "truck" }
+          ].map((type) => {
+            const active = filters.selectedBodyStyles?.includes(type.value) || (type.value === "all" && (!filters.selectedBodyStyles || filters.selectedBodyStyles.length === 0));
+            return (
+              <button
+                key={type.name}
+                onClick={() => {
+                  if (type.value === "all") {
+                    setFilters(prev => ({ ...prev, selectedBodyStyles: [] }));
+                  } else {
+                    setFilters(prev => ({ 
+                      ...prev, 
+                      selectedBodyStyles: [type.value]
+                    }));
+                  }
+                }}
+                className={`flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
+                  active
+                    ? "bg-blue-600 text-white shadow-md border-blue-600"
+                    : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80 shadow-sm"
+                }`}
+              >
+                <span>{type.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
         {/* ─── 3. BRAND FILTER CHIPS BAR (Horizontal Scrollable with Icons) ─── */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
           {popularBrandChips.map((chip) => {
@@ -472,7 +536,28 @@ export default function Dashboard() {
           onFilterSubmit={({ tab, vehicleType, location, targetMakeModel }) => {
             if (tab) setActiveMarketplaceChannel(tab);
             if (location) setCurrentLocation(location);
-            if (targetMakeModel) setSearchKeyword(targetMakeModel.split(',')[0]);
+            if (targetMakeModel) {
+              const matchedKeyword = targetMakeModel.split(',')[0].trim();
+              if (matchedKeyword !== "Porsche" && matchedKeyword !== "Audi" && matchedKeyword !== "BMW" && matchedKeyword !== "Any Luxury Make") {
+                setSearchKeyword(matchedKeyword);
+              } else {
+                setSelectedBrandChip(matchedKeyword === "Any Luxury Make" ? "All" : matchedKeyword);
+                setSearchKeyword("");
+              }
+            }
+            if (vehicleType) {
+              const typeLower = vehicleType.toLowerCase();
+              let styles = [];
+              if (typeLower.includes("sedan")) styles.push("sedan");
+              if (typeLower.includes("suv")) styles.push("suv");
+              if (typeLower.includes("coupe")) styles.push("coupe");
+              if (typeLower.includes("convertible")) styles.push("convertible");
+              if (typeLower.includes("electric") || typeLower.includes("ev")) styles.push("electric");
+              setFilters(prev => ({
+                ...prev,
+                selectedBodyStyles: styles
+              }));
+            }
           }}
         />
 
