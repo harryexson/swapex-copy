@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import VehicleCard from "../components/vehicles/VehicleCard";
 import MarketplaceVehicleCard from "../components/marketplace/MarketplaceVehicleCard";
 import SearchBar from "../components/vehicles/SearchBar";
 import AdvancedFilters from "../components/vehicles/AdvancedFilters";
@@ -28,6 +29,8 @@ export default function MarketplaceBrowsePage() {
     model: null,
     drivetrain: null,
     color: null,
+    optionType: 'marketplace',
+    location: null,
   });
   const [sortBy, setSortBy] = useState('date_newest');
   const [user, setUser] = useState(null);
@@ -49,6 +52,7 @@ export default function MarketplaceBrowsePage() {
         make: qMake || prev.make,
         model: qModel || prev.model,
         bodyType: qBodyType || prev.bodyType,
+        location: qLocation || prev.location,
       }));
       if (qLocation) {
         setSearchTerm(qLocation);
@@ -56,16 +60,46 @@ export default function MarketplaceBrowsePage() {
     }
   }, [location.search]);
 
-  const { data: vehicles = [], isLoading } = useQuery({
-    queryKey: ['marketplace-vehicles'],
-    queryFn: () => base44.entities.VehicleForSale.filter({ status: 'active' }, '-created_date'),
+  const { data: swapVehicles = [], isLoading: isLoadingSwaps } = useQuery({
+    queryKey: ['swap-vehicles'],
+    queryFn: async () => {
+      try {
+        const allVehicles = await base44.entities.Vehicle.list('-created_date');
+        return allVehicles.map(v => ({ ...v, optionType: 'swap' }));
+      } catch (err) {
+        console.error('Error fetching swap vehicles:', err);
+        return [];
+      }
+    },
   });
+
+  const { data: saleVehicles = [], isLoading: isLoadingSales } = useQuery({
+    queryKey: ['marketplace-vehicles'],
+    queryFn: async () => {
+      try {
+        const allVehicles = await base44.entities.VehicleForSale.list('-created_date');
+        return allVehicles.map(v => ({ ...v, optionType: 'marketplace' }));
+      } catch (err) {
+        console.error('Error fetching sale vehicles:', err);
+        return [];
+      }
+    },
+  });
+
+  const vehicles = useMemo(() => {
+    return [...swapVehicles, ...saleVehicles];
+  }, [swapVehicles, saleVehicles]);
+
+  const isLoading = isLoadingSwaps || isLoadingSales;
 
   const filteredVehicles = useMemo(() => {
     let filtered = vehicles.filter(vehicle => {
       // Don't show user's own vehicles
       if (vehicle.created_by === user?.email) return false;
       
+      // Only show active vehicles
+      if (vehicle.status !== 'active') return false;
+
       // Search filter - check multiple attributes
       if (searchTerm) {
         const searchLower = searchTerm.toLowerCase();
@@ -76,10 +110,29 @@ export default function MarketplaceBrowsePage() {
           vehicle.color?.toLowerCase().includes(searchLower) ||
           vehicle.location?.city?.toLowerCase().includes(searchLower) ||
           vehicle.location?.state?.toLowerCase().includes(searchLower) ||
-          `${vehicle.year} ${vehicle.make} ${vehicle.model}`.toLowerCase().includes(searchLower) ||
-          vehicle.features?.some(f => f.toLowerCase().includes(searchLower));
+          vehicle.location?.zip?.toLowerCase().includes(searchLower) ||
+          `${vehicle.year} ${vehicle.make} ${vehicle.model}`.toLowerCase().includes(searchLower);
         
         if (!matchesSearch) return false;
+      }
+
+      // Option Type filter
+      if (filters.optionType && filters.optionType !== "all") {
+        if (filters.optionType === "swap" && vehicle.optionType !== "swap") return false;
+        if (filters.optionType === "marketplace" && vehicle.optionType !== "marketplace") return false;
+        if (filters.optionType === "escrow") {
+          if (!vehicle.carfax_verified && !vehicle.ownership_verified) return false;
+        }
+      }
+
+      // Current Location filter
+      if (filters.location) {
+        const locLower = filters.location.toLowerCase();
+        const matchesLocation =
+          vehicle.location?.city?.toLowerCase().includes(locLower) ||
+          vehicle.location?.state?.toLowerCase().includes(locLower) ||
+          vehicle.location?.zip?.toLowerCase().includes(locLower);
+        if (!matchesLocation) return false;
       }
       
       // Body type filter
@@ -94,12 +147,13 @@ export default function MarketplaceBrowsePage() {
       // Condition filter
       if (filters.condition.length > 0 && !filters.condition.includes(vehicle.condition)) return false;
       
-      // VinAudit verified filter (marketplace uses vinaudit_verified)
-      if (filters.carfaxVerified && !vehicle.vinaudit_verified) return false;
+      // Verification filter
+      if (filters.carfaxVerified && !vehicle.carfax_verified && !vehicle.ownership_verified) return false;
       
       // Price range filter
-      if (filters.minPrice && vehicle.asking_price < filters.minPrice) return false;
-      if (filters.maxPrice && vehicle.asking_price > filters.maxPrice) return false;
+      const vehiclePrice = vehicle.optionType === 'marketplace' ? (vehicle.asking_price || 0) : (vehicle.estimated_value || 0);
+      if (filters.minPrice && vehiclePrice < filters.minPrice) return false;
+      if (filters.maxPrice && vehiclePrice > filters.maxPrice) return false;
       
       // Mileage filter
       if (filters.minMileage && vehicle.mileage < filters.minMileage) return false;
@@ -126,11 +180,13 @@ export default function MarketplaceBrowsePage() {
 
     // Apply sorting
     filtered.sort((a, b) => {
+      const aVal = a.optionType === 'marketplace' ? (a.asking_price || 0) : (a.estimated_value || 0);
+      const bVal = b.optionType === 'marketplace' ? (b.asking_price || 0) : (b.estimated_value || 0);
       switch (sortBy) {
         case 'price_low':
-          return (a.asking_price || 0) - (b.asking_price || 0);
+          return aVal - bVal;
         case 'price_high':
-          return (b.asking_price || 0) - (a.asking_price || 0);
+          return bVal - aVal;
         case 'mileage_low':
           return (a.mileage || 0) - (b.mileage || 0);
         case 'mileage_high':
@@ -168,6 +224,8 @@ export default function MarketplaceBrowsePage() {
       model: null,
       drivetrain: null,
       color: null,
+      optionType: 'marketplace',
+      location: null,
     });
     setSearchTerm('');
     setSortBy('date_newest');
@@ -265,7 +323,11 @@ export default function MarketplaceBrowsePage() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {filteredVehicles.map((vehicle) => (
-                  <MarketplaceVehicleCard key={vehicle.id} vehicle={vehicle} />
+                  vehicle.optionType === 'marketplace' ? (
+                    <MarketplaceVehicleCard key={vehicle.id} vehicle={vehicle} />
+                  ) : (
+                    <VehicleCard key={vehicle.id} vehicle={vehicle} />
+                  )
                 ))}
               </div>
             )}

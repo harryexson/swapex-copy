@@ -605,9 +605,19 @@ export default function Dashboard() {
           activeMarketplace={activeMarketplaceChannel}
           onMarketplaceChange={setActiveMarketplaceChannel}
           onSearch={({ brand, model, location }) => {
-            if (brand) setSelectedBrandChip(brand);
-            if (model && model !== "Any") setSearchKeyword(model);
-            if (location) setCurrentLocation(location);
+            const queryParams = [];
+            if (brand && brand !== "All Brands") queryParams.push(`make=${encodeURIComponent(brand)}`);
+            if (model && model !== "Any") queryParams.push(`model=${encodeURIComponent(model)}`);
+            if (location) queryParams.push(`location=${encodeURIComponent(location)}`);
+            
+            // Pass optionType in query
+            if (activeMarketplaceChannel && activeMarketplaceChannel !== 'all') {
+              queryParams.push(`optionType=${encodeURIComponent(activeMarketplaceChannel)}`);
+            }
+            
+            const queryString = queryParams.length > 0 ? `?${queryParams.join('&')}` : '';
+            const targetPage = activeMarketplaceChannel === "sale" ? "MarketplaceBrowse" : "Browse";
+            window.location.href = `${createPageUrl(targetPage)}${queryString}`;
           }}
         />
 

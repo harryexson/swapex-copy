@@ -79,7 +79,7 @@ export default function AppointmentBooking() {
             </Link>
 
             <nav className="hidden md:flex items-center gap-5 text-xs font-bold text-slate-600">
-              <Link to={createPageUrl("Browse")} className="flex items-center gap-1.5 hover:text-slate-950 transition-colors">
+              <Link to={createPageUrl("MarketplaceBrowse")} className="flex items-center gap-1.5 hover:text-slate-950 transition-colors">
                 <Store className="w-4 h-4 text-slate-400" />
                 <span>Marketplace</span>
               </Link>

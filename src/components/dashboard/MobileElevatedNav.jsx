@@ -16,7 +16,7 @@ export default function MobileElevatedNav() {
 
   const navItems = [
     { label: "Home", path: createPageUrl("Dashboard"), icon: Home },
-    { label: "Market", path: createPageUrl("Browse"), icon: ShoppingCart },
+    { label: "Market", path: createPageUrl("MarketplaceBrowse"), icon: ShoppingCart },
     { label: "Messages", path: createPageUrl("Messages"), icon: MessageSquare },
     { label: "Offers", path: createPageUrl("Offers"), icon: CreditCard },
     { label: "Profile", path: createPageUrl("Profile"), icon: User },

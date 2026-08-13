@@ -29,6 +29,8 @@ export default function AdvancedFilters({ filters, onFilterChange, onReset, show
     if (filters.model) count++;
     if (filters.drivetrain) count++;
     if (filters.color) count++;
+    if (filters.optionType && filters.optionType !== 'all') count++;
+    if (filters.location) count++;
     return count;
   };
 
@@ -63,6 +65,36 @@ export default function AdvancedFilters({ filters, onFilterChange, onReset, show
       
       {isExpanded && (
         <CardContent className="space-y-6 pt-0">
+          {/* Option Type Filter */}
+          <div>
+            <Label className="text-sm font-semibold mb-2 block">Option Type</Label>
+            <Select 
+              value={filters.optionType || 'all'} 
+              onValueChange={(value) => handleFilterChange('optionType', value)}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="All Option Types" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Option Types</SelectItem>
+                <SelectItem value="swap">🔄 Car Swap</SelectItem>
+                <SelectItem value="marketplace">💎 Direct Sale</SelectItem>
+                <SelectItem value="escrow">🛡️ Escrow & Delivery</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Current Location Filter */}
+          <div>
+            <Label className="text-sm font-semibold mb-2 block">Current Location</Label>
+            <Input
+              type="text"
+              placeholder="City, State or Zip"
+              value={filters.location || ''}
+              onChange={(e) => handleFilterChange('location', e.target.value || null)}
+            />
+          </div>
+
           {/* Price Range */}
           {showPrice && (
             <div>
