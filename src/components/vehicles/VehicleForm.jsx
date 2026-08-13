@@ -8,8 +8,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { base44 } from "@/api/base44Client";
-import { Upload, X, AlertCircle, CheckCircle2, Camera } from "lucide-react";
+import { Upload, X, AlertCircle, CheckCircle2, Camera, Shield } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { COUNTRIES, getStatesProvinces, getCities } from "@/utils/locationData";
 
 const PHOTO_REQUIREMENTS = {
   exterior_front: { min: 2, label: "Exterior - Front View", description: "Full front view from different angles" },
@@ -26,42 +27,61 @@ const PHOTO_REQUIREMENTS = {
 export default function VehicleForm({ vehicle, onSave, onCancel, isLoading, isEdit = false }) {
   const isVerified = vehicle?.ownership_verification?.ownership_confirmed || vehicle?.status === 'active';
   const isLockedField = isEdit && isVerified;
-  const [formData, setFormData] = useState(vehicle || {
-    make: '',
-    model: '',
-    year: new Date().getFullYear(),
-    vin: '',
-    mileage: 0,
-    color: '',
-    transmission: 'automatic',
-    fuel_type: 'gasoline',
-    body_type: 'sedan',
-    condition: 'good',
-    description: '',
-    estimated_value: 0,
-    photos: {
-      exterior_front: [],
-      exterior_rear: [],
-      exterior_sides: [],
-      interior_front: [],
-      interior_rear: [],
-      dashboard: [],
-      tires: [],
-      engine: [],
-      damage_disclosure: []
-    },
-    disclosures: {
-      accidents: false,
-      accident_details: '',
-      mechanical_issues: false,
-      mechanical_details: '',
-      modifications: false,
-      modification_details: '',
-      liens: false,
-      lien_details: ''
-    },
-    status: 'draft',
-    location: { city: '', state: '', zip: '' },
+  const [formData, setFormData] = useState(() => {
+    const base = vehicle || {};
+    return {
+      make: base.make || '',
+      model: base.model || '',
+      year: base.year || new Date().getFullYear(),
+      vin: base.vin || '',
+      mileage: base.mileage || 0,
+      color: base.color || '',
+      transmission: base.transmission || 'automatic',
+      fuel_type: base.fuel_type || 'gasoline',
+      body_type: base.body_type || 'sedan',
+      condition: base.condition || 'good',
+      description: base.description || '',
+      estimated_value: base.estimated_value || 0,
+      photos: base.photos || {
+        exterior_front: [],
+        exterior_rear: [],
+        exterior_sides: [],
+        interior_front: [],
+        interior_rear: [],
+        dashboard: [],
+        tires: [],
+        engine: [],
+        damage_disclosure: []
+      },
+      disclosures: base.disclosures || {
+        accidents: false,
+        accident_details: '',
+        mechanical_issues: false,
+        mechanical_details: '',
+        modifications: false,
+        modification_details: '',
+        liens: false,
+        lien_details: ''
+      },
+      warranty_info: base.warranty_info || {
+        has_warranty: false,
+        warranty_type: 'bumper-to-bumper',
+        years_remaining: '',
+        mileage_remaining: '',
+        provider: '',
+        is_transferable: false,
+        expiration_date: '',
+        notes: ''
+      },
+      ownership_attestation: base.ownership_attestation || false,
+      status: base.status || 'draft',
+      location: {
+        country: base.location?.country || 'US',
+        city: base.location?.city || '',
+        state: base.location?.state || '',
+        zip: base.location?.zip || '',
+      },
+    };
   });
 
   const [uploading, setUploading] = useState(false);
@@ -132,6 +152,11 @@ export default function VehicleForm({ vehicle, onSave, onCancel, isLoading, isEd
 
     if (!formData.estimated_value || formData.estimated_value <= 0) {
       setValidationErrors(['Please provide an estimated value for your vehicle']);
+      return;
+    }
+
+    if (!formData.ownership_attestation) {
+      setValidationErrors(['You must attest that the vehicle is fully paid off and wholly owned by you to list it.']);
       return;
     }
 
@@ -351,30 +376,100 @@ export default function VehicleForm({ vehicle, onSave, onCancel, isLoading, isEd
           {/* Location */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Location</h3>
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="grid md:grid-cols-4 gap-4">
+              <div>
+                <Label>Country</Label>
+                <Select
+                  value={formData.location?.country || 'US'}
+                  onValueChange={(value) => setFormData({
+                    ...formData,
+                    location: {
+                      ...formData.location,
+                      country: value,
+                      state: '',
+                      city: ''
+                    }
+                  })}
+                >
+                  <SelectTrigger className="mt-1">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {COUNTRIES.map(c => (
+                      <SelectItem key={c.code} value={c.code}>{c.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label>State / Province</Label>
+                <Select
+                  value={formData.location?.state || ''}
+                  onValueChange={(value) => setFormData({
+                    ...formData,
+                    location: {
+                      ...formData.location,
+                      state: value,
+                      city: ''
+                    }
+                  })}
+                >
+                  <SelectTrigger className="mt-1">
+                    <SelectValue placeholder="Select" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {getStatesProvinces(formData.location?.country || 'US').map(s => (
+                      <SelectItem key={s.code} value={s.code}>{s.name} ({s.code})</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
               <div>
                 <Label>City</Label>
-                <Input
-                  value={formData.location?.city || ''}
-                  onChange={(e) => setFormData({...formData, location: {...formData.location, city: e.target.value}})}
-                  className="mt-1"
-                />
+                {getCities(formData.location?.state, formData.location?.country || 'US').length > 0 ? (
+                  <Select
+                    value={formData.location?.city || ''}
+                    onValueChange={(value) => setFormData({
+                      ...formData,
+                      location: {
+                        ...formData.location,
+                        city: value
+                      }
+                    })}
+                  >
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Select" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {getCities(formData.location?.state, formData.location?.country || 'US').map(c => (
+                        <SelectItem key={c} value={c}>{c}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <Input
+                    value={formData.location?.city || ''}
+                    onChange={(e) => setFormData({
+                      ...formData,
+                      location: { ...formData.location, city: e.target.value }
+                    })}
+                    placeholder="City"
+                    className="mt-1"
+                  />
+                )}
               </div>
+
               <div>
-                <Label>State</Label>
-                <Input
-                  value={formData.location?.state || ''}
-                  onChange={(e) => setFormData({...formData, location: {...formData.location, state: e.target.value}})}
-                  maxLength={2}
-                  placeholder="CA"
-                  className="mt-1"
-                />
-              </div>
-              <div>
-                <Label>ZIP Code</Label>
+                <Label>ZIP / Postal Code</Label>
                 <Input
                   value={formData.location?.zip || ''}
-                  onChange={(e) => setFormData({...formData, location: {...formData.location, zip: e.target.value}})}
+                  onChange={(e) => setFormData({
+                    ...formData,
+                    location: { ...formData.location, zip: e.target.value }
+                  })}
+                  placeholder="ZIP"
                   className="mt-1"
                 />
               </div>
@@ -492,6 +587,144 @@ export default function VehicleForm({ vehicle, onSave, onCancel, isLoading, isEd
                       })}
                       className="mt-2"
                     />
+                  )}
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 border-t pt-4 mt-4 border-slate-200">
+                <Checkbox
+                  id="ownership-attestation"
+                  checked={formData.ownership_attestation}
+                  onCheckedChange={(checked) => setFormData({
+                    ...formData,
+                    ownership_attestation: checked
+                  })}
+                />
+                <div className="flex-1">
+                  <Label htmlFor="ownership-attestation" className="text-amber-900 font-semibold cursor-pointer">Ownership & Loan Verification *</Label>
+                  <p className="text-xs text-slate-600 mt-1">
+                    I attest that this vehicle is fully paid off, wholly owned by me (or my spouse/immediate family), and has no active liens or outstanding loans.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Warranty Information */}
+          <div>
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <Shield className="w-5 h-5 text-amber-500" />
+              Warranty Information
+            </h3>
+            <div className="space-y-4 bg-slate-50 p-6 rounded-xl">
+              <div className="flex items-start gap-3">
+                <Checkbox
+                  id="has-warranty"
+                  checked={formData.warranty_info.has_warranty}
+                  onCheckedChange={(checked) => setFormData({
+                    ...formData,
+                    warranty_info: {...formData.warranty_info, has_warranty: checked}
+                  })}
+                />
+                <div className="flex-1">
+                  <Label htmlFor="has-warranty" className="cursor-pointer">Vehicle has an active warranty</Label>
+                  {formData.warranty_info.has_warranty && (
+                    <div className="grid md:grid-cols-2 gap-4 mt-4">
+                      <div>
+                        <Label>Warranty Type</Label>
+                        <Select
+                          value={formData.warranty_info.warranty_type}
+                          onValueChange={(value) => setFormData({
+                            ...formData,
+                            warranty_info: {...formData.warranty_info, warranty_type: value}
+                          })}
+                        >
+                          <SelectTrigger className="mt-1">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="bumper-to-bumper">Bumper-to-Bumper</SelectItem>
+                            <SelectItem value="drivetrain">Drivetrain Only</SelectItem>
+                            <SelectItem value="maintenance">Maintenance/Dealer Warranty</SelectItem>
+                            <SelectItem value="extended">Extended Warranty</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <Label>Warranty Provider</Label>
+                        <Input
+                          value={formData.warranty_info.provider}
+                          onChange={(e) => setFormData({
+                            ...formData,
+                            warranty_info: {...formData.warranty_info, provider: e.target.value}
+                          })}
+                          placeholder="e.g., Ford Protect, CarShield"
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label>Years Remaining</Label>
+                        <Input
+                          type="number"
+                          value={formData.warranty_info.years_remaining}
+                          onChange={(e) => setFormData({
+                            ...formData,
+                            warranty_info: {...formData.warranty_info, years_remaining: e.target.value}
+                          })}
+                          placeholder="e.g., 2"
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label>Mileage Remaining</Label>
+                        <Input
+                          type="number"
+                          value={formData.warranty_info.mileage_remaining}
+                          onChange={(e) => setFormData({
+                            ...formData,
+                            warranty_info: {...formData.warranty_info, mileage_remaining: e.target.value}
+                          })}
+                          placeholder="e.g., 24000"
+                          className="mt-1"
+                        />
+                      </div>
+                      <div>
+                        <Label>Expiration Date</Label>
+                        <Input
+                          type="date"
+                          value={formData.warranty_info.expiration_date}
+                          onChange={(e) => setFormData({
+                            ...formData,
+                            warranty_info: {...formData.warranty_info, expiration_date: e.target.value}
+                          })}
+                          className="mt-1"
+                        />
+                      </div>
+                      <div className="flex items-center gap-2 pt-6">
+                        <Checkbox
+                          id="warranty-transferable"
+                          checked={formData.warranty_info.is_transferable}
+                          onCheckedChange={(checked) => setFormData({
+                            ...formData,
+                            warranty_info: {...formData.warranty_info, is_transferable: checked}
+                          })}
+                        />
+                        <Label htmlFor="warranty-transferable" className="cursor-pointer">Warranty is transferable to new owner</Label>
+                      </div>
+                      <div className="md:col-span-2">
+                        <Label>Warranty Notes / Details</Label>
+                        <Textarea
+                          value={formData.warranty_info.notes}
+                          onChange={(e) => setFormData({
+                            ...formData,
+                            warranty_info: {...formData.warranty_info, notes: e.target.value}
+                          })}
+                          placeholder="Provide any additional warranty terms or coverage details..."
+                          className="mt-1"
+                          rows={2}
+                        />
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>

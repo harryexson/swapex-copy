@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { User, Car, Heart, TrendingUp, Star, Plus, Edit2, Trash2, Sparkles, Mail, Phone, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/lib/AuthContext";
 import { createPageUrl } from "@/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -61,6 +62,41 @@ export default function ProfilePage() {
     priority: 'medium',
     notes: '',
   });
+
+  const { updatePassword } = useAuth();
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordUpdating, setPasswordUpdating] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordSuccess, setPasswordSuccess] = useState(false);
+
+  const handlePasswordChange = async (e) => {
+    e.preventDefault();
+    setPasswordError("");
+    setPasswordSuccess(false);
+
+    if (newPassword.length < 8) {
+      setPasswordError("Password must be at least 8 characters long.");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPasswordError("Passwords do not match.");
+      return;
+    }
+
+    setPasswordUpdating(true);
+    try {
+      await updatePassword(newPassword);
+      setPasswordSuccess(true);
+      setNewPassword("");
+      setConfirmPassword("");
+    } catch (err) {
+      setPasswordError(err.message || "Failed to update password. Please try again.");
+    } finally {
+      setPasswordUpdating(false);
+    }
+  };
 
   React.useEffect(() => {
     base44.auth.me().then(setUser).catch(() => setUser(null));
@@ -350,9 +386,8 @@ export default function ProfilePage() {
           </DialogContent>
         </Dialog>
 
-        {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-8 bg-white shadow-md">
+          <TabsList className="mb-8 bg-white shadow-md w-full justify-start overflow-x-auto overflow-y-hidden whitespace-nowrap scrollbar-none py-1 h-auto flex-nowrap">
             <TabsTrigger value="overview" className="px-8">
               <User className="w-4 h-4 mr-2" />
               Overview
@@ -429,8 +464,46 @@ export default function ProfilePage() {
                       <Badge className="bg-emerald-100 text-emerald-800">
                         {user.account_status || 'Active'}
                       </Badge>
-                    </div>
                   </div>
+                </div>
+
+                <div className="pt-6 border-t mt-6">
+                  <h3 className="text-lg font-semibold text-slate-900 mb-4">Security Settings</h3>
+                  <form onSubmit={handlePasswordChange} className="space-y-4 max-w-md bg-slate-50 p-6 rounded-xl border border-slate-100">
+                    <div>
+                      <Label htmlFor="new-password">New Password</Label>
+                      <Input
+                        id="new-password"
+                        type="password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="mt-1 bg-white"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="confirm-password">Confirm New Password</Label>
+                      <Input
+                        id="confirm-password"
+                        type="password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        placeholder="••••••••"
+                        className="mt-1 bg-white"
+                        required
+                      />
+                    </div>
+                    {passwordError && (
+                      <p className="text-sm text-red-600 bg-red-50 p-2 rounded">{passwordError}</p>
+                    )}
+                    {passwordSuccess && (
+                      <p className="text-sm text-emerald-700 bg-emerald-50 p-2 rounded">Password updated successfully!</p>
+                    )}
+                    <Button type="submit" disabled={passwordUpdating} className="bg-amber-500 hover:bg-amber-600 text-white">
+                      {passwordUpdating ? 'Updating...' : 'Update Password'}
+                    </Button>
+                  </form>
                 </div>
               </CardContent>
             </Card>

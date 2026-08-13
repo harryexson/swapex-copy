@@ -343,8 +343,7 @@ export default function AdvancedFilters({ filters, onFilterChange, onReset, show
                         : ''
                     }`}
                     onClick={() => {
-                      handleFilterChange('minPrice', preset.min);
-                      handleFilterChange('maxPrice', preset.max);
+                      onFilterChange({ ...filters, minPrice: preset.min, maxPrice: preset.max });
                     }}
                   >
                     {preset.label}
@@ -353,7 +352,7 @@ export default function AdvancedFilters({ filters, onFilterChange, onReset, show
               </div>
             </div>
           )}
-
+ 
           {/* Quick Mileage Presets */}
           <div>
             <Label className="text-sm font-semibold mb-3 block">Quick Mileage Filters</Label>
@@ -374,8 +373,7 @@ export default function AdvancedFilters({ filters, onFilterChange, onReset, show
                       : ''
                   }`}
                   onClick={() => {
-                    handleFilterChange('minMileage', preset.min);
-                    handleFilterChange('maxMileage', preset.max);
+                    onFilterChange({ ...filters, minMileage: preset.min, maxMileage: preset.max });
                   }}
                 >
                   {preset.label}

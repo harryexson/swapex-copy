@@ -20,6 +20,7 @@ import {
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
+import { formatPrice } from "@/utils/locationData";
 import { SWAPEX_LOGO_URL, BRAND_NAME } from "../components/brand/Logo";
 
 export default function PricingPage() {
@@ -27,6 +28,7 @@ export default function PricingPage() {
   const [isAnnual, setIsAnnual] = useState(false);
   const [loadingPlan, setLoadingPlan] = useState(null);
   const [platform, setPlatform] = useState("exchange");
+  const [currency, setCurrency] = useState("USD");
 
   React.useEffect(() => {
     base44.auth.me().then(setUser).catch(() => setUser(null));
@@ -88,7 +90,7 @@ export default function PricingPage() {
 
   const PlanCard = ({ plan, featured = false }) => {
     const price = isAnnual ? plan.price_annual : plan.price_monthly;
-    const priceDisplay = isAnnual ? (plan.price_annual / 12).toFixed(0) : plan.price_monthly;
+    const priceDisplay = isAnnual ? Math.round(plan.price_annual / 12) : plan.price_monthly;
     const { savings, percent } = getAnnualSavings(plan.price_monthly, plan.price_annual);
 
     return (
@@ -115,16 +117,16 @@ export default function PricingPage() {
           <CardContent className="space-y-6">
             <div className="text-center">
               <div className="flex items-baseline justify-center gap-1">
-                <span className="text-5xl font-bold text-slate-900">${priceDisplay}</span>
+                <span className="text-5xl font-bold text-slate-900">{formatPrice(priceDisplay, currency)}</span>
                 <span className="text-slate-600">/mo</span>
               </div>
               {isAnnual && (
                 <div className="mt-2">
                   <Badge className="bg-emerald-100 text-emerald-800">
-                    Save ${savings}/year ({percent}% off)
+                    Save {formatPrice(savings, currency)}/year ({percent}% off)
                   </Badge>
                   <p className="text-sm text-slate-500 mt-1">
-                    Billed annually at ${plan.price_annual}
+                    Billed annually at {formatPrice(plan.price_annual, currency)}
                   </p>
                 </div>
               )}
@@ -189,24 +191,47 @@ export default function PricingPage() {
           </p>
         </div>
 
-        {/* Billing Toggle */}
-        <div className="flex items-center justify-center gap-4 mb-12">
-          <span className={`font-medium ${!isAnnual ? 'text-slate-900' : 'text-slate-500'}`}>
-            Monthly
-          </span>
-          <Switch 
-            checked={isAnnual} 
-            onCheckedChange={setIsAnnual}
-            className="data-[state=checked]:bg-amber-500"
-          />
-          <span className={`font-medium ${isAnnual ? 'text-slate-900' : 'text-slate-500'}`}>
-            Annual
-          </span>
-          {isAnnual && (
-            <Badge className="bg-emerald-100 text-emerald-800 ml-2">
-              Save up to 17%
-            </Badge>
-          )}
+        {/* Billing & Currency Toggle */}
+        <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-12">
+          <div className="flex items-center gap-4">
+            <span className={`font-medium ${!isAnnual ? 'text-slate-900' : 'text-slate-500'}`}>
+              Monthly
+            </span>
+            <Switch 
+              checked={isAnnual} 
+              onCheckedChange={setIsAnnual}
+              className="data-[state=checked]:bg-amber-500"
+            />
+            <span className={`font-medium ${isAnnual ? 'text-slate-900' : 'text-slate-500'}`}>
+              Annual
+            </span>
+            {isAnnual && (
+              <Badge className="bg-emerald-100 text-emerald-800 ml-2">
+                Save up to 17%
+              </Badge>
+            )}
+          </div>
+
+          <div className="hidden md:block w-px h-6 bg-slate-200" />
+
+          <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <Button
+              variant={currency === "USD" ? "default" : "ghost"}
+              size="sm"
+              onClick={() => setCurrency("USD")}
+              className={`rounded-lg px-4 ${currency === "USD" ? "bg-white text-slate-900 shadow-sm hover:bg-white" : "text-slate-600 hover:bg-slate-200"}`}
+            >
+              USD ($)
+            </Button>
+            <Button
+              variant={currency === "CAD" ? "default" : "ghost"}
+              size="sm"
+              onClick={() => setCurrency("CAD")}
+              className={`rounded-lg px-4 ${currency === "CAD" ? "bg-white text-slate-900 shadow-sm hover:bg-white" : "text-slate-600 hover:bg-slate-200"}`}
+            >
+              CAD (CA$)
+            </Button>
+          </div>
         </div>
 
         {/* Platform Selection */}

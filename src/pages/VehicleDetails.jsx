@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { ArrowLeft, Gauge, Fuel, Calendar, MapPin, CheckCircle2, Send, FileText, Eye } from "lucide-react";
+import { ArrowLeft, Gauge, Fuel, Calendar, MapPin, CheckCircle2, Send, FileText, Eye, Shield } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -287,6 +287,51 @@ export default function VehicleDetailsPage() {
                             <span className="text-slate-600">Condition</span>
                             <span className="font-medium text-slate-900 capitalize">{vehicle.condition}</span>
                           </div>
+                        </div>
+                      </div>
+
+                      {vehicle.warranty_info?.has_warranty && (
+                        <div>
+                          <h3 className="text-xl font-bold text-slate-900 mb-3 mt-6">Warranty Coverage</h3>
+                          <div className="grid grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl">
+                            <div className="flex justify-between py-2 border-b border-slate-200">
+                              <span className="text-slate-600">Type</span>
+                              <span className="font-medium text-slate-900 capitalize">{vehicle.warranty_info.warranty_type?.replace('-', ' ')}</span>
+                            </div>
+                            <div className="flex justify-between py-2 border-b border-slate-200">
+                              <span className="text-slate-600">Provider</span>
+                              <span className="font-medium text-slate-900">{vehicle.warranty_info.provider || 'N/A'}</span>
+                            </div>
+                            <div className="flex justify-between py-2 border-b border-slate-200 col-span-2">
+                              <span className="text-slate-600">Remaining Details</span>
+                              <span className="font-medium text-slate-900">
+                                {vehicle.warranty_info.years_remaining ? `${vehicle.warranty_info.years_remaining} years` : ''}
+                                {vehicle.warranty_info.years_remaining && vehicle.warranty_info.mileage_remaining ? ' / ' : ''}
+                                {vehicle.warranty_info.mileage_remaining ? `${parseInt(vehicle.warranty_info.mileage_remaining).toLocaleString()} mi` : ''}
+                                {!vehicle.warranty_info.years_remaining && !vehicle.warranty_info.mileage_remaining ? 'Active' : ''}
+                              </span>
+                            </div>
+                            <div className="flex justify-between py-2 border-b border-slate-200 col-span-2">
+                              <span className="text-slate-600">Transferable</span>
+                              <span className="font-medium text-slate-900">{vehicle.warranty_info.is_transferable ? 'Yes' : 'No'}</span>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="border-t pt-4 mt-6">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <Shield className="w-5 h-5 text-emerald-600" />
+                          <span className="font-semibold text-slate-900">Ownership Status:</span>
+                          {vehicle.ownership_verified ? (
+                            <Badge className="bg-blue-100 text-blue-800 border-none">
+                              Verified Owner
+                            </Badge>
+                          ) : (
+                            <Badge className="bg-emerald-100 text-emerald-800 border-none">
+                              Wholly Owned (No Liens)
+                            </Badge>
+                          )}
                         </div>
                       </div>
                     </div>

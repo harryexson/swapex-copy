@@ -418,9 +418,9 @@ export default function Layout({ children }) {
         <main className="flex-1 flex flex-col">
           <header className="bg-white border-b border-slate-200 px-6 py-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4 md:hidden">
+              <div className="flex items-center gap-4">
                 <SidebarTrigger className="hover:bg-slate-100 p-2 rounded-lg transition-colors duration-200" />
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 md:hidden">
                   <img 
                     src={SWAPEX_LOGO_URL}
                     alt={BRAND_NAME}
@@ -428,10 +428,31 @@ export default function Layout({ children }) {
                   />
                   <h1 className="text-xl font-bold text-slate-900">{BRAND_NAME}</h1>
                 </div>
+                <h1 className="hidden md:block text-xl font-bold text-slate-800">
+                  {(() => {
+                    const path = location.pathname.replace(/^\//, '');
+                    if (!path) return 'Dashboard';
+                    return path
+                      .replace(/([A-Z])/g, ' $1')
+                      .replace(/[-_]/g, ' ')
+                      .trim();
+                  })()}
+                </h1>
               </div>
-              <div className="hidden md:block" />
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-4">
+                {user && (
+                  <Link to={createPageUrl("CompareVehicles")} className="text-slate-600 hover:text-slate-900 transition-colors" title="Compare Vehicles">
+                    <Scale className="w-5 h-5" />
+                  </Link>
+                )}
                 {user && <NotificationBell userEmail={user.email} />}
+                {user && (
+                  <Link to={createPageUrl("Profile")} title="My Profile">
+                    <div className="w-8 h-8 bg-amber-500 hover:bg-amber-600 rounded-full flex items-center justify-center text-white font-semibold text-sm transition-colors cursor-pointer">
+                      {user.full_name?.[0]?.toUpperCase() || 'U'}
+                    </div>
+                  </Link>
+                )}
               </div>
             </div>
           </header>

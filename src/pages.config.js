@@ -40,6 +40,8 @@ import Home from './pages/Home';
 import AdminVehicleManagement from './pages/AdminVehicleManagement';
 import FinancingTools from './pages/FinancingTools';
 import AppointmentBooking from './pages/AppointmentBooking';
+import Login from './pages/Login';
+import Register from './pages/Register';
 import __Layout from './Layout.jsx';
 
 
@@ -86,10 +88,12 @@ export const PAGES = {
     "AdminVehicleManagement": AdminVehicleManagement,
     "FinancingTools": FinancingTools,
     "AppointmentBooking": AppointmentBooking,
+    "Login": Login,
+    "Register": Register,
 }
 
 export const pagesConfig = {
-    mainPage: "Membership",
+    mainPage: "Home",
     Pages: PAGES,
     Layout: __Layout,
 };

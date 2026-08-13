@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { base44 } from "@/api/base44Client";
 import { Camera, Save, X, Loader2 } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { COUNTRIES, getStatesProvinces, getCities } from "@/utils/locationData";
 
 export default function ProfileEditor({ user, onSave, onCancel }) {
   const [formData, setFormData] = useState({
@@ -15,6 +17,7 @@ export default function ProfileEditor({ user, onSave, onCancel }) {
     bio: user?.bio || '',
     profile_photo: user?.profile_photo || '',
     location: {
+      country: user?.location?.country || 'US',
       city: user?.location?.city || '',
       state: user?.location?.state || '',
       zip: user?.location?.zip || '',
@@ -109,29 +112,93 @@ export default function ProfileEditor({ user, onSave, onCancel }) {
           {/* Location */}
           <div>
             <Label className="mb-2 block">Location</Label>
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div>
-                <Input
-                  value={formData.location.city}
-                  onChange={(e) => setFormData({
+                <Label className="text-xs text-slate-600">Country</Label>
+                <Select
+                  value={formData.location.country}
+                  onValueChange={(value) => setFormData({
                     ...formData,
-                    location: { ...formData.location, city: e.target.value }
+                    location: {
+                      ...formData.location,
+                      country: value,
+                      state: '',
+                      city: ''
+                    }
                   })}
-                  placeholder="City"
-                />
+                >
+                  <SelectTrigger className="mt-1">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {COUNTRIES.map(c => (
+                      <SelectItem key={c.code} value={c.code}>{c.name}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
+
               <div>
-                <Input
+                <Label className="text-xs text-slate-600">State / Province</Label>
+                <Select
                   value={formData.location.state}
-                  onChange={(e) => setFormData({
+                  onValueChange={(value) => setFormData({
                     ...formData,
-                    location: { ...formData.location, state: e.target.value }
+                    location: {
+                      ...formData.location,
+                      state: value,
+                      city: ''
+                    }
                   })}
-                  placeholder="State"
-                  maxLength={2}
-                />
+                >
+                  <SelectTrigger className="mt-1">
+                    <SelectValue placeholder="Select" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {getStatesProvinces(formData.location.country).map(s => (
+                      <SelectItem key={s.code} value={s.code}>{s.name} ({s.code})</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
+
               <div>
+                <Label className="text-xs text-slate-600">City</Label>
+                {getCities(formData.location.state, formData.location.country).length > 0 ? (
+                  <Select
+                    value={formData.location.city}
+                    onValueChange={(value) => setFormData({
+                      ...formData,
+                      location: {
+                        ...formData.location,
+                        city: value
+                      }
+                    })}
+                  >
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Select" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {getCities(formData.location.state, formData.location.country).map(c => (
+                        <SelectItem key={c} value={c}>{c}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <Input
+                    value={formData.location.city}
+                    onChange={(e) => setFormData({
+                      ...formData,
+                      location: { ...formData.location, city: e.target.value }
+                    })}
+                    placeholder="City"
+                    className="mt-1"
+                  />
+                )}
+              </div>
+
+              <div>
+                <Label className="text-xs text-slate-600">ZIP / Postal Code</Label>
                 <Input
                   value={formData.location.zip}
                   onChange={(e) => setFormData({
@@ -139,6 +206,7 @@ export default function ProfileEditor({ user, onSave, onCancel }) {
                     location: { ...formData.location, zip: e.target.value }
                   })}
                   placeholder="ZIP"
+                  className="mt-1"
                 />
               </div>
             </div>

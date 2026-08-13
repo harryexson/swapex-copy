@@ -276,6 +276,51 @@ export default function MarketplaceVehicleDetailsPage() {
                       </div>
                     </div>
                   </div>
+
+                  {vehicle.warranty_info?.has_warranty && (
+                    <div className="mt-6">
+                      <h3 className="text-xl font-bold text-white mb-3">Warranty Coverage</h3>
+                      <div className="grid grid-cols-2 gap-4 bg-slate-800/40 p-4 rounded-xl border border-slate-700">
+                        <div className="flex justify-between py-2 border-b border-slate-700">
+                          <span className="text-slate-400">Type</span>
+                          <span className="font-medium text-white capitalize">{vehicle.warranty_info.warranty_type?.replace('-', ' ')}</span>
+                        </div>
+                        <div className="flex justify-between py-2 border-b border-slate-700">
+                          <span className="text-slate-400">Provider</span>
+                          <span className="font-medium text-white">{vehicle.warranty_info.provider || 'N/A'}</span>
+                        </div>
+                        <div className="flex justify-between py-2 border-b border-slate-700 col-span-2">
+                          <span className="text-slate-400">Remaining Details</span>
+                          <span className="font-medium text-white">
+                            {vehicle.warranty_info.years_remaining ? `${vehicle.warranty_info.years_remaining} years` : ''}
+                            {vehicle.warranty_info.years_remaining && vehicle.warranty_info.mileage_remaining ? ' / ' : ''}
+                            {vehicle.warranty_info.mileage_remaining ? `${parseInt(vehicle.warranty_info.mileage_remaining).toLocaleString()} mi` : ''}
+                            {!vehicle.warranty_info.years_remaining && !vehicle.warranty_info.mileage_remaining ? 'Active' : ''}
+                          </span>
+                        </div>
+                        <div className="flex justify-between py-2 border-b border-slate-700 col-span-2">
+                          <span className="text-slate-400">Transferable</span>
+                          <span className="font-medium text-white">{vehicle.warranty_info.is_transferable ? 'Yes' : 'No'}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="border-t border-slate-700 pt-4 mt-6">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <ShieldCheck className="w-5 h-5 text-emerald-400" />
+                      <span className="font-semibold text-white">Ownership Status:</span>
+                      {vehicle.ownership_verified ? (
+                        <Badge className="bg-blue-900/50 text-blue-300 border-blue-800">
+                          Verified Owner
+                        </Badge>
+                      ) : (
+                        <Badge className="bg-emerald-900/50 text-emerald-300 border-emerald-800">
+                          Wholly Owned (No Liens)
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </CardContent>
             </Card>
