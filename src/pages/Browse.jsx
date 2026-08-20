@@ -1,23 +1,33 @@
-import React, { useState, useMemo } from "react";
-import { useLocation } from "react-router-dom";
+import React, { useState, useMemo, useEffect } from "react";
+import { useLocation, Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
 import VehicleCard from "../components/vehicles/VehicleCard";
-import MarketplaceVehicleCard from "../components/marketplace/MarketplaceVehicleCard";
 import SearchBar from "../components/vehicles/SearchBar";
 import AdvancedFilters from "../components/vehicles/AdvancedFilters";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { ArrowUpDown } from "lucide-react";
+import { ArrowUpDown, Repeat, Sparkles, SlidersHorizontal, ShieldCheck, MapPin } from "lucide-react";
+import { INITIAL_SWAP_VEHICLES } from "@/api/mockData";
+import { useAuth } from "@/lib/AuthContext";
+import { toast } from "sonner";
 
 export default function BrowsePage() {
+  const { user } = useAuth();
+  const location = useLocation();
+
   const [searchTerm, setSearchTerm] = useState("");
+  const [sortBy, setSortBy] = useState("date_newest");
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
+
   const [filters, setFilters] = useState({
     bodyType: 'all',
     fuelType: 'all',
     transmission: 'all',
+    drivetrain: 'all',
     condition: [],
     carfaxVerified: false,
     minPrice: null,
@@ -28,193 +38,55 @@ export default function BrowsePage() {
     maxYear: null,
     make: null,
     model: null,
-    drivetrain: null,
-    color: null,
-    optionType: 'swap',
-    location: null,
+    targetMake: null,
+    swapType: 'all',
+    swapWindow: 'all',
+    deliveryRequired: false,
+    collectionRequired: false,
+    city: null,
+    state: null,
+    distanceRadius: 'all'
   });
-  const [sortBy, setSortBy] = useState('date_newest');
-  const [user, setUser] = useState(null);
 
-  const location = useLocation();
-
-  React.useEffect(() => {
-    base44.auth.me().then(setUser).catch(() => setUser(null));
-    
+  useEffect(() => {
     const params = new URLSearchParams(location.search);
     const qMake = params.get('make');
     const qModel = params.get('model');
-    const qLocation = params.get('location');
-    const qBodyType = params.get('bodyType');
+    const qSearch = params.get('q');
+    const qBody = params.get('bodyType');
     
-    if (qMake || qModel || qLocation || qBodyType) {
+    if (qMake || qModel || qSearch || qBody) {
       setFilters(prev => ({
         ...prev,
         make: qMake || prev.make,
         model: qModel || prev.model,
-        bodyType: qBodyType || prev.bodyType,
-        location: qLocation || prev.location,
+        bodyType: qBody || prev.bodyType,
       }));
-      if (qLocation) {
-        setSearchTerm(qLocation);
-      }
+      if (qSearch) setSearchTerm(qSearch);
+      if (qMake && !qSearch) setSearchTerm(qMake);
     }
   }, [location.search]);
 
-  const { data: swapVehicles = [], isLoading: isLoadingSwaps } = useQuery({
-    queryKey: ['swap-vehicles'],
+  // Load swap vehicles
+  const { data: swapVehicles = INITIAL_SWAP_VEHICLES, isLoading } = useQuery({
+    queryKey: ['swap-vehicles-list'],
     queryFn: async () => {
       try {
-        const allVehicles = await base44.entities.Vehicle.list('-created_date');
-        return allVehicles.map(v => ({ ...v, optionType: 'swap' }));
-      } catch (err) {
-        console.error('Error fetching swap vehicles:', err);
-        return [];
+        const list = await base44.entities.Vehicle.list('-created_date');
+        if (list && list.length > 0) return list;
+        return INITIAL_SWAP_VEHICLES;
+      } catch {
+        return INITIAL_SWAP_VEHICLES;
       }
     },
   });
-
-  const { data: saleVehicles = [], isLoading: isLoadingSales } = useQuery({
-    queryKey: ['sale-vehicles'],
-    queryFn: async () => {
-      try {
-        const allVehicles = await base44.entities.VehicleForSale.list('-created_date');
-        return allVehicles.map(v => ({ ...v, optionType: 'marketplace' }));
-      } catch (err) {
-        console.error('Error fetching sale vehicles:', err);
-        return [];
-      }
-    },
-  });
-
-  const vehicles = useMemo(() => {
-    return [...swapVehicles, ...saleVehicles];
-  }, [swapVehicles, saleVehicles]);
-
-  const isLoading = isLoadingSwaps || isLoadingSales;
-  const error = null;
-
-  const filteredVehicles = useMemo(() => {
-    let filtered = vehicles.filter(vehicle => {
-      // Don't show user's own vehicles
-      if (vehicle.created_by === user?.email) return false;
-      
-      // Only show active vehicles
-      if (vehicle.status !== 'active') return false;
-      
-      // Search filter - check multiple attributes
-      if (searchTerm) {
-        const searchLower = searchTerm.toLowerCase();
-        const matchesSearch = 
-          vehicle.make?.toLowerCase().includes(searchLower) ||
-          vehicle.model?.toLowerCase().includes(searchLower) ||
-          vehicle.year?.toString().includes(searchLower) ||
-          vehicle.color?.toLowerCase().includes(searchLower) ||
-          vehicle.location?.city?.toLowerCase().includes(searchLower) ||
-          vehicle.location?.state?.toLowerCase().includes(searchLower) ||
-          vehicle.location?.zip?.toLowerCase().includes(searchLower) ||
-          `${vehicle.year} ${vehicle.make} ${vehicle.model}`.toLowerCase().includes(searchLower);
-        
-        if (!matchesSearch) return false;
-      }
-
-      // Option Type filter
-      if (filters.optionType && filters.optionType !== "all") {
-        if (filters.optionType === "swap" && vehicle.optionType !== "swap") return false;
-        if (filters.optionType === "marketplace" && vehicle.optionType !== "marketplace") return false;
-        if (filters.optionType === "escrow") {
-          // Escrow/delivery vehicles are verified listings
-          if (!vehicle.carfax_verified && !vehicle.ownership_verified) return false;
-        }
-      }
-
-      // Current Location filter
-      if (filters.location) {
-        const locLower = filters.location.toLowerCase();
-        const matchesLocation =
-          vehicle.location?.city?.toLowerCase().includes(locLower) ||
-          vehicle.location?.state?.toLowerCase().includes(locLower) ||
-          vehicle.location?.zip?.toLowerCase().includes(locLower);
-        if (!matchesLocation) return false;
-      }
-      
-      // Body type filter
-      if (filters.bodyType !== "all" && vehicle.body_type !== filters.bodyType) return false;
-      
-      // Fuel type filter
-      if (filters.fuelType !== "all" && vehicle.fuel_type !== filters.fuelType) return false;
-      
-      // Transmission filter
-      if (filters.transmission !== "all" && vehicle.transmission !== filters.transmission) return false;
-      
-      // Condition filter
-      if (filters.condition.length > 0 && !filters.condition.includes(vehicle.condition)) return false;
-      
-      // Carfax verified filter
-      if (filters.carfaxVerified && !vehicle.carfax_verified) return false;
-      
-      // Price range filter (estimated_value for swap, asking_price for sale)
-      const vehiclePrice = vehicle.optionType === 'marketplace' ? (vehicle.asking_price || 0) : (vehicle.estimated_value || 0);
-      if (filters.minPrice && vehiclePrice < filters.minPrice) return false;
-      if (filters.maxPrice && vehiclePrice > filters.maxPrice) return false;
-      
-      // Mileage filter
-      if (filters.minMileage && vehicle.mileage < filters.minMileage) return false;
-      if (filters.maxMileage && vehicle.mileage > filters.maxMileage) return false;
-      
-      // Year filter
-      if (filters.minYear && vehicle.year < filters.minYear) return false;
-      if (filters.maxYear && vehicle.year > filters.maxYear) return false;
-      
-      // Make filter
-      if (filters.make && vehicle.make?.toLowerCase() !== filters.make.toLowerCase()) return false;
-      
-      // Model filter
-      if (filters.model && !vehicle.model?.toLowerCase().includes(filters.model.toLowerCase())) return false;
-      
-      // Drivetrain filter
-      if (filters.drivetrain && vehicle.drivetrain !== filters.drivetrain) return false;
-      
-      // Color filter
-      if (filters.color && vehicle.color?.toLowerCase() !== filters.color.toLowerCase()) return false;
-      
-      return true;
-    });
-
-    // Apply sorting
-    filtered.sort((a, b) => {
-      const aVal = a.optionType === 'marketplace' ? (a.asking_price || 0) : (a.estimated_value || 0);
-      const bVal = b.optionType === 'marketplace' ? (b.asking_price || 0) : (b.estimated_value || 0);
-      switch (sortBy) {
-        case 'price_low':
-          return aVal - bVal;
-        case 'price_high':
-          return bVal - aVal;
-        case 'mileage_low':
-          return (a.mileage || 0) - (b.mileage || 0);
-        case 'mileage_high':
-          return (b.mileage || 0) - (a.mileage || 0);
-        case 'year_newest':
-          return (b.year || 0) - (a.year || 0);
-        case 'year_oldest':
-          return (a.year || 0) - (b.year || 0);
-        case 'date_newest':
-          return new Date(b.created_date) - new Date(a.created_date);
-        case 'date_oldest':
-          return new Date(a.created_date) - new Date(b.created_date);
-        default:
-          return 0;
-      }
-    });
-
-    return filtered;
-  }, [vehicles, user, searchTerm, filters, sortBy]);
 
   const handleResetFilters = () => {
     setFilters({
       bodyType: 'all',
       fuelType: 'all',
       transmission: 'all',
+      drivetrain: 'all',
       condition: [],
       carfaxVerified: false,
       minPrice: null,
@@ -225,121 +97,268 @@ export default function BrowsePage() {
       maxYear: null,
       make: null,
       model: null,
-      drivetrain: null,
-      color: null,
-      optionType: 'swap',
-      location: null,
+      targetMake: null,
+      swapType: 'all',
+      swapWindow: 'all',
+      deliveryRequired: false,
+      collectionRequired: false,
+      city: null,
+      state: null,
+      distanceRadius: 'all'
     });
-    setSearchTerm('');
-    setSortBy('date_newest');
+    setSearchTerm("");
+    setCurrentPage(1);
+    toast.success("Filters reset to default");
   };
 
+  const filteredVehicles = useMemo(() => {
+    let result = [...swapVehicles];
+
+    // Search query filter
+    if (searchTerm) {
+      const q = searchTerm.toLowerCase();
+      result = result.filter(v => {
+        const fullTitle = `${v.year} ${v.make} ${v.model} ${v.trim || ''}`.toLowerCase();
+        const cityState = `${v.location?.city || ''} ${v.location?.state || ''}`.toLowerCase();
+        const target = (v.target_make || '').toLowerCase();
+        return fullTitle.includes(q) || cityState.includes(q) || target.includes(q);
+      });
+    }
+
+    // Vehicle Specs Filters
+    if (filters.make) {
+      result = result.filter(v => v.make?.toLowerCase().includes(filters.make.toLowerCase()));
+    }
+    if (filters.model) {
+      result = result.filter(v => v.model?.toLowerCase().includes(filters.model.toLowerCase()) || v.trim?.toLowerCase().includes(filters.model.toLowerCase()));
+    }
+    if (filters.bodyType && filters.bodyType !== 'all') {
+      result = result.filter(v => v.body_type?.toLowerCase() === filters.bodyType.toLowerCase());
+    }
+    if (filters.fuelType && filters.fuelType !== 'all') {
+      result = result.filter(v => v.fuel_type?.toLowerCase() === filters.fuelType.toLowerCase());
+    }
+    if (filters.transmission && filters.transmission !== 'all') {
+      result = result.filter(v => v.transmission?.toLowerCase() === filters.transmission.toLowerCase());
+    }
+    if (filters.drivetrain && filters.drivetrain !== 'all') {
+      result = result.filter(v => v.drivetrain === filters.drivetrain);
+    }
+    if (filters.condition && filters.condition.length > 0) {
+      result = result.filter(v => filters.condition.includes(v.condition));
+    }
+    if (filters.carfaxVerified) {
+      result = result.filter(v => v.carfax_verified || v.vinaudit_verified);
+    }
+    if (filters.minYear) {
+      result = result.filter(v => v.year >= filters.minYear);
+    }
+    if (filters.maxYear) {
+      result = result.filter(v => v.year <= filters.maxYear);
+    }
+    if (filters.minPrice) {
+      result = result.filter(v => (v.estimated_value || 0) >= filters.minPrice);
+    }
+    if (filters.maxPrice) {
+      result = result.filter(v => (v.estimated_value || 0) <= filters.maxPrice);
+    }
+    if (filters.maxMileage) {
+      result = result.filter(v => (v.mileage || 0) <= filters.maxMileage);
+    }
+
+    // Swap Criteria Filters
+    if (filters.targetMake) {
+      result = result.filter(v => (v.target_make || '').toLowerCase().includes(filters.targetMake.toLowerCase()));
+    }
+    if (filters.swapType && filters.swapType !== 'all') {
+      result = result.filter(v => v.swap_type === filters.swapType);
+    }
+    if (filters.swapWindow && filters.swapWindow !== 'all') {
+      result = result.filter(v => v.swap_window === filters.swapWindow);
+    }
+    if (filters.deliveryRequired) {
+      result = result.filter(v => v.delivery_required);
+    }
+    if (filters.collectionRequired) {
+      result = result.filter(v => v.collection_required);
+    }
+
+    // Location Filters
+    if (filters.city) {
+      result = result.filter(v => v.location?.city?.toLowerCase().includes(filters.city.toLowerCase()));
+    }
+    if (filters.state) {
+      result = result.filter(v => v.location?.state?.toLowerCase().includes(filters.state.toLowerCase()));
+    }
+
+    // Sorting
+    result.sort((a, b) => {
+      if (sortBy === 'price_high') return (b.estimated_value || 0) - (a.estimated_value || 0);
+      if (sortBy === 'price_low') return (a.estimated_value || 0) - (b.estimated_value || 0);
+      if (sortBy === 'mileage_low') return (a.mileage || 0) - (b.mileage || 0);
+      if (sortBy === 'year_newest') return (b.year || 0) - (a.year || 0);
+      return new Date(b.created_date || 0) - new Date(a.created_date || 0);
+    });
+
+    return result;
+  }, [swapVehicles, searchTerm, filters, sortBy]);
+
+  // Pagination calculation
+  const totalPages = Math.ceil(filteredVehicles.length / itemsPerPage) || 1;
+  const paginatedVehicles = filteredVehicles.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
+
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Browse Vehicles for Swap</h1>
-          <p className="text-slate-600 text-lg">
-            Find your perfect swap match - {vehicles.filter(v => v.status === 'active' && v.created_by !== user?.email).length} vehicles available
-          </p>
+    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8 space-y-8">
+      <div className="max-w-7xl mx-auto space-y-8">
+
+        {/* Page Hero Header */}
+        <div className="relative p-6 sm:p-10 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+          
+          <div className="relative z-10 max-w-3xl space-y-3">
+            <div className="flex items-center gap-2">
+              <Badge className="bg-amber-500 text-slate-950 font-black px-3 py-1">
+                <Repeat className="w-3.5 h-3.5 mr-1" /> DEDICATED CAR EXCHANGE
+              </Badge>
+              <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-xs">
+                Bonded Escrow Protected
+              </Badge>
+            </div>
+            
+            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+              Vehicle-to-Vehicle Exchange Marketplace
+            </h1>
+            
+            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+              Trade your car directly with verified owners. Discover matching swap partners, lock in agreed cash parity, and execute digital legally binding contracts.
+            </p>
+          </div>
         </div>
 
-        {error && (
-          <Alert variant="destructive" className="mb-6">
-            <AlertDescription>Error loading vehicles: {error.message}</AlertDescription>
-          </Alert>
-        )}
-
-        <div className="grid lg:grid-cols-4 gap-6 mb-8">
-          {/* Filters Sidebar */}
-          <div className="lg:col-span-1">
-            <AdvancedFilters
-              filters={filters}
-              onFilterChange={setFilters}
-              onReset={handleResetFilters}
-              showPrice={true}
+        {/* Search Engine & Top Controls */}
+        <div className="grid lg:grid-cols-12 gap-4 items-center">
+          <div className="lg:col-span-8">
+            <SearchBar
+              value={searchTerm}
+              onChange={(val) => { setSearchTerm(val); setCurrentPage(1); }}
+              vehicles={swapVehicles}
+              placeholder="Search swap vehicles by make, model, year, location, or desired target..."
             />
           </div>
 
-          {/* Main Content */}
-          <div className="lg:col-span-3">
-            {/* Search Bar */}
-            <div className="mb-6">
-              <SearchBar
-                value={searchTerm}
-                onChange={setSearchTerm}
-                vehicles={vehicles}
-                placeholder="Search by make, model, year, color..."
-              />
+          <div className="lg:col-span-4 flex items-center gap-3">
+            <Select value={sortBy} onValueChange={(val) => setSortBy(val)}>
+              <SelectTrigger className="bg-slate-900 border-slate-800 text-white rounded-2xl py-5 text-xs font-semibold">
+                <div className="flex items-center gap-2">
+                  <ArrowUpDown className="w-3.5 h-3.5 text-amber-400" />
+                  <SelectValue placeholder="Sort By" />
+                </div>
+              </SelectTrigger>
+              <SelectContent className="bg-slate-900 border-slate-800 text-white">
+                <SelectItem value="date_newest">Newest Swaps First</SelectItem>
+                <SelectItem value="price_high">Highest Swap Value</SelectItem>
+                <SelectItem value="price_low">Lowest Swap Value</SelectItem>
+                <SelectItem value="mileage_low">Lowest Mileage</SelectItem>
+                <SelectItem value="year_newest">Newest Model Year</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <Link to="/AllMyListings">
+              <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs py-5 rounded-2xl whitespace-nowrap shadow-md shadow-amber-500/20">
+                + List My Vehicle
+              </Button>
+            </Link>
+          </div>
+        </div>
+
+        {/* Main Content Layout (Sidebar Filters + Vehicle Grid) */}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Filters Sidebar */}
+          <div className="lg:col-span-4 space-y-6 sticky top-24">
+            <AdvancedFilters
+              filters={filters}
+              onFilterChange={(f) => { setFilters(f); setCurrentPage(1); }}
+              onReset={handleResetFilters}
+              showPrice={true}
+              showSwapCriteria={true}
+            />
+          </div>
+
+          {/* Vehicle Grid & Pagination */}
+          <div className="lg:col-span-8 space-y-6">
+            <div className="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 pb-3">
+              <span>Showing <strong className="text-white">{filteredVehicles.length}</strong> available vehicle swaps</span>
+              <span>Page {currentPage} of {totalPages}</span>
             </div>
 
-            {/* Results Summary and Sort */}
-            <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
-              <div className="flex items-center gap-3">
-                <p className="text-slate-600">
-                  <span className="font-bold text-slate-900">{filteredVehicles.length}</span> vehicles found
-                </p>
-                {(searchTerm || filters.bodyType !== 'all' || filters.condition.length > 0 || filters.carfaxVerified) && (
-                  <Badge variant="outline" className="text-amber-600 border-amber-600">
-                    Filtered
-                  </Badge>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                <ArrowUpDown className="w-4 h-4 text-slate-500" />
-                <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-48">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="date_newest">Date Listed: Newest</SelectItem>
-                    <SelectItem value="date_oldest">Date Listed: Oldest</SelectItem>
-                    <SelectItem value="price_low">Price: Low to High</SelectItem>
-                    <SelectItem value="price_high">Price: High to Low</SelectItem>
-                    <SelectItem value="mileage_low">Mileage: Low to High</SelectItem>
-                    <SelectItem value="mileage_high">Mileage: High to Low</SelectItem>
-                    <SelectItem value="year_newest">Year: Newest First</SelectItem>
-                    <SelectItem value="year_oldest">Year: Oldest First</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            {/* Vehicle Grid */}
             {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <Skeleton key={i} className="h-96 rounded-2xl" />
+              <div className="grid sm:grid-cols-2 gap-6">
+                {[1, 2, 3, 4].map(i => (
+                  <Skeleton key={i} className="h-96 rounded-3xl bg-slate-900" />
                 ))}
               </div>
-            ) : filteredVehicles.length === 0 ? (
-              <div className="text-center py-16 bg-white rounded-2xl shadow-lg">
-                <p className="text-slate-500 text-lg mb-2">
-                  No vehicles found matching your criteria
+            ) : paginatedVehicles.length === 0 ? (
+              <div className="p-16 bg-slate-900/60 border border-slate-800 rounded-3xl text-center space-y-4">
+                <Repeat className="w-12 h-12 text-slate-700 mx-auto" />
+                <h3 className="text-xl font-bold text-white">No Matching Swap Listings Found</h3>
+                <p className="text-xs text-slate-400 max-w-md mx-auto">
+                  Try adjusting your make/model or distance criteria, or reset all filters to explore the entire active exchange garage.
                 </p>
-                <p className="text-slate-400 text-sm mb-6">
-                  Try adjusting your filters or search term
-                </p>
-                <button
-                  onClick={handleResetFilters}
-                  className="text-amber-600 hover:text-amber-700 font-medium"
-                >
-                  Reset all filters
-                </button>
+                <Button onClick={handleResetFilters} className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs">
+                  Reset All Filters
+                </Button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredVehicles.map((vehicle) => (
-                  vehicle.optionType === 'marketplace' ? (
-                    <MarketplaceVehicleCard key={vehicle.id} vehicle={vehicle} />
-                  ) : (
-                    <VehicleCard key={vehicle.id} vehicle={vehicle} />
-                  )
+              <div className="grid sm:grid-cols-2 gap-6">
+                {paginatedVehicles.map((vehicle) => (
+                  <VehicleCard key={vehicle.id} vehicle={vehicle} />
                 ))}
               </div>
             )}
+
+            {/* Pagination Controls */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-2 pt-6 border-t border-slate-800">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={currentPage === 1}
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  className="border-slate-800 text-slate-300 hover:text-white rounded-xl"
+                >
+                  Previous
+                </Button>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pg) => (
+                  <Button
+                    key={pg}
+                    size="sm"
+                    onClick={() => setCurrentPage(pg)}
+                    className={`rounded-xl font-bold text-xs h-9 w-9 ${
+                      currentPage === pg 
+                        ? 'bg-amber-500 text-slate-950' 
+                        : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {pg}
+                  </Button>
+                ))}
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={currentPage === totalPages}
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  className="border-slate-800 text-slate-300 hover:text-white rounded-xl"
+                >
+                  Next
+                </Button>
+              </div>
+            )}
+
           </div>
+
         </div>
+
       </div>
     </div>
   );

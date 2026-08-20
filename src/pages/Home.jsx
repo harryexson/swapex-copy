@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -19,587 +18,463 @@ import {
   MessageSquare,
   Zap,
   Heart,
-  DollarSign
+  DollarSign,
+  Repeat,
+  Scale,
+  Calculator,
+  HelpCircle,
+  Menu,
+  X
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useAuth } from "@/lib/AuthContext";
 
 export default function HomePage() {
-  const [user, setUser] = useState(null);
+  const { user } = useAuth();
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    base44.auth.me().then(setUser).catch(() => setUser(null));
-
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 30);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // If user is authenticated, redirect to dashboard
-  if (user) {
-    window.location.href = createPageUrl("Dashboard");
-    return null;
-  }
+  const navLinks = [
+    { title: "About Us", url: "/About" },
+    { title: "Exchange Cars", url: "/Browse" },
+    { title: "Marketplace", url: "/MarketplaceBrowse" },
+    { title: "Financing", url: "/FinancingTools" },
+    { title: "Compare", url: "/CompareVehicles" },
+    { title: "Pricing", url: "/Pricing" },
+  ];
 
   const features = [
     {
       icon: Shield,
-      title: "Verified Listings",
-      description: "Every vehicle verified for ownership and history with VinAudit reports"
+      title: "VinAudit Verified",
+      description: "Every listed vehicle is screened for clean titles, lien releases, and verified ownership."
     },
     {
       icon: FileText,
-      title: "Legal Protection",
-      description: "Professional swap agreements and bills of sale generated automatically"
+      title: "DMV Legal Protection",
+      description: "Automated digital swap agreements and bills of sale generated for state DMV compliance."
     },
     {
       icon: Sparkles,
-      title: "AI-Powered Matching",
-      description: "Smart algorithms find your perfect swap partner or buyer"
+      title: "AI-Powered Parity Matching",
+      description: "Smart algorithms match your vehicle with ideal trading partners and calculate fair cash differences."
     },
     {
       icon: MessageSquare,
-      title: "Secure Communication",
-      description: "Built-in messaging system to negotiate safely"
+      title: "Encrypted Deal Chat",
+      description: "Built-in real-time messaging with vehicle sharing, offer counters, and inspection report uploads."
     },
     {
       icon: DollarSign,
-      title: "Fair Valuations",
-      description: "AI-driven market valuations ensure you get the best deal"
+      title: "Bonded Stripe Escrow",
+      description: "Funds and boot payments are safely held in bonded escrow until physical handoff is approved."
     },
     {
       icon: Users,
-      title: "Trusted Community",
-      description: "Verified users with ratings and transaction history"
+      title: "Verified Community",
+      description: "Multi-factor authentication, trader badges, and verified buyer/seller reviews protect transactions."
     }
   ];
 
   const howItWorks = [
     {
-      step: "1",
+      step: "01",
       title: "List Your Vehicle",
-      description: "Create a detailed listing with photos and vehicle history"
+      description: "Create a detailed vehicle card with specs, photos, and desired swap targets."
     },
     {
-      step: "2",
-      title: "Find Your Match",
-      description: "Browse listings or get AI-powered match suggestions"
+      step: "02",
+      title: "Find or Get Matched",
+      description: "Browse curated swaps or let our AI compatibility engine suggest even-value trades."
     },
     {
-      step: "3",
-      title: "Negotiate & Agree",
-      description: "Message securely and agree on terms"
+      step: "03",
+      title: "Agree on Cash Parity",
+      description: "Negotiate securely and lock in escrow funds for any cash difference."
     },
     {
-      step: "4",
-      title: "Complete the Deal",
-      description: "Sign digital agreements and make the swap or sale"
+      step: "04",
+      title: "Sign & Swap",
+      description: "Sign digital legal contracts and execute key exchange or door-to-door enclosed transport."
     }
   ];
 
   const stats = [
-    { value: "10K+", label: "Active Users" },
-    { value: "5K+", label: "Vehicles Listed" },
-    { value: "2K+", label: "Successful Swaps" },
-    { value: "4.9★", label: "Average Rating" }
+    { value: "10K+", label: "Verified Traders" },
+    { value: "$45M+", label: "Swapped Value" },
+    { value: "3,200+", label: "Completed Deals" },
+    { value: "4.95★", label: "Community Rating" }
   ];
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Navigation */}
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-amber-500 selection:text-white">
+      {/* Navigation Header */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-white shadow-md py-4' : 'bg-transparent py-6'
+        scrolled 
+          ? 'bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-xl' 
+          : 'bg-transparent py-5'
       }`}>
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-          <Link to={createPageUrl("Home")} className="flex items-center gap-3">
-            <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-10 h-10" />
-            <span className="text-2xl font-bold text-slate-900">{BRAND_NAME}</span>
+          <Link to="/" className="flex items-center gap-3 group">
+            <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 p-1.5 group-hover:border-amber-500 transition-colors" />
+            <span className="text-2xl font-black text-white tracking-wide">{BRAND_NAME}</span>
           </Link>
-          <div className="flex items-center gap-4">
-            <Link to={createPageUrl("Pricing")}>
-              <Button variant="ghost" className="hidden md:inline-flex">
-                Pricing
-              </Button>
-            </Link>
-            <Button
-              onClick={() => base44.auth.redirectToLogin(createPageUrl("Dashboard"))}
-              variant="outline"
-            >
-              Sign In
-            </Button>
-            <Button
-              onClick={() => base44.auth.redirectToLogin(createPageUrl("Dashboard"))}
-              className="bg-amber-500 hover:bg-amber-600"
-            >
-              Get Started
-            </Button>
+
+          {/* Desktop Nav Links */}
+          <div className="hidden lg:flex items-center gap-1 bg-slate-900/60 border border-slate-800/80 p-1.5 rounded-full backdrop-blur-md">
+            {navLinks.map((link) => {
+              const isActive = location.pathname === link.url;
+              return (
+                <Link
+                  key={link.title}
+                  to={link.url}
+                  className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                    isActive 
+                      ? 'bg-amber-500 text-slate-950 shadow-md' 
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                  }`}
+                >
+                  {link.title}
+                </Link>
+              );
+            })}
           </div>
+
+          {/* Header Action Buttons */}
+          <div className="hidden md:flex items-center gap-3">
+            {user ? (
+              <Link to="/Dashboard">
+                <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow-md shadow-amber-500/20">
+                  Enter Dashboard <ArrowRight className="w-4 h-4 ml-1.5" />
+                </Button>
+              </Link>
+            ) : (
+              <>
+                <Link to="/Login">
+                  <Button variant="ghost" className="text-slate-300 hover:text-white text-xs font-semibold px-4">
+                    Sign In
+                  </Button>
+                </Link>
+                <Link to="/FreeTrial">
+                  <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-5 py-2.5 rounded-xl shadow-md shadow-amber-500/20">
+                    Start Free Trial
+                  </Button>
+                </Link>
+              </>
+            )}
+          </div>
+
+          {/* Mobile Menu Trigger */}
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="lg:hidden bg-slate-950 border-b border-slate-800 px-6 py-6 space-y-3"
+            >
+              {navLinks.map((link) => (
+                <Link
+                  key={link.title}
+                  to={link.url}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-2 text-sm font-semibold text-slate-300 hover:text-amber-400"
+                >
+                  {link.title}
+                </Link>
+              ))}
+              <div className="pt-4 border-t border-slate-800 flex flex-col gap-2">
+                <Link to="/Login" onClick={() => setMobileMenuOpen(false)}>
+                  <Button variant="outline" className="w-full border-slate-800 text-white">Sign In</Button>
+                </Link>
+                <Link to="/FreeTrial" onClick={() => setMobileMenuOpen(false)}>
+                  <Button className="w-full bg-amber-500 text-slate-950 font-bold">Start 14-Day Free Trial</Button>
+                </Link>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 bg-gradient-to-br from-slate-50 via-white to-amber-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <section className="relative pt-36 pb-24 px-6 overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900/60 to-slate-950">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none" />
+        
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
+              className="lg:col-span-7 space-y-6"
             >
-              <Badge className="bg-amber-100 text-amber-800 mb-6">
-                <Sparkles className="w-3 h-3 mr-1" />
-                Revolutionizing Vehicle Trading
-              </Badge>
-              <h1 className="text-5xl md:text-6xl font-bold text-slate-900 mb-6 leading-tight">
-                Trade & Sell Vehicles
-                <span className="bg-gradient-to-r from-amber-500 to-orange-500 bg-clip-text text-transparent"> Smarter</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/10 border border-amber-500/20 rounded-full text-amber-400 text-xs font-bold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" />
+                The Premier Vehicle Swap & Marketplace Network
+              </div>
+
+              <h1 className="text-4xl sm:text-6xl font-black text-white leading-[1.1] tracking-tight">
+                Trade, Swap & Sell Vehicles{" "}
+                <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 bg-clip-text text-transparent">
+                  Without Dealership Tax
+                </span>
               </h1>
-              <p className="text-xl text-slate-600 mb-8 leading-relaxed">
-                The premier platform for verified vehicle swaps and sales. 
-                Connect with trusted traders, get fair valuations, and complete deals safely with digital agreements.
+
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                The certified dual platform where vehicle collectors and private owners swap cars peer-to-peer with AI parity calculations, VinAudit verified titles, and bonded Stripe escrow.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button
-                  size="lg"
-                  className="bg-amber-500 hover:bg-amber-600 text-lg px-8 py-6"
-                  onClick={() => base44.auth.redirectToLogin(createPageUrl("Dashboard"))}
-                >
-                  Start Trading Now
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-                <Link to={createPageUrl("Pricing")}>
-                  <Button size="lg" variant="outline" className="text-lg px-8 py-6 w-full">
-                    View Pricing
+
+              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                <Link to="/Browse">
+                  <Button size="lg" className="w-full sm:w-auto bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-8 py-6 rounded-2xl shadow-xl shadow-amber-500/20 text-base">
+                    <Repeat className="w-5 h-5 mr-2" />
+                    Browse Exchange Swaps
+                  </Button>
+                </Link>
+
+                <Link to="/MarketplaceBrowse">
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto border-slate-700 bg-slate-900/90 hover:bg-slate-800 text-white font-bold px-8 py-6 rounded-2xl text-base">
+                    <Star className="w-5 h-5 mr-2 text-amber-400" />
+                    Explore Marketplace
                   </Button>
                 </Link>
               </div>
-              <div className="flex items-center gap-8 mt-8 text-sm text-slate-600">
+
+              <div className="flex flex-wrap items-center gap-6 pt-4 text-xs font-medium text-slate-400">
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-emerald-500" />
-                  No hidden fees
+                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  No Dealership Markup
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-emerald-500" />
-                  14-day free trial
+                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  14-Day Free Access
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="w-5 h-5 text-emerald-500" />
-                  Cancel anytime
+                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  Bonded Escrow Protected
                 </div>
               </div>
             </motion.div>
 
+            {/* Hero Visual Showcase */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="relative"
+              className="lg:col-span-5 relative"
             >
-              <div className="bg-gradient-to-br from-amber-500 to-orange-500 rounded-3xl p-8 shadow-2xl">
+              <div className="p-3 bg-gradient-to-br from-slate-800/80 via-slate-900/90 to-slate-950 border border-slate-800 rounded-3xl shadow-2xl relative">
                 <img 
-                  src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&auto=format&fit=crop"
-                  alt="Premium vehicle"
-                  className="rounded-2xl shadow-lg"
+                  src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=900&auto=format&fit=crop&q=80"
+                  alt="Porsche 911 Turbo S"
+                  className="rounded-2xl w-full h-[360px] object-cover"
                 />
-              </div>
-              <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-6 max-w-xs">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
-                    <CheckCircle className="w-6 h-6 text-emerald-600" />
-                  </div>
+                <div className="absolute top-6 left-6 flex gap-2">
+                  <Badge className="bg-slate-950/90 backdrop-blur-md text-amber-400 font-bold border-amber-500/30">
+                    🔄 Live Swap Target
+                  </Badge>
+                  <Badge className="bg-emerald-500 text-white font-bold border-none">
+                    VinAudit Verified
+                  </Badge>
+                </div>
+
+                <div className="p-4 bg-slate-950/95 border border-slate-800/80 rounded-2xl mt-3 flex items-center justify-between">
                   <div>
-                    <p className="font-bold text-slate-900">Verified Safe</p>
-                    <p className="text-sm text-slate-600">100% ownership verified</p>
+                    <h3 className="font-extrabold text-white text-base">2025 Porsche 911 Turbo S</h3>
+                    <p className="text-xs text-slate-400">Targeting: Ferrari F8 / McLaren 720S</p>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[10px] text-slate-500 font-bold uppercase block">Est. Parity Value</span>
+                    <span className="text-lg font-black text-amber-400">$195,000</span>
                   </div>
                 </div>
               </div>
             </motion.div>
+
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-slate-900">
+      {/* Stats Counter Section */}
+      <section className="py-14 bg-slate-900/60 border-y border-slate-800/80">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <div className="text-4xl md:text-5xl font-bold text-white mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-slate-400">{stat.label}</div>
-              </motion.div>
+              <div key={index} className="text-center">
+                <div className="text-3xl sm:text-4xl font-black text-white mb-1">{stat.value}</div>
+                <div className="text-xs text-slate-400 font-medium">{stat.label}</div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Dual Platform Section */}
-      <section className="py-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-              Two Platforms, One Destination
-            </h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Whether you want to swap vehicles or sell for cash, we've got you covered
+      {/* Dual Platform Concept */}
+      <section className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 mb-3">Two Platforms In One</Badge>
+          <h2 className="text-3xl sm:text-4xl font-black text-white">Engineered for Both Swaps and Direct Sales</h2>
+          <p className="text-slate-400 text-sm mt-2">Whether you want to trade your car with cash difference or sell outright at top dollar.</p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Exchange Card */}
+          <Card className="bg-gradient-to-br from-slate-900 to-slate-950 border-slate-800 p-8 rounded-3xl relative overflow-hidden group hover:border-amber-500/50 transition-all">
+            <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6 border border-amber-500/20">
+              <Repeat className="w-7 h-7" />
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-3">Vehicle Exchange Marketplace</h3>
+            <p className="text-slate-400 text-sm leading-relaxed mb-6">
+              Trade your vehicle directly for another with automated parity calculations. Pay or receive the cash difference through our secure escrow without taking on new vehicle loans.
             </p>
+            <Link to="/Browse">
+              <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs">
+                Explore Exchange Cars <ArrowRight className="w-4 h-4 ml-1.5" />
+              </Button>
+            </Link>
+          </Card>
+
+          {/* Marketplace Card */}
+          <Card className="bg-gradient-to-br from-slate-900 to-slate-950 border-slate-800 p-8 rounded-3xl relative overflow-hidden group hover:border-amber-500/50 transition-all">
+            <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6 border border-amber-500/20">
+              <Star className="w-7 h-7" />
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-3">Premium Direct Marketplace</h3>
+            <p className="text-slate-400 text-sm leading-relaxed mb-6">
+              Sell your car outright to verified buyers nationwide. Includes instant financing calculators, integrated lender pre-approvals, and verified dealer listings.
+            </p>
+            <Link to="/MarketplaceBrowse">
+              <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl text-xs">
+                Browse Marketplace <ArrowRight className="w-4 h-4 ml-1.5" />
+              </Button>
+            </Link>
+          </Card>
+        </div>
+      </section>
+
+      {/* How It Works Steps */}
+      <section className="py-20 px-6 bg-slate-900/40 border-t border-slate-800/80">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">How SwapeX Works</h2>
+            <p className="text-slate-400 text-sm">Four clear steps from listing to keys in hand.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Exchange Platform */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <Card className="border-2 border-blue-200 hover:border-blue-400 transition-colors h-full">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
-                    <Car className="w-8 h-8 text-blue-600" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4">Vehicle Exchange</h3>
-                  <p className="text-slate-600 mb-6">
-                    Trade your vehicle for another without spending cash. Perfect for enthusiasts looking to switch things up.
-                  </p>
-                  <ul className="space-y-3 mb-6">
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700">List vehicles for swapping</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700">AI-powered match suggestions</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700">Digital swap agreements</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700">VinAudit vehicle reports</span>
-                    </li>
-                  </ul>
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700">
-                    Start Swapping
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            {/* Marketplace Platform */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <Card className="border-2 border-amber-200 hover:border-amber-400 transition-colors h-full">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center mb-6">
-                    <Star className="w-8 h-8 text-amber-600" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4">Premium Marketplace</h3>
-                  <p className="text-slate-600 mb-6">
-                    Sell your vehicle for cash to verified buyers. Premium features for serious sellers.
-                  </p>
-                  <ul className="space-y-3 mb-6">
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700">List vehicles for sale</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700">Featured listing placement</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700">Professional sales agreements</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <CheckCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                      <span className="text-slate-700">Buyer verification</span>
-                    </li>
-                  </ul>
-                  <Button className="w-full bg-amber-500 hover:bg-amber-600">
-                    Start Selling
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {howItWorks.map((item, idx) => (
+              <div key={idx} className="p-6 bg-slate-900/90 border border-slate-800 rounded-2xl">
+                <span className="text-3xl font-black text-slate-700 block mb-3">{item.step}</span>
+                <h4 className="font-bold text-white text-base mb-2">{item.title}</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Features Grid */}
-      <section className="py-20 px-6 bg-slate-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-              Everything You Need to Trade Safely
-            </h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Built with security, transparency, and ease of use in mind
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
-                <Card className="border-none shadow-lg hover:shadow-xl transition-shadow h-full">
-                  <CardContent className="p-6">
-                    <div className="w-12 h-12 bg-gradient-to-br from-amber-400 to-amber-600 rounded-xl flex items-center justify-center mb-4">
-                      <feature.icon className="w-6 h-6 text-white" />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 mb-2">
-                      {feature.title}
-                    </h3>
-                    <p className="text-slate-600">
-                      {feature.description}
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
+      <section className="py-24 px-6 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 mb-3">Institutional Trust</Badge>
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3">Why Automotive Enthusiasts Choose SwapeX</h2>
+          <p className="text-slate-400 text-sm">Every capability built for high security, transparent valuations, and smooth digital execution.</p>
         </div>
-      </section>
 
-      {/* How It Works */}
-      <section className="py-20 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-              How {BRAND_NAME} Works
-            </h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Get started in minutes and complete your first trade today
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-4 gap-8">
-            {howItWorks.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="relative"
-              >
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-amber-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold">
-                    {item.step}
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-slate-600">
-                    {item.description}
-                  </p>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {features.map((feat, idx) => {
+            const Icon = feat.icon;
+            return (
+              <div key={idx} className="p-6 bg-slate-900/80 border border-slate-800 rounded-2xl">
+                <div className="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mb-4">
+                  <Icon className="w-6 h-6" />
                 </div>
-                {index < howItWorks.length - 1 && (
-                  <div className="hidden md:block absolute top-8 left-full w-full border-t-2 border-dashed border-slate-300 -ml-4" />
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Why Users Choose to Swap */}
-      <section className="py-20 px-6 bg-gradient-to-br from-blue-50 to-purple-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-              Why Users Choose to Swap Vehicles
-            </h2>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              Life changes. Your vehicle should too—without the debt or dealership hassle.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Growing Family */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <Card className="border-none shadow-xl hover:shadow-2xl transition-shadow h-full">
-                <CardContent className="p-8">
-                  <div className="w-20 h-20 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
-                    <Users className="w-10 h-10 text-white" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4 text-center">
-                    Growing Family
-                  </h3>
-                  <p className="text-slate-600 text-center leading-relaxed mb-4">
-                    Needs change. A small car might work at first, but when kids come along, families often need more space.
-                  </p>
-                  <p className="text-slate-700 font-medium text-center">
-                    Swapping lets you upgrade to a bigger, family-friendly vehicle without taking on a new loan.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            {/* Empty Nesters */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="border-none shadow-xl hover:shadow-2xl transition-shadow h-full">
-                <CardContent className="p-8">
-                  <div className="w-20 h-20 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
-                    <Heart className="w-10 h-10 text-white" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4 text-center">
-                    Empty Nesters
-                  </h3>
-                  <p className="text-slate-600 text-center leading-relaxed mb-4">
-                    When the kids move out, large vehicles aren't always necessary.
-                  </p>
-                  <p className="text-slate-700 font-medium text-center">
-                    Swapping allows you to easily downsize to a smaller, easier-to-drive car—no extra cost, no dealership hassle.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            {/* Ready for Something New */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Card className="border-none shadow-xl hover:shadow-2xl transition-shadow h-full">
-                <CardContent className="p-8">
-                  <div className="w-20 h-20 bg-gradient-to-br from-amber-400 to-amber-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
-                    <Zap className="w-10 h-10 text-white" />
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-4 text-center">
-                    Ready for Something New
-                  </h3>
-                  <p className="text-slate-600 text-center leading-relaxed mb-4">
-                    Some users simply want a different driving experience but don't want a new payment.
-                  </p>
-                  <p className="text-slate-700 font-medium text-center">
-                    Swapping gives you a fresh ride by matching you with someone who wants the same—a simple, mutually beneficial exchange.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          </div>
-
-          {/* Benefit Summary */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="mt-12 text-center"
-          >
-            <Card className="border-2 border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 shadow-xl max-w-4xl mx-auto">
-              <CardContent className="p-8">
-                <TrendingUp className="w-12 h-12 text-amber-600 mx-auto mb-4" />
-                <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                  The {BRAND_NAME} Benefit
-                </h3>
-                <p className="text-lg text-slate-700">
-                  Vehicle swapping gives you the freedom to <span className="font-bold text-amber-600">upgrade, downsize, or try something new</span>—all without spending money or taking on new debt.
-                </p>
-              </CardContent>
-            </Card>
-          </motion.div>
+                <h4 className="font-bold text-white text-base mb-2">{feat.title}</h4>
+                <p className="text-xs text-slate-400 leading-relaxed">{feat.description}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 bg-gradient-to-br from-slate-900 to-slate-800">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Ready to Start Trading?
-            </h2>
-            <p className="text-xl text-slate-300 mb-8">
-              Join thousands of users who trust {BRAND_NAME} for their vehicle trading needs
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                className="bg-amber-500 hover:bg-amber-600 text-lg px-8 py-6"
-                onClick={() => base44.auth.redirectToLogin(createPageUrl("Dashboard"))}
-              >
-                Get Started Free
+      <section className="py-20 px-6 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 text-center">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <h2 className="text-3xl sm:text-5xl font-black">Ready to Swap or Sell Your Vehicle?</h2>
+          <p className="text-base sm:text-lg font-medium text-slate-900/80 max-w-2xl mx-auto">
+            Join the verified car exchange community today. Start your 14-day free trial with zero credit card required.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <Link to="/FreeTrial">
+              <Button size="lg" className="bg-slate-950 hover:bg-slate-900 text-white font-extrabold px-8 py-6 rounded-xl text-base shadow-2xl">
+                Start 14-Day Free Trial
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
-              <Link to={createPageUrl("Pricing")}>
-                <Button size="lg" variant="outline" className="text-lg px-8 py-6 bg-white hover:bg-slate-50">
-                  View Pricing
-                </Button>
-              </Link>
-            </div>
-            <p className="text-slate-400 mt-6">
-              14-day free trial • No credit card required • Cancel anytime
-            </p>
-          </motion.div>
+            </Link>
+            <Link to="/Pricing">
+              <Button size="lg" variant="outline" className="border-slate-950/30 text-slate-950 hover:bg-white/20 font-bold px-8 py-6 rounded-xl text-base">
+                View Pricing Plans
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-slate-900 text-white py-12 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+      {/* Public Footer */}
+      <footer className="bg-slate-950 border-t border-slate-800 text-slate-400 py-12 px-6">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 mb-8">
+          <div className="space-y-3 md:col-span-2">
             <div className="flex items-center gap-3">
-              <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-10 h-10" />
-              <span className="text-2xl font-bold">{BRAND_NAME}</span>
+              <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-8 h-8 rounded-lg bg-slate-900 p-1 border border-slate-800" />
+              <span className="text-xl font-bold text-white">{BRAND_NAME}</span>
             </div>
-            <div className="flex gap-6 text-slate-400">
-              <Link to={createPageUrl("Pricing")} className="hover:text-white transition-colors">
-                Pricing
-              </Link>
-              <Link to={createPageUrl("TermsOfService")} className="hover:text-white transition-colors">
-                Terms
-              </Link>
-              <button
-                onClick={() => base44.auth.redirectToLogin(createPageUrl("Dashboard"))}
-                className="hover:text-white transition-colors"
-              >
-                Sign In
-              </button>
+            <p className="text-xs text-slate-400 max-w-md">
+              The premier platform for verified vehicle swaps, marketplace transactions, and AI-driven trade valuations.
+            </p>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-white text-sm mb-3">Platform Navigation</h4>
+            <div className="space-y-2 text-xs">
+              <div><Link to="/About" className="hover:text-amber-400">About Us</Link></div>
+              <div><Link to="/Browse" className="hover:text-amber-400">Exchange Cars</Link></div>
+              <div><Link to="/MarketplaceBrowse" className="hover:text-amber-400">Marketplace</Link></div>
+              <div><Link to="/FinancingTools" className="hover:text-amber-400">Financing Calculator</Link></div>
+              <div><Link to="/CompareVehicles" className="hover:text-amber-400">Compare Vehicles</Link></div>
             </div>
           </div>
-          <div className="mt-8 pt-8 border-t border-slate-800 text-center text-slate-400">
-            <p>© 2025 {BRAND_NAME}. All rights reserved.</p>
+
+          <div>
+            <h4 className="font-bold text-white text-sm mb-3">Legal & Security</h4>
+            <div className="space-y-2 text-xs">
+              <div><Link to="/TermsOfService" className="hover:text-amber-400">Terms of Service</Link></div>
+              <div><Link to="/Pricing" className="hover:text-amber-400">Membership Tiers</Link></div>
+              <div><Link to="/About" className="hover:text-amber-400">Trust & Safety</Link></div>
+              <div><Link to="/Login" className="hover:text-amber-400">Member Sign In</Link></div>
+            </div>
           </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto pt-8 border-t border-slate-900 text-center text-xs text-slate-500">
+          © 2025 {BRAND_NAME}. All rights reserved. Registered automotive exchange network.
         </div>
       </footer>
     </div>

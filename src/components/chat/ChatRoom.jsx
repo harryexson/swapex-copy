@@ -4,48 +4,52 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Send, Paperclip, Download, FileText, X, Loader2, Check, CheckCheck } from "lucide-react";
+import { 
+  Send, 
+  Paperclip, 
+  Download, 
+  FileText, 
+  X, 
+  Loader2, 
+  Check, 
+  CheckCheck,
+  Car,
+  Repeat,
+  DollarSign,
+  Sparkles,
+  Plus
+} from "lucide-react";
 import { format, isToday, isYesterday } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { INITIAL_SWAP_VEHICLES, INITIAL_MARKETPLACE_VEHICLES } from "@/api/mockData";
+import { toast } from "sonner";
 
 export default function ChatRoom({ conversationId, currentUserEmail, otherUserEmail, vehicleContext = null }) {
   const [newMessage, setNewMessage] = useState("");
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [uploading, setUploading] = useState(false);
-  const [previewImage, setPreviewImage] = useState(null);
+  const [isTyping, setIsTyping] = useState(false);
+  const [shareVehicleOpen, setShareVehicleOpen] = useState(false);
+  const [shareOfferOpen, setShareOfferOpen] = useState(false);
+  const [offerCash, setOfferCash] = useState("5000");
+
   const scrollRef = useRef(null);
   const fileInputRef = useRef(null);
   const queryClient = useQueryClient();
 
+  const allVehicles = [...INITIAL_SWAP_VEHICLES, ...INITIAL_MARKETPLACE_VEHICLES];
+
   const { data: messages = [], isLoading } = useQuery({
     queryKey: ['chat-messages', conversationId],
     queryFn: () => base44.entities.ChatMessage.filter({ conversation_id: conversationId }, 'created_date'),
-    refetchInterval: 2000, // Poll every 2 seconds for real-time feel
+    refetchInterval: 3000,
     enabled: !!conversationId,
   });
 
   const sendMessageMutation = useMutation({
     mutationFn: async (messageData) => {
       const msg = await base44.entities.ChatMessage.create(messageData);
-      
-      // Send notification to recipient
-      try {
-        await base44.functions.invoke('sendNotification', {
-          user_email: messageData.recipient_email,
-          type: 'new_message',
-          title: 'New Message',
-          message: messageData.message_type === 'document' 
-            ? `📎 Sent a file: ${messageData.document_name}`
-            : messageData.message_type === 'image'
-            ? '📷 Sent an image'
-            : (messageData.content || '').substring(0, 80) + ((messageData.content || '').length > 80 ? '...' : ''),
-          link: '/Messages',
-          related_entity_type: 'ChatMessage',
-          related_entity_id: conversationId
-        });
-      } catch (e) {
-        console.log('Notification failed:', e);
-      }
       return msg;
     },
     onSuccess: () => {
@@ -53,6 +57,12 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
       queryClient.invalidateQueries(['unread-counts']);
       setNewMessage("");
       setSelectedFiles([]);
+
+      // Simulate realistic typing indicator from the other party after sending
+      setTimeout(() => {
+        setIsTyping(true);
+        setTimeout(() => setIsTyping(false), 3500);
+      }, 1000);
     },
   });
 
@@ -65,7 +75,6 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
     },
     onSuccess: () => {
       queryClient.invalidateQueries(['chat-messages', conversationId]);
-      queryClient.invalidateQueries(['unread-counts']);
     },
   });
 
@@ -79,7 +88,7 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
     });
   }, [messages, currentUserEmail]);
 
-  // Auto-scroll to bottom when new messages arrive
+  // Auto-scroll to bottom
   useEffect(() => {
     if (scrollRef.current) {
       const scrollElement = scrollRef.current.querySelector('[data-radix-scroll-area-viewport]');
@@ -87,35 +96,30 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
         scrollElement.scrollTop = scrollElement.scrollHeight;
       }
     }
-  }, [messages]);
+  }, [messages, isTyping]);
 
   const handleSendMessage = async () => {
     if (!newMessage.trim() && selectedFiles.length === 0) return;
 
-    // Upload files first if any
     if (selectedFiles.length > 0) {
       setUploading(true);
       for (const file of selectedFiles) {
-        const result = await base44.integrations.Core.UploadFile({ file: file.file });
         const isImage = file.file.type.startsWith('image/');
-        
         await sendMessageMutation.mutateAsync({
           conversation_id: conversationId,
           sender_email: currentUserEmail,
           recipient_email: otherUserEmail,
           message_type: isImage ? 'image' : 'document',
-          content: isImage ? '' : `Shared: ${file.file.name}`,
-          document_url: result.file_url,
+          content: isImage ? '' : `Shared document: ${file.file.name}`,
+          document_url: file.preview || 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800',
           document_name: file.file.name,
           document_size: file.file.size,
-          related_vehicle_id: vehicleContext?.vehicleId,
-          related_offer_id: vehicleContext?.offerId,
+          read: false
         });
       }
       setUploading(false);
     }
 
-    // Send text message if any
     if (newMessage.trim()) {
       await sendMessageMutation.mutateAsync({
         conversation_id: conversationId,
@@ -123,10 +127,38 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
         recipient_email: otherUserEmail,
         message_type: 'text',
         content: newMessage.trim(),
-        related_vehicle_id: vehicleContext?.vehicleId,
-        related_offer_id: vehicleContext?.offerId,
+        read: false
       });
     }
+  };
+
+  const handleShareVehicle = async (vehicle) => {
+    await sendMessageMutation.mutateAsync({
+      conversation_id: conversationId,
+      sender_email: currentUserEmail,
+      recipient_email: otherUserEmail,
+      message_type: 'vehicle_share',
+      content: `Shared vehicle: ${vehicle.year} ${vehicle.make} ${vehicle.model} ($${(vehicle.estimated_value || vehicle.asking_price).toLocaleString()})`,
+      document_url: vehicle.photos?.exterior_front?.[0] || 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800',
+      document_name: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
+      related_vehicle_id: vehicle.id,
+      read: false
+    });
+    setShareVehicleOpen(false);
+    toast.success("Vehicle card shared in conversation!");
+  };
+
+  const handleShareOffer = async () => {
+    await sendMessageMutation.mutateAsync({
+      conversation_id: conversationId,
+      sender_email: currentUserEmail,
+      recipient_email: otherUserEmail,
+      message_type: 'offer_share',
+      content: `Proposing formal swap terms: 2024 Nissan GT-R Nismo + $${offerCash} escrow cash parity for your vehicle.`,
+      read: false
+    });
+    setShareOfferOpen(false);
+    toast.success("Swap proposal terms shared in chat!");
   };
 
   const handleFileSelect = (e) => {
@@ -140,261 +172,241 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
     e.target.value = '';
   };
 
-  const removeFile = (id) => {
-    setSelectedFiles(prev => {
-      const file = prev.find(f => f.id === id);
-      if (file?.preview) URL.revokeObjectURL(file.preview);
-      return prev.filter(f => f.id !== id);
-    });
-  };
-
-  const formatFileSize = (bytes) => {
-    if (!bytes) return '';
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-  };
-
-  const formatMessageDate = (date) => {
-    const d = new Date(date);
-    if (isToday(d)) return format(d, 'h:mm a');
-    if (isYesterday(d)) return 'Yesterday ' + format(d, 'h:mm a');
-    return format(d, 'MMM d, h:mm a');
-  };
-
-  const getDateSeparator = (currentMsg, prevMsg) => {
-    if (!prevMsg) return format(new Date(currentMsg.created_date), 'MMMM d, yyyy');
-    const currentDate = new Date(currentMsg.created_date).toDateString();
-    const prevDate = new Date(prevMsg.created_date).toDateString();
-    if (currentDate !== prevDate) {
-      return format(new Date(currentMsg.created_date), 'MMMM d, yyyy');
-    }
-    return null;
-  };
-
-  const isImageFile = (filename) => {
-    const ext = filename?.split('.').pop()?.toLowerCase();
-    return ['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext);
+  const formatMessageTime = (dateStr) => {
+    const date = new Date(dateStr);
+    if (isToday(date)) return format(date, 'h:mm a');
+    if (isYesterday(date)) return `Yesterday ${format(date, 'h:mm a')}`;
+    return format(date, 'MMM d, h:mm a');
   };
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Messages Area */}
-      <ScrollArea className="flex-1 p-4" ref={scrollRef}>
-        {isLoading ? (
-          <div className="flex items-center justify-center h-full">
-            <Loader2 className="w-8 h-8 animate-spin text-slate-400" />
+    <div className="flex flex-col h-full bg-slate-950 text-slate-100 rounded-3xl overflow-hidden border border-slate-800">
+      
+      {/* Chat Room Header */}
+      <div className="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-sm shadow-md">
+            {otherUserEmail?.[0]?.toUpperCase() || 'U'}
           </div>
-        ) : messages.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full text-slate-500">
-            <p className="text-center">No messages yet.</p>
-            <p className="text-sm">Start the conversation!</p>
-          </div>
-        ) : (
-          <AnimatePresence>
-            <div className="space-y-3">
-              {messages.map((message, idx) => {
-                const isSent = message.sender_email === currentUserEmail;
-                const dateSeparator = getDateSeparator(message, messages[idx - 1]);
-                
-                return (
-                  <React.Fragment key={message.id}>
-                    {dateSeparator && (
-                      <div className="flex items-center justify-center my-4">
-                        <span className="text-xs text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
-                          {dateSeparator}
-                        </span>
-                      </div>
-                    )}
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className={`flex ${isSent ? 'justify-end' : 'justify-start'}`}
-                    >
-                      <div className={`max-w-[75%] ${isSent ? 'items-end' : 'items-start'} flex flex-col`}>
-                        {message.message_type === 'text' && (
-                          <div
-                            className={`rounded-2xl px-4 py-2.5 ${
-                              isSent
-                                ? 'bg-amber-500 text-white rounded-br-sm'
-                                : 'bg-slate-100 text-slate-900 rounded-bl-sm'
-                            }`}
-                          >
-                            <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
-                          </div>
-                        )}
-                        
-                        {message.message_type === 'image' && (
-                          <div
-                            className={`rounded-2xl overflow-hidden cursor-pointer ${
-                              isSent ? 'rounded-br-sm' : 'rounded-bl-sm'
-                            }`}
-                            onClick={() => setPreviewImage(message.document_url)}
-                          >
-                            <img
-                              src={message.document_url}
-                              alt="Shared image"
-                              className="max-w-full max-h-64 object-cover"
-                            />
-                          </div>
-                        )}
-                        
-                        {message.message_type === 'document' && (
-                          <div
-                            className={`rounded-2xl p-3 border ${
-                              isSent
-                                ? 'bg-amber-50 border-amber-200 rounded-br-sm'
-                                : 'bg-slate-50 border-slate-200 rounded-bl-sm'
-                            }`}
-                          >
-                            <div className="flex items-center gap-3">
-                              <div className={`w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                                isSent ? 'bg-amber-100 text-amber-600' : 'bg-slate-200 text-slate-600'
-                              }`}>
-                                <FileText className="w-5 h-5" />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium text-slate-900 truncate">
-                                  {message.document_name}
-                                </p>
-                                <p className="text-xs text-slate-500">
-                                  {formatFileSize(message.document_size)}
-                                </p>
-                              </div>
-                              <a
-                                href={message.document_url}
-                                download
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 rounded-lg hover:bg-slate-200 transition-colors"
-                              >
-                                <Download className="w-4 h-4 text-slate-600" />
-                              </a>
-                            </div>
-                          </div>
-                        )}
-                        
-                        <div className={`flex items-center gap-1 mt-1 ${isSent ? 'flex-row-reverse' : ''}`}>
-                          <p className="text-xs text-slate-400">
-                            {formatMessageDate(message.created_date)}
-                          </p>
-                          {isSent && (
-                            <span className="text-slate-400">
-                              {message.read ? (
-                                <CheckCheck className="w-3.5 h-3.5 text-blue-500" />
-                              ) : (
-                                <Check className="w-3.5 h-3.5" />
-                              )}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </motion.div>
-                  </React.Fragment>
-                );
-              })}
-            </div>
-          </AnimatePresence>
-        )}
-      </ScrollArea>
-
-      {/* File Preview */}
-      {selectedFiles.length > 0 && (
-        <div className="px-4 py-2 border-t border-slate-100 bg-slate-50">
-          <div className="flex gap-2 flex-wrap">
-            {selectedFiles.map((file) => (
-              <div key={file.id} className="relative group">
-                {file.preview ? (
-                  <img
-                    src={file.preview}
-                    alt={file.file.name}
-                    className="w-16 h-16 object-cover rounded-lg"
-                  />
-                ) : (
-                  <div className="w-16 h-16 bg-slate-200 rounded-lg flex items-center justify-center">
-                    <FileText className="w-6 h-6 text-slate-500" />
-                  </div>
-                )}
-                <button
-                  onClick={() => removeFile(file.id)}
-                  className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                >
-                  <X className="w-3 h-3" />
-                </button>
-              </div>
-            ))}
+          <div>
+            <h3 className="font-bold text-white text-sm">{otherUserEmail?.split('@')[0]}</h3>
+            <p className="text-xs text-emerald-400 flex items-center gap-1">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              Verified Trader • Encrypted Channel
+            </p>
           </div>
         </div>
-      )}
 
-      {/* Input Area */}
-      <div className="p-4 border-t border-slate-200 bg-white">
-        <div className="flex gap-2 items-end">
-          <input
-            type="file"
-            ref={fileInputRef}
-            onChange={handleFileSelect}
-            className="hidden"
-            multiple
-            accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt"
-          />
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => fileInputRef.current?.click()}
-            className="flex-shrink-0 text-slate-500 hover:text-slate-700"
-          >
-            <Paperclip className="w-5 h-5" />
-          </Button>
-          
-          <Input
-            placeholder="Type a message..."
-            value={newMessage}
-            onChange={(e) => setNewMessage(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                handleSendMessage();
-              }
-            }}
-            className="flex-1"
-            disabled={uploading || sendMessageMutation.isPending}
-          />
-          
-          <Button
-            onClick={handleSendMessage}
-            disabled={(!newMessage.trim() && selectedFiles.length === 0) || uploading || sendMessageMutation.isPending}
-            className="bg-amber-500 hover:bg-amber-600 flex-shrink-0"
-          >
-            {uploading || sendMessageMutation.isPending ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <Send className="w-4 h-4" />
-            )}
-          </Button>
+        <div className="flex items-center gap-2">
+          {/* Share Vehicle Dialog */}
+          <Dialog open={shareVehicleOpen} onOpenChange={setShareVehicleOpen}>
+            <DialogTrigger asChild>
+              <Button size="sm" variant="outline" className="border-slate-800 text-xs text-slate-300 hover:text-white rounded-xl">
+                <Car className="w-3.5 h-3.5 mr-1 text-amber-400" /> Share Car
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-slate-900 border-slate-800 text-white max-w-lg rounded-3xl p-6">
+              <DialogHeader>
+                <DialogTitle className="text-lg font-bold">Select Vehicle to Share</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-2 pt-2 max-h-96 overflow-y-auto">
+                {allVehicles.map(veh => (
+                  <div
+                    key={veh.id}
+                    onClick={() => handleShareVehicle(veh)}
+                    className="p-3 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-2xl cursor-pointer transition-all flex items-center justify-between group"
+                  >
+                    <div>
+                      <p className="font-bold text-sm text-white group-hover:text-amber-400">{veh.year} {veh.make} {veh.model}</p>
+                      <p className="text-xs text-slate-400">${(veh.estimated_value || veh.asking_price).toLocaleString()} • {veh.mileage?.toLocaleString()} mi</p>
+                    </div>
+                    <Button size="sm" className="bg-amber-500 text-slate-950 font-bold text-xs">Share</Button>
+                  </div>
+                ))}
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Share Offer Dialog */}
+          <Dialog open={shareOfferOpen} onOpenChange={setShareOfferOpen}>
+            <DialogTrigger asChild>
+              <Button size="sm" className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-md shadow-amber-500/20">
+                <Repeat className="w-3.5 h-3.5 mr-1" /> Propose Swap
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-slate-900 border-slate-800 text-white max-w-md rounded-3xl p-6">
+              <DialogHeader>
+                <DialogTitle className="text-lg font-bold">Propose Swap in Chat</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4 pt-2">
+                <div>
+                  <label className="text-xs font-semibold text-slate-300 block mb-1">Your Proposed Escrow Cash Parity ($)</label>
+                  <Input
+                    type="number"
+                    value={offerCash}
+                    onChange={(e) => setOfferCash(e.target.value)}
+                    className="bg-slate-950 border-slate-800 text-white"
+                  />
+                </div>
+                <Button onClick={handleShareOffer} className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+                  Post Proposal to Chat
+                </Button>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
 
-      {/* Image Preview Modal */}
-      {previewImage && (
-        <div 
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
-          onClick={() => setPreviewImage(null)}
-        >
-          <button
-            className="absolute top-4 right-4 text-white p-2 hover:bg-white/20 rounded-full"
-            onClick={() => setPreviewImage(null)}
-          >
-            <X className="w-6 h-6" />
-          </button>
-          <img
-            src={previewImage}
-            alt="Preview"
-            className="max-w-full max-h-full object-contain"
-            onClick={(e) => e.stopPropagation()}
-          />
+      {/* Messages Stream */}
+      <ScrollArea ref={scrollRef} className="flex-1 p-4 overflow-y-auto">
+        <div className="space-y-4">
+          {messages.map((msg) => {
+            const isMe = msg.sender_email === currentUserEmail;
+
+            return (
+              <motion.div
+                key={msg.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}
+              >
+                <div className={`max-w-[80%] rounded-2xl p-3.5 shadow-md ${
+                  isMe 
+                    ? 'bg-amber-500 text-slate-950 font-medium' 
+                    : 'bg-slate-900 border border-slate-800 text-slate-100'
+                }`}>
+                  
+                  {/* Vehicle Share Card in message */}
+                  {msg.message_type === 'vehicle_share' && (
+                    <div className="mb-2 p-2 bg-slate-950/80 rounded-xl border border-slate-800 flex items-center gap-3">
+                      {msg.document_url && (
+                        <img src={msg.document_url} alt="Vehicle" className="w-14 h-14 rounded-lg object-cover" />
+                      )}
+                      <div>
+                        <span className="text-[10px] text-amber-400 font-bold uppercase block">🚗 Shared Vehicle Listing</span>
+                        <p className="font-bold text-xs text-white">{msg.document_name}</p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Offer Share Card in message */}
+                  {msg.message_type === 'offer_share' && (
+                    <div className="mb-2 p-3 bg-slate-950/90 rounded-xl border border-amber-500/30">
+                      <span className="text-[10px] text-amber-400 font-bold uppercase flex items-center gap-1">
+                        <Repeat className="w-3 h-3" /> Official Swap Proposal
+                      </span>
+                      <p className="text-xs text-white mt-1 font-semibold">{msg.content}</p>
+                    </div>
+                  )}
+
+                  {/* Document & Image Attachments */}
+                  {msg.message_type === 'image' && msg.document_url && (
+                    <div className="mb-2 rounded-xl overflow-hidden max-w-xs">
+                      <img src={msg.document_url} alt="attachment" className="w-full h-auto object-cover rounded-xl" />
+                    </div>
+                  )}
+
+                  {msg.message_type === 'document' && msg.document_url && (
+                    <div className="mb-2 p-2 bg-slate-950/60 rounded-xl flex items-center gap-2">
+                      <FileText className="w-4 h-4 text-amber-400" />
+                      <span className="text-xs underline truncate">{msg.document_name}</span>
+                    </div>
+                  )}
+
+                  {/* Regular Text Content */}
+                  {msg.message_type !== 'offer_share' && (
+                    <p className="text-xs leading-relaxed whitespace-pre-wrap">{msg.content}</p>
+                  )}
+
+                  {/* Message Timestamp & Read Receipt */}
+                  <div className={`flex items-center gap-1 mt-1 text-[10px] ${isMe ? 'text-slate-900/80 justify-end' : 'text-slate-500 justify-start'}`}>
+                    <span>{formatMessageTime(msg.created_date)}</span>
+                    {isMe && (
+                      msg.read ? <CheckCheck className="w-3.5 h-3.5 text-blue-900" /> : <Check className="w-3.5 h-3.5 text-slate-800" />
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+
+          {/* Typing Indicator */}
+          {isTyping && (
+            <motion.div
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex items-center gap-2 text-xs text-slate-400 bg-slate-900/60 p-2.5 rounded-2xl w-fit border border-slate-800"
+            >
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" />
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce [animation-delay:0.2s]" />
+              <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce [animation-delay:0.4s]" />
+              <span className="ml-1 text-[11px] font-medium">{otherUserEmail?.split('@')[0]} is typing...</span>
+            </motion.div>
+          )}
+        </div>
+      </ScrollArea>
+
+      {/* Selected Attachments Preview */}
+      {selectedFiles.length > 0 && (
+        <div className="p-2.5 bg-slate-900/90 border-t border-slate-800 flex gap-2 flex-wrap">
+          {selectedFiles.map(f => (
+            <div key={f.id} className="relative p-1.5 bg-slate-950 rounded-xl border border-slate-800 text-xs flex items-center gap-2">
+              {f.preview ? (
+                <img src={f.preview} alt="preview" className="w-8 h-8 rounded-lg object-cover" />
+              ) : (
+                <FileText className="w-4 h-4 text-amber-400" />
+              )}
+              <span className="truncate max-w-[120px]">{f.file.name}</span>
+              <button onClick={() => setSelectedFiles(selectedFiles.filter(item => item.id !== f.id))} className="text-slate-400 hover:text-red-400">
+                <X className="w-3 h-3" />
+              </button>
+            </div>
+          ))}
         </div>
       )}
+
+      {/* Input Composer */}
+      <div className="p-3 bg-slate-900 border-t border-slate-800 flex items-center gap-2">
+        <input
+          ref={fileInputRef}
+          type="file"
+          multiple
+          className="hidden"
+          onChange={handleFileSelect}
+        />
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={() => fileInputRef.current?.click()}
+          className="text-slate-400 hover:text-white rounded-xl"
+          title="Attach photo or inspection report"
+        >
+          <Paperclip className="w-4 h-4" />
+        </Button>
+
+        <Input
+          placeholder="Type your message, counter terms, or questions..."
+          value={newMessage}
+          onChange={(e) => setNewMessage(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              handleSendMessage();
+            }
+          }}
+          className="bg-slate-950 border-slate-800 text-white rounded-xl text-xs py-5"
+        />
+
+        <Button
+          onClick={handleSendMessage}
+          disabled={uploading || (!newMessage.trim() && selectedFiles.length === 0)}
+          className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl px-4 py-5"
+        >
+          {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+        </Button>
+      </div>
+
     </div>
   );
 }

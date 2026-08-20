@@ -4,10 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "cd swapex_flutter && flutter run -d chrome",
-    "dev:windows": "cd swapex_flutter && flutter run -d windows",
-    "dev:android": "cd swapex_flutter && flutter run -d android",
-    "build": "cd swapex_flutter && flutter build web --no-tree-shake-icons"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",

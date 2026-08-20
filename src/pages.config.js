@@ -42,8 +42,15 @@ import FinancingTools from './pages/FinancingTools';
 import AppointmentBooking from './pages/AppointmentBooking';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import About from './pages/About';
+import FreeTrial from './pages/FreeTrial';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
+import Favorites from './pages/Favorites';
+import Recent from './pages/Recent';
+import Notifications from './pages/Notifications';
+import NotesOffers from './pages/NotesOffers';
 import __Layout from './Layout.jsx';
-
 
 export const PAGES = {
     "Dashboard": Dashboard,
@@ -85,12 +92,20 @@ export const PAGES = {
     "SavedSearches": SavedSearches,
     "AllMyListings": AllMyListings,
     "Home": Home,
+    "About": About,
     "AdminVehicleManagement": AdminVehicleManagement,
     "FinancingTools": FinancingTools,
     "AppointmentBooking": AppointmentBooking,
     "Login": Login,
     "Register": Register,
-}
+    "FreeTrial": FreeTrial,
+    "ForgotPassword": ForgotPassword,
+    "ResetPassword": ResetPassword,
+    "Favorites": Favorites,
+    "Recent": Recent,
+    "Notifications": Notifications,
+    "NotesOffers": NotesOffers,
+};
 
 export const pagesConfig = {
     mainPage: "Home",

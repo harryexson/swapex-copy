@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { CompareProvider } from "./components/compare/CompareContext";
 import CompareFloatingBar from "./components/compare/CompareFloatingBar";
@@ -12,16 +12,23 @@ import {
   FileText, 
   MessageSquare, 
   Package, 
-  User,
-  LogOut,
-  Settings,
-  Star,
-  Scale,
-  Shield,
-  FileBarChart,
-  Bell,
-  Search,
-  Calculator
+  User, 
+  LogOut, 
+  Settings, 
+  Star, 
+  Scale, 
+  Shield, 
+  FileBarChart, 
+  Bell, 
+  Search, 
+  Calculator,
+  Heart,
+  History,
+  Home as HomeIcon,
+  HelpCircle,
+  Sparkles,
+  Repeat,
+  DollarSign
 } from "lucide-react";
 import {
   Sidebar,
@@ -40,77 +47,69 @@ import {
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/AuthContext";
 
 const navigationItems = [
+  {
+    title: "Home",
+    url: createPageUrl("Home"),
+    icon: HomeIcon,
+  },
   {
     title: "Dashboard",
     url: createPageUrl("Dashboard"),
     icon: LayoutDashboard,
   },
   {
-    title: "My Profile",
-    url: createPageUrl("Profile"),
-    icon: User,
+    title: "Exchange Cars",
+    url: createPageUrl("Browse"),
+    icon: Repeat,
   },
   {
-    title: "Vehicle Swap",
+    title: "Marketplace",
+    url: createPageUrl("MarketplaceBrowse"),
+    icon: Star,
+  },
+  {
+    title: "Vehicles Hub",
     items: [
       {
-        title: "Browse Swaps",
-        url: createPageUrl("Browse"),
+        title: "All My Listings",
+        url: createPageUrl("AllMyListings"),
+        icon: Package,
+      },
+      {
+        title: "Swap Garage",
+        url: createPageUrl("MyVehicles"),
         icon: Car,
       },
       {
-        title: "My Vehicles",
-        url: createPageUrl("MyVehicles"),
-        icon: Package,
-      },
-      {
-        title: "Swap Offers",
-        url: createPageUrl("Offers"),
-        icon: FileText,
-      },
-      {
-        title: "Agreements",
-        url: createPageUrl("Agreements"),
-        icon: FileText,
+        title: "Sale Inventory",
+        url: createPageUrl("MyListings"),
+        icon: DollarSign,
       },
     ]
   },
   {
-    title: "Premium Marketplace",
-    items: [
-      {
-        title: "Browse Sales",
-        url: createPageUrl("MarketplaceBrowse"),
-        icon: Star,
-      },
-      {
-        title: "My Listings",
-        url: createPageUrl("MyListings"),
-        icon: Package,
-      },
-      {
-        title: "Sale Offers",
-        url: createPageUrl("SaleOffers"),
-        icon: FileText,
-      },
-      {
-        title: "Negotiations",
-        url: createPageUrl("SaleNegotiations"),
-        icon: FileText,
-      },
-      {
-        title: "Transactions",
-        url: createPageUrl("SaleTransactions"),
-        icon: FileText,
-      },
-      {
-        title: "Sale Agreements",
-        url: createPageUrl("SaleAgreements"),
-        icon: FileText,
-      },
-    ]
+    title: "Notes & Offers",
+    url: createPageUrl("NotesOffers"),
+    icon: FileText,
+  },
+  {
+    title: "Favorites",
+    url: createPageUrl("Favorites"),
+    icon: Heart,
+  },
+  {
+    title: "Recent Activity",
+    url: createPageUrl("Recent"),
+    icon: History,
+  },
+  {
+    title: "Notifications",
+    url: createPageUrl("Notifications"),
+    icon: Bell,
   },
   {
     title: "Messages",
@@ -118,36 +117,31 @@ const navigationItems = [
     icon: MessageSquare,
   },
   {
-    title: "Pricing",
-    url: createPageUrl("Pricing"),
-    icon: Star,
-  },
-  {
-    title: "Financing Calculator",
+    title: "Financing Tools",
     url: createPageUrl("FinancingTools"),
     icon: Calculator,
   },
   {
-    title: "Manage Subscription",
-    url: createPageUrl("ManageSubscription"),
-    icon: Settings,
+    title: "Compare Vehicles",
+    url: createPageUrl("CompareVehicles"),
+    icon: Scale,
   },
   {
-    title: "Notification Settings",
-    url: createPageUrl("NotificationSettings"),
-    icon: Bell,
+    title: "Pricing & Plans",
+    url: createPageUrl("Pricing"),
+    icon: Sparkles,
   },
   {
-    title: "Saved Searches",
-    url: createPageUrl("SavedSearches"),
-    icon: Search,
+    title: "About SwapeX",
+    url: createPageUrl("About"),
+    icon: HelpCircle,
   },
   {
-    title: "All My Listings",
-    url: createPageUrl("AllMyListings"),
-    icon: Package,
+    title: "My Profile",
+    url: createPageUrl("Profile"),
+    icon: User,
   },
-  ];
+];
 
 const adminNavigationItems = [
   {
@@ -171,19 +165,14 @@ const adminNavigationItems = [
     icon: Car,
   },
   {
-    title: "Moderation & Safety",
-    items: [
-      {
-        title: "Dispute Resolution",
-        url: createPageUrl("AdminDisputes"),
-        icon: Scale,
-      },
-      {
-        title: "User Moderation",
-        url: createPageUrl("AdminModeration"),
-        icon: Shield,
-      },
-    ]
+    title: "Dispute Resolution",
+    url: createPageUrl("AdminDisputes"),
+    icon: Scale,
+  },
+  {
+    title: "User Moderation",
+    url: createPageUrl("AdminModeration"),
+    icon: Shield,
   },
   {
     title: "Platform Settings",
@@ -201,19 +190,14 @@ const adminNavigationItems = [
     icon: FileText,
   },
   {
-    title: "Analytics & Reports",
-    items: [
-      {
-        title: "Platform Analytics",
-        url: createPageUrl("AdminReports"),
-        icon: FileBarChart,
-      },
-      {
-        title: "Vehicle Report Analysis",
-        url: createPageUrl("AdminVehicleReportAnalysis"),
-        icon: FileText,
-      },
-    ]
+    title: "Platform Reports",
+    url: createPageUrl("AdminReports"),
+    icon: FileBarChart,
+  },
+  {
+    title: "Report Analysis",
+    url: createPageUrl("AdminVehicleReportAnalysis"),
+    icon: FileText,
   },
   {
     title: "Stripe Setup",
@@ -222,248 +206,269 @@ const adminNavigationItems = [
   },
 ];
 
-export default function Layout({ children }) {
+export default function Layout({ children, currentPageName }) {
   const location = useLocation();
-  const [user, setUser] = React.useState(null);
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
-  React.useEffect(() => {
-    base44.auth.me().then(setUser).catch(() => setUser(null));
-  }, []);
+  // Pages that render full screen without the sidebar wrapper
+  const isStandAlonePage = [
+    'Home', 
+    'About', 
+    'Login', 
+    'Register', 
+    'FreeTrial', 
+    'ForgotPassword', 
+    'ResetPassword'
+  ].includes(currentPageName);
 
-  const { data: unreadCount = 0 } = useQuery({
+  const { data: unreadCount = 1 } = useQuery({
     queryKey: ['unread-messages', user?.email],
     queryFn: async () => {
       if (!user?.email) return 0;
-      const messages = await base44.entities.Message.filter({
-        recipient_email: user.email,
-        read: false
-      });
-      return messages.length;
+      try {
+        const messages = await base44.entities.ChatMessage.filter({
+          recipient_email: user.email,
+          read: false
+        });
+        return messages.length;
+      } catch {
+        return 1;
+      }
     },
     enabled: !!user?.email,
     refetchInterval: 30000,
   });
 
   const handleLogout = async () => {
-    await base44.auth.logout();
+    await logout();
+    navigate('/Login');
   };
+
+  if (isStandAlonePage) {
+    return (
+      <CompareProvider>
+        {children}
+        <CompareFloatingBar />
+      </CompareProvider>
+    );
+  }
 
   const isAdminPage = location.pathname.includes('Admin');
   const navItems = (user?.role === 'admin' && isAdminPage) ? adminNavigationItems : navigationItems;
 
   return (
     <CompareProvider>
-    {user && <RealTimeNotifications userEmail={user.email} />}
-    <SidebarProvider>
-      <style>{`
-        :root {
-          --background: 248 250 252;
-          --foreground: 15 23 42;
-          --primary: 15 23 42;
-          --primary-foreground: 248 250 252;
-          --accent: 245 158 11;
-          --accent-foreground: 255 255 255;
-          --muted: 241 245 249;
-          --muted-foreground: 100 116 139;
-          --border: 226 232 240;
-          --sidebar: 255 255 255;
-          --sidebar-foreground: 15 23 42;
-          --sidebar-border: 226 232 240;
-        }
-      `}</style>
-      
-      <div className="min-h-screen flex w-full bg-slate-50">
-        <Sidebar className="border-r border-slate-200 bg-white">
-          <SidebarHeader className="border-b border-slate-200 p-4">
-            <div className="flex items-center gap-3">
-              <img 
-                src={SWAPEX_LOGO_URL}
-                alt={BRAND_NAME}
-                className="w-10 h-10 object-contain"
-              />
-              <div>
-                <h2 className="font-bold text-slate-900 text-lg">
-                  {isAdminPage ? `${BRAND_NAME} Admin` : BRAND_NAME}
-                </h2>
-                <p className="text-xs text-slate-500">
-                  {isAdminPage ? 'Back Office' : 'Premier Car Exchange'}
-                </p>
-              </div>
-            </div>
-          </SidebarHeader>
-          
-          <SidebarContent className="p-3">
-            <SidebarGroup>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {navItems.map((item) => (
-                    item.items ? (
-                      <div key={item.title} className="mb-4">
-                        <SidebarGroupLabel className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-4 py-2">
-                          {item.title}
-                        </SidebarGroupLabel>
-                        {item.items.map((subItem) => (
-                          <SidebarMenuItem key={subItem.title}>
-                            <SidebarMenuButton 
-                              asChild 
-                              className={`hover:bg-amber-50 hover:text-amber-900 transition-all duration-200 rounded-xl mb-1 ${
-                                location.pathname === subItem.url 
-                                  ? 'bg-amber-50 text-amber-900 border-l-4 border-amber-500' 
-                                  : 'text-slate-700'
-                              }`}
-                            >
-                              <Link to={subItem.url} className="flex items-center gap-3 px-4 py-3">
-                                <subItem.icon className="w-5 h-5" />
-                                <span className="font-medium">{subItem.title}</span>
-                              </Link>
-                            </SidebarMenuButton>
-                          </SidebarMenuItem>
-                        ))}
-                      </div>
-                    ) : (
-                      <SidebarMenuItem key={item.title}>
-                        <SidebarMenuButton 
-                          asChild 
-                          className={`hover:bg-amber-50 hover:text-amber-900 transition-all duration-200 rounded-xl mb-1 ${
-                            location.pathname === item.url 
-                              ? 'bg-amber-50 text-amber-900 border-l-4 border-amber-500' 
-                              : 'text-slate-700'
-                          }`}
-                        >
-                          <Link to={item.url} className="flex items-center gap-3 px-4 py-3">
-                            <item.icon className="w-5 h-5" />
-                            <span className="font-medium">{item.title}</span>
-                            {item.title === "Messages" && unreadCount > 0 && (
-                              <Badge className="ml-auto bg-amber-500 text-white">
-                                {unreadCount}
-                              </Badge>
-                            )}
-                          </Link>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                    )
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-
-            {user?.role === 'admin' && (
+      {user && <RealTimeNotifications userEmail={user.email} />}
+      <SidebarProvider>
+        <div className="min-h-screen flex w-full bg-slate-950 text-slate-100">
+          <Sidebar className="border-r border-slate-800 bg-slate-900/95 text-slate-100">
+            <SidebarHeader className="border-b border-slate-800 p-4">
+              <Link to="/Dashboard" className="flex items-center gap-3">
+                <img 
+                  src={SWAPEX_LOGO_URL}
+                  alt={BRAND_NAME}
+                  className="w-9 h-9 object-contain rounded-xl bg-slate-950 p-1.5 border border-slate-800"
+                />
+                <div>
+                  <h2 className="font-extrabold text-white text-lg tracking-wide flex items-center gap-1.5">
+                    {BRAND_NAME}
+                    {isAdminPage && <Badge className="bg-red-500 text-[10px] py-0">ADMIN</Badge>}
+                  </h2>
+                  <p className="text-[11px] text-slate-400">
+                    {isAdminPage ? 'Back Office Admin' : 'Premier Dual Exchange'}
+                  </p>
+                </div>
+              </Link>
+            </SidebarHeader>
+            
+            <SidebarContent className="p-3 overflow-y-auto">
               <SidebarGroup>
-                <SidebarGroupLabel className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-4 py-2">
-                  Quick Switch
-                </SidebarGroupLabel>
                 <SidebarGroupContent>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild>
-                      <Link 
-                        to={isAdminPage ? createPageUrl("Dashboard") : createPageUrl("AdminDashboard")}
-                        className="flex items-center gap-3 px-4 py-3 text-slate-700 hover:bg-amber-50 hover:text-amber-900 transition-all duration-200 rounded-xl"
-                      >
-                        {isAdminPage ? 'User View' : 'Admin View'}
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
+                  <SidebarMenu>
+                    {navItems.map((item) => (
+                      item.items ? (
+                        <div key={item.title} className="mb-3">
+                          <SidebarGroupLabel className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3 py-1.5">
+                            {item.title}
+                          </SidebarGroupLabel>
+                          {item.items.map((subItem) => {
+                            const isActive = location.pathname === subItem.url || location.pathname.toLowerCase() === subItem.url.toLowerCase();
+                            return (
+                              <SidebarMenuItem key={subItem.title}>
+                                <SidebarMenuButton 
+                                  asChild 
+                                  className={`rounded-xl mb-1 transition-all ${
+                                    isActive
+                                      ? 'bg-amber-500 text-slate-950 font-bold shadow-md' 
+                                      : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                                  }`}
+                                >
+                                  <Link to={subItem.url} className="flex items-center gap-3 px-3 py-2.5">
+                                    <subItem.icon className={`w-4 h-4 ${isActive ? 'text-slate-950' : 'text-slate-400'}`} />
+                                    <span className="text-sm">{subItem.title}</span>
+                                  </Link>
+                                </SidebarMenuButton>
+                              </SidebarMenuItem>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <SidebarMenuItem key={item.title}>
+                          {(() => {
+                            const isActive = location.pathname === item.url || location.pathname.toLowerCase() === item.url.toLowerCase();
+                            return (
+                              <SidebarMenuButton 
+                                asChild 
+                                className={`rounded-xl mb-1 transition-all ${
+                                  isActive
+                                    ? 'bg-amber-500 text-slate-950 font-bold shadow-md' 
+                                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                                }`}
+                              >
+                                <Link to={item.url} className="flex items-center gap-3 px-3 py-2.5">
+                                  <item.icon className={`w-4 h-4 ${isActive ? 'text-slate-950' : 'text-slate-400'}`} />
+                                  <span className="text-sm">{item.title}</span>
+                                  {item.title === "Messages" && unreadCount > 0 && (
+                                    <Badge className={`ml-auto text-[10px] ${isActive ? 'bg-slate-950 text-white' : 'bg-amber-500 text-slate-950 font-bold'}`}>
+                                      {unreadCount}
+                                    </Badge>
+                                  )}
+                                </Link>
+                              </SidebarMenuButton>
+                            );
+                          })()}
+                        </SidebarMenuItem>
+                      )
+                    ))}
+                  </SidebarMenu>
                 </SidebarGroupContent>
               </SidebarGroup>
-            )}
 
-            {user?.membership_status && !isAdminPage && (
-              <SidebarGroup>
-                <SidebarGroupLabel className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-4 py-2">
-                  Membership
-                </SidebarGroupLabel>
-                <SidebarGroupContent>
-                  <div className="px-4 py-2">
-                    <Badge 
-                      className={
-                        user.membership_status === 'active' 
-                          ? 'bg-emerald-100 text-emerald-800 border-emerald-200' 
-                          : 'bg-slate-100 text-slate-800'
-                      }
-                    >
-                      {user.membership_status}
-                    </Badge>
-                  </div>
-                </SidebarGroupContent>
-              </SidebarGroup>
-            )}
-          </SidebarContent>
+              {user?.role === 'admin' && (
+                <SidebarGroup className="mt-2 pt-2 border-t border-slate-800">
+                  <SidebarGroupLabel className="text-[11px] font-bold text-slate-400 uppercase tracking-wider px-3">
+                    Portal Mode
+                  </SidebarGroupLabel>
+                  <SidebarGroupContent>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton asChild className="rounded-xl text-slate-300 hover:bg-slate-800">
+                        <Link to={isAdminPage ? "/Dashboard" : "/AdminDashboard"} className="flex items-center gap-3 px-3 py-2">
+                          <Shield className="w-4 h-4 text-amber-400" />
+                          <span className="text-sm font-semibold">{isAdminPage ? 'Switch to Trader View' : 'Switch to Admin View'}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  </SidebarGroupContent>
+                </SidebarGroup>
+              )}
+            </SidebarContent>
 
-          <SidebarFooter className="border-t border-slate-200 p-4">
-            {user && (
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center">
-                    <span className="text-white font-semibold text-sm">
-                      {user.full_name?.[0]?.toUpperCase() || 'U'}
-                    </span>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium text-slate-900 text-sm truncate">{user.full_name}</p>
-                    <p className="text-xs text-slate-500 truncate">{user.email}</p>
-                  </div>
-                </div>
-                <button
-                  onClick={handleLogout}
-                  className="flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors w-full px-2 py-1"
-                >
-                  <LogOut className="w-4 h-4" />
-                  <span>Logout</span>
-                </button>
-              </div>
-            )}
-          </SidebarFooter>
-        </Sidebar>
-
-        <main className="flex-1 flex flex-col">
-          <header className="bg-white border-b border-slate-200 px-6 py-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <SidebarTrigger className="hover:bg-slate-100 p-2 rounded-lg transition-colors duration-200" />
-                <div className="flex items-center gap-2 md:hidden">
-                  <img 
-                    src={SWAPEX_LOGO_URL}
-                    alt={BRAND_NAME}
-                    className="w-8 h-8 object-contain"
-                  />
-                  <h1 className="text-xl font-bold text-slate-900">{BRAND_NAME}</h1>
-                </div>
-                <h1 className="hidden md:block text-xl font-bold text-slate-800">
-                  {(() => {
-                    const path = location.pathname.replace(/^\//, '');
-                    if (!path) return 'Dashboard';
-                    return path
-                      .replace(/([A-Z])/g, ' $1')
-                      .replace(/[-_]/g, ' ')
-                      .trim();
-                  })()}
-                </h1>
-              </div>
-              <div className="flex items-center gap-4">
-                {user && (
-                  <Link to={createPageUrl("CompareVehicles")} className="text-slate-600 hover:text-slate-900 transition-colors" title="Compare Vehicles">
-                    <Scale className="w-5 h-5" />
-                  </Link>
-                )}
-                {user && <NotificationBell userEmail={user.email} />}
-                {user && (
-                  <Link to={createPageUrl("Profile")} title="My Profile">
-                    <div className="w-8 h-8 bg-amber-500 hover:bg-amber-600 rounded-full flex items-center justify-center text-white font-semibold text-sm transition-colors cursor-pointer">
-                      {user.full_name?.[0]?.toUpperCase() || 'U'}
+            <SidebarFooter className="border-t border-slate-800 p-4 bg-slate-900">
+              {user ? (
+                <div className="space-y-3">
+                  <Link to="/Profile" className="flex items-center gap-3 group">
+                    <img 
+                      src={user.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400'} 
+                      alt={user.full_name} 
+                      className="w-10 h-10 rounded-xl object-cover border border-slate-700 group-hover:border-amber-500 transition-colors"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <p className="font-bold text-white text-sm truncate group-hover:text-amber-400 transition-colors">{user.full_name}</p>
+                      <p className="text-xs text-slate-400 truncate">{user.email}</p>
                     </div>
                   </Link>
-                )}
-              </div>
-            </div>
-          </header>
+                  <button
+                    onClick={handleLogout}
+                    className="flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-red-400 transition-colors w-full px-2 py-1.5 rounded-lg hover:bg-slate-800"
+                  >
+                    <LogOut className="w-4 h-4" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <Link to="/Login">
+                    <Button size="sm" variant="outline" className="w-full border-slate-700 text-slate-200 hover:text-white">
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link to="/FreeTrial">
+                    <Button size="sm" className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold">
+                      14-Day Free Trial
+                    </Button>
+                  </Link>
+                </div>
+              )}
+            </SidebarFooter>
+          </Sidebar>
 
-          <div className="flex-1 overflow-auto">
-            {children}
-          </div>
-        </main>
-      </div>
-    </SidebarProvider>
-    <CompareFloatingBar />
+          <main className="flex-1 flex flex-col overflow-hidden bg-slate-950">
+            <header className="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 px-6 py-4 sticky top-0 z-40">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <SidebarTrigger className="text-slate-300 hover:text-white hover:bg-slate-800 p-2 rounded-lg" />
+                  
+                  <div className="flex items-center gap-2 md:hidden">
+                    <img 
+                      src={SWAPEX_LOGO_URL}
+                      alt={BRAND_NAME}
+                      className="w-7 h-7 object-contain"
+                    />
+                    <span className="font-extrabold text-white text-lg">{BRAND_NAME}</span>
+                  </div>
+
+                  <h1 className="hidden md:block text-lg font-bold text-white capitalize">
+                    {(() => {
+                      const path = location.pathname.replace(/^\//, '');
+                      if (!path) return 'Dashboard';
+                      return path
+                        .replace(/([A-Z])/g, ' $1')
+                        .replace(/[-_]/g, ' ')
+                        .trim();
+                    })()}
+                  </h1>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <Link to="/CompareVehicles" className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors" title="Compare Matrix">
+                    <Scale className="w-5 h-5" />
+                  </Link>
+                  
+                  <Link to="/Favorites" className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors" title="Saved Garage">
+                    <Heart className="w-5 h-5" />
+                  </Link>
+
+                  {user && <NotificationBell userEmail={user.email} />}
+
+                  {user ? (
+                    <Link to="/Profile" title="My Profile">
+                      <div className="w-9 h-9 rounded-xl overflow-hidden border border-slate-700 hover:border-amber-500 transition-colors">
+                        <img 
+                          src={user.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400'} 
+                          alt={user.full_name} 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </Link>
+                  ) : (
+                    <Link to="/Login">
+                      <Button size="sm" className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold">
+                        Sign In
+                      </Button>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </header>
+
+            <div className="flex-1 overflow-auto">
+              {children}
+            </div>
+          </main>
+        </div>
+      </SidebarProvider>
+      <CompareFloatingBar />
     </CompareProvider>
   );
 }

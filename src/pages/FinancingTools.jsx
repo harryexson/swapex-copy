@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -658,7 +659,7 @@ export default function FinancingToolsPage() {
 
                 {/* Visual Direct Navigation Links Section */}
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <a href="/SaleTransactions" className="block group">
+                  <Link to="/SaleTransactions" className="block group">
                     <Card className="border border-slate-200 rounded-2xl hover:border-amber-500 transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-white">
                       <div className="flex items-center gap-3.5">
                         <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600 group-hover:bg-amber-500 group-hover:text-white transition-all">
@@ -671,9 +672,9 @@ export default function FinancingToolsPage() {
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 transition-colors" />
                     </Card>
-                  </a>
+                  </Link>
 
-                  <a href="/Agreements" className="block group">
+                  <Link to="/Agreements" className="block group">
                     <Card className="border border-slate-200 rounded-2xl hover:border-amber-500 transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-white">
                       <div className="flex items-center gap-3.5">
                         <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-500 group-hover:text-white transition-all">
@@ -686,9 +687,9 @@ export default function FinancingToolsPage() {
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 transition-colors" />
                     </Card>
-                  </a>
+                  </Link>
 
-                  <a href="/SaleAgreements" className="block group">
+                  <Link to="/SaleAgreements" className="block group">
                     <Card className="border border-slate-200 rounded-2xl hover:border-amber-500 transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-white">
                       <div className="flex items-center gap-3.5">
                         <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 group-hover:bg-purple-500 group-hover:text-white transition-all">
@@ -701,9 +702,9 @@ export default function FinancingToolsPage() {
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-purple-600 transition-colors" />
                     </Card>
-                  </a>
+                  </Link>
 
-                  <a href="/ManageSubscription" className="block group">
+                  <Link to="/ManageSubscription" className="block group">
                     <Card className="border border-slate-200 rounded-2xl hover:border-amber-500 transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-white">
                       <div className="flex items-center gap-3.5">
                         <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white transition-all">
@@ -716,7 +717,7 @@ export default function FinancingToolsPage() {
                       </div>
                       <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-emerald-600 transition-colors" />
                     </Card>
-                  </a>
+                  </Link>
                 </div>
               </div>
             )}

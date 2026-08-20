@@ -464,6 +464,7 @@ export default function ProfilePage() {
                       <Badge className="bg-emerald-100 text-emerald-800">
                         {user.account_status || 'Active'}
                       </Badge>
+                    </div>
                   </div>
                 </div>
 
