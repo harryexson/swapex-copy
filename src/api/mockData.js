@@ -599,3 +599,162 @@ export const LENDER_PARTNERS = [
     badge: "Best for Swap Cash Difference"
   }
 ];
+
+export const INITIAL_SUBSCRIPTION_PLANS = [
+  {
+    id: "plan-ex-basic",
+    plan_id: "swap_basic",
+    name: "Basic Swap Membership",
+    platform: "exchange",
+    description: "Ideal for individual car owners looking to test the exchange waters.",
+    price_monthly: 29,
+    price_annual: 290,
+    vehicle_limit: 1,
+    is_active: true,
+    stripe_price_id_monthly: "price_mock_swap_basic_mo",
+    stripe_price_id_annual: "price_mock_swap_basic_yr",
+    features: [
+      "1 Active Vehicle Listing",
+      "Direct Swap Matching",
+      "Standard Direct Messaging",
+      "Digital Legal Contract Template",
+      "Basic Vehicle Valuation"
+    ]
+  },
+  {
+    id: "plan-ex-standard",
+    plan_id: "swap_standard",
+    name: "Standard Swap Membership",
+    platform: "exchange",
+    description: "Our most popular tier for enthusiasts and multi-vehicle owners.",
+    price_monthly: 79,
+    price_annual: 790,
+    vehicle_limit: 5,
+    is_active: true,
+    stripe_price_id_monthly: "price_mock_swap_std_mo",
+    stripe_price_id_annual: "price_mock_swap_std_yr",
+    features: [
+      "Up to 5 Active Vehicles in Garage",
+      "AI-Powered Parity Match Engine",
+      "Unlimited VinAudit Vehicle History Reports",
+      "Bonded Stripe Escrow Cash Parity Protection",
+      "Priority Listing Placement in Browse",
+      "Direct Chat with Image & Report Sharing"
+    ]
+  },
+  {
+    id: "plan-ex-pro",
+    plan_id: "swap_pro",
+    name: "Collector Elite VIP Tier",
+    platform: "exchange",
+    description: "Uncapped vehicle trading power with dedicated transport & escrow agent.",
+    price_monthly: 149,
+    price_annual: 1490,
+    vehicle_limit: "∞",
+    is_active: true,
+    stripe_price_id_monthly: "price_mock_swap_pro_mo",
+    stripe_price_id_annual: "price_mock_swap_pro_yr",
+    features: [
+      "Unlimited Vehicles in Garage",
+      "Dedicated Personal Escrow Officer",
+      "Verified VIP Collector Profile Badge",
+      "Discounted Enclosed Transport Booking",
+      "Instant Push & SMS Match Notifications",
+      "24/7 Priority Concierge Support"
+    ]
+  },
+  {
+    id: "plan-mkt-silver",
+    plan_id: "mkt_silver",
+    name: "Silver Vendor Tier",
+    platform: "marketplace",
+    description: "For private sellers wanting premium marketplace reach.",
+    price_monthly: 49,
+    price_annual: 490,
+    vehicle_limit: 2,
+    is_active: true,
+    stripe_price_id_monthly: "price_mock_mkt_silver_mo",
+    stripe_price_id_annual: "price_mock_mkt_silver_yr",
+    features: [
+      "2 Active Sales Listings",
+      "Direct Inquiries & Messaging",
+      "Integrated Financing Calculator",
+      "Standard Search Placement"
+    ]
+  },
+  {
+    id: "plan-mkt-gold",
+    plan_id: "mkt_gold",
+    name: "Gold Dealership Plan",
+    platform: "marketplace",
+    description: "Built for independent dealerships and volume collectors.",
+    price_monthly: 129,
+    price_annual: 1290,
+    vehicle_limit: 10,
+    is_active: true,
+    stripe_price_id_monthly: "price_mock_mkt_gold_mo",
+    stripe_price_id_annual: "price_mock_mkt_gold_yr",
+    features: [
+      "10 Active Inventory Listings",
+      "Verified Dealer Badge",
+      "Lender Pre-Qualification Integration",
+      "Automated Bill of Sale & Escrow Delivery",
+      "Top-Tier Featured Placement"
+    ]
+  },
+  {
+    id: "plan-mkt-platinum",
+    plan_id: "mkt_platinum",
+    name: "Platinum Enterprise Dealer",
+    platform: "marketplace",
+    description: "Complete dealership fleet management with unlimited inventory.",
+    price_monthly: 299,
+    price_annual: 2990,
+    vehicle_limit: "∞",
+    is_active: true,
+    stripe_price_id_monthly: "price_mock_mkt_plat_mo",
+    stripe_price_id_annual: "price_mock_mkt_plat_yr",
+    features: [
+      "Unlimited Sales Inventory",
+      "Bulk DMS / CSV Inventory Sync",
+      "Custom Dealership Landing Page",
+      "Dedicated Escrow Concierge",
+      "API Access & Live Analytics"
+    ]
+  }
+];
+
+export const INITIAL_USER_SUBSCRIPTIONS = [
+  {
+    id: "sub-01-donna",
+    user_email: "demo_user@swapex.com",
+    platform: "exchange",
+    plan_id: "swap_standard",
+    plan_name: "Standard Swap Membership",
+    status: "active",
+    billing_cycle: "monthly",
+    amount: 79,
+    currency: "USD",
+    current_period_start: "2025-02-01T00:00:00Z",
+    current_period_end: "2025-03-01T00:00:00Z",
+    cancel_at_period_end: false,
+    card_brand: "Visa",
+    card_last4: "4242"
+  },
+  {
+    id: "sub-02-donna-mkt",
+    user_email: "demo_user@swapex.com",
+    platform: "marketplace",
+    plan_id: "mkt_gold",
+    plan_name: "Gold Dealership Plan",
+    status: "active",
+    billing_cycle: "annual",
+    amount: 1290,
+    currency: "USD",
+    current_period_start: "2025-01-15T00:00:00Z",
+    current_period_end: "2026-01-15T00:00:00Z",
+    cancel_at_period_end: false,
+    card_brand: "Mastercard",
+    card_last4: "8891"
+  }
+];

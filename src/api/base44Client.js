@@ -5,7 +5,9 @@ import {
   INITIAL_MARKETPLACE_VEHICLES, 
   INITIAL_OFFERS, 
   INITIAL_NOTIFICATIONS, 
-  INITIAL_MESSAGES 
+  INITIAL_MESSAGES,
+  INITIAL_SUBSCRIPTION_PLANS,
+  INITIAL_USER_SUBSCRIPTIONS
 } from './mockData';
 
 // Storage keys
@@ -18,6 +20,8 @@ const getInitialDataForTable = (tableName) => {
   if (tableName === 'offers' || tableName === 'sale_offers') return INITIAL_OFFERS;
   if (tableName === 'notifications') return INITIAL_NOTIFICATIONS;
   if (tableName === 'chat_messages' || tableName === 'messages') return INITIAL_MESSAGES;
+  if (tableName === 'subscription_plans') return INITIAL_SUBSCRIPTION_PLANS;
+  if (tableName === 'subscriptions') return INITIAL_USER_SUBSCRIPTIONS;
   return [];
 };
 
@@ -347,11 +351,81 @@ const functionsHelper = {
     if (isSupabaseConfigured) {
       try {
         const { data, error } = await supabase.functions.invoke(functionName, { body: args });
-        if (!error) return { data };
+        if (!error && data) return { data };
       } catch (err) {
         console.warn(`Function invoke fallback for ${functionName}:`, err);
       }
     }
+
+    // Local fallback handlers
+    if (functionName === 'createSubscriptionCheckout') {
+      const { platform, planId, billingCycle, successUrl } = args;
+      const user = await authHelper.me();
+      
+      // Look up the plan
+      const plans = getLocalStore('subscription_plans');
+      const targetPlan = plans.find(p => p.plan_id === planId) || {
+        name: 'Active Subscription',
+        price_monthly: 79,
+        price_annual: 790
+      };
+
+      const newSub = {
+        id: `sub-${Date.now()}`,
+        user_email: user?.email || 'demo_user@swapex.com',
+        platform: platform || 'exchange',
+        plan_id: planId,
+        plan_name: targetPlan.name,
+        status: 'active',
+        billing_cycle: billingCycle || 'monthly',
+        amount: billingCycle === 'annual' ? targetPlan.price_annual : targetPlan.price_monthly,
+        currency: 'USD',
+        current_period_start: new Date().toISOString(),
+        current_period_end: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+        cancel_at_period_end: false,
+        card_brand: 'Visa',
+        card_last4: '4242'
+      };
+
+      const subs = getLocalStore('subscriptions').filter(s => !(s.user_email === user?.email && s.platform === platform));
+      subs.unshift(newSub);
+      setLocalStore('subscriptions', subs);
+
+      // Update active user profile
+      if (platform === 'marketplace') {
+        await authHelper.updateMe({ marketplace_membership_status: 'active', marketplace_plan: targetPlan.name });
+      } else {
+        await authHelper.updateMe({ membership_status: 'active', membership_plan: targetPlan.name });
+      }
+
+      return { data: { success: true, url: successUrl || `/SubscriptionSuccess?platform=${platform || 'exchange'}` } };
+    }
+
+    if (functionName === 'manageSubscription') {
+      const { action, subscriptionId } = args;
+      const subs = getLocalStore('subscriptions');
+
+      if (action === 'cancel') {
+        const updated = subs.map(s => s.id === subscriptionId ? { ...s, cancel_at_period_end: true, status: 'cancelled' } : s);
+        setLocalStore('subscriptions', updated);
+        return { data: { success: true, message: 'Subscription marked as cancelled at period end' } };
+      }
+
+      if (action === 'reactivate') {
+        const updated = subs.map(s => s.id === subscriptionId ? { ...s, cancel_at_period_end: false, status: 'active' } : s);
+        setLocalStore('subscriptions', updated);
+        return { data: { success: true, message: 'Subscription reactivated' } };
+      }
+
+      if (action === 'get_portal_url') {
+        return { data: { url: '/ManageSubscription' } };
+      }
+    }
+
+    if (functionName === 'syncStripeSubscription') {
+      return { data: { success: true, message: 'Subscription synchronized' } };
+    }
+
     return { data: { success: true, message: `Handled ${functionName} locally`, args } };
   }
 };

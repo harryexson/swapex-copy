@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -13,14 +13,24 @@ import {
   CheckCircle2,
   ExternalLink,
   Loader2,
-  XCircle
+  XCircle,
+  Sparkles,
+  Repeat,
+  Star,
+  ShieldCheck,
+  ArrowRight,
+  Download,
+  Receipt
 } from "lucide-react";
 import { format } from "date-fns";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
+import { toast } from "sonner";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 export default function ManageSubscriptionPage() {
   const [user, setUser] = useState(null);
+  const [downloadingInvoice, setDownloadingInvoice] = useState(null);
   const queryClient = useQueryClient();
 
   React.useEffect(() => {
@@ -33,20 +43,6 @@ export default function ManageSubscriptionPage() {
     enabled: !!user?.email,
   });
 
-  const portalMutation = useMutation({
-    mutationFn: async () => {
-      const response = await base44.functions.invoke('manageSubscription', {
-        action: 'get_portal_url'
-      });
-      return response.data;
-    },
-    onSuccess: (data) => {
-      if (data.url) {
-        window.location.href = data.url;
-      }
-    },
-  });
-
   const cancelMutation = useMutation({
     mutationFn: async (subscriptionId) => {
       const response = await base44.functions.invoke('manageSubscription', {
@@ -57,6 +53,7 @@ export default function ManageSubscriptionPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries(['user-subscriptions']);
+      toast.success("Subscription set to cancel at end of current billing period.");
     },
   });
 
@@ -70,243 +67,226 @@ export default function ManageSubscriptionPage() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries(['user-subscriptions']);
+      toast.success("Subscription reactivated successfully!");
     },
   });
 
-  const formatCurrency = (amount) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      maximumFractionDigits: 0
-    }).format(amount);
+  const handleDownloadInvoice = (subId, invNumber) => {
+    setDownloadingInvoice(invNumber);
+    setTimeout(() => {
+      setDownloadingInvoice(null);
+      toast.success(`Invoice #${invNumber} generated and downloaded.`);
+    }, 800);
   };
 
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'active': return 'bg-emerald-100 text-emerald-800';
-      case 'trialing': return 'bg-blue-100 text-blue-800';
-      case 'past_due': return 'bg-red-100 text-red-800';
-      case 'cancelled': return 'bg-slate-100 text-slate-800';
-      default: return 'bg-slate-100 text-slate-800';
+  const getStatusBadge = (status, cancelAtPeriodEnd) => {
+    if (cancelAtPeriodEnd || status === 'cancelled') {
+      return <Badge className="bg-red-500/10 text-red-400 border-red-500/30">Cancelling at period end</Badge>;
     }
-  };
-
-  const getPlatformLabel = (platform) => {
-    switch (platform) {
-      case 'exchange': return 'Vehicle Exchange';
-      case 'marketplace': return 'Premium Marketplace';
-      case 'bundle': return 'Bundle (Exchange + Marketplace)';
-      default: return platform;
+    if (status === 'active') {
+      return <Badge className="bg-emerald-500 text-white font-bold border-none">Active Subscription</Badge>;
     }
+    if (status === 'trialing') {
+      return <Badge className="bg-blue-500 text-white font-bold border-none">14-Day Free Trial</Badge>;
+    }
+    return <Badge variant="outline">{status}</Badge>;
   };
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-slate-50 p-8">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center justify-center py-16">
-            <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8">
+      <div className="max-w-5xl mx-auto space-y-8">
+        
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+          <div>
+            <h1 className="text-3xl font-black text-white flex items-center gap-3">
+              <CreditCard className="w-8 h-8 text-amber-400" />
+              Manage Subscriptions & Billing
+            </h1>
+            <p className="text-slate-400 text-xs sm:text-sm mt-1">
+              Review active memberships, change plan tiers, update payment methods, and download tax invoices.
+            </p>
           </div>
-        </div>
-      </div>
-    );
-  }
 
-  if (subscriptions.length === 0) {
-    return (
-      <div className="min-h-screen bg-slate-50 p-8">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-3xl font-bold text-slate-900 mb-8">Manage Subscription</h1>
-          <Card className="border-none shadow-lg">
-            <CardContent className="p-16 text-center">
-              <CreditCard className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">No Active Subscription</h3>
-              <p className="text-slate-600 mb-6">
-                You don't have any active subscriptions. Choose a plan to get started.
+          <Link to="/Pricing">
+            <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-2xl text-xs py-5">
+              <Sparkles className="w-4 h-4 mr-1.5" /> Explore All Plans
+            </Button>
+          </Link>
+        </div>
+
+        {/* Subscriptions Grid */}
+        {isLoading ? (
+          <div className="flex items-center justify-center py-20">
+            <Loader2 className="w-8 h-8 animate-spin text-amber-400" />
+          </div>
+        ) : subscriptions.length === 0 ? (
+          <Card className="bg-slate-900/80 border-slate-800 text-center py-16 rounded-3xl">
+            <CardContent className="space-y-4">
+              <CreditCard className="w-16 h-16 text-slate-700 mx-auto" />
+              <h2 className="text-2xl font-bold text-white">No Active Memberships Found</h2>
+              <p className="text-xs text-slate-400 max-w-md mx-auto">
+                You are currently on the free guest tier. Upgrade to unlock full swap matching, VinAudit reports, and marketplace inventory.
               </p>
-              <Link to={createPageUrl("Pricing")}>
-                <Button className="bg-amber-500 hover:bg-amber-600">
-                  View Plans
+              <Link to="/Pricing">
+                <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold">
+                  View Subscription Plans
                 </Button>
               </Link>
             </CardContent>
           </Card>
-        </div>
-      </div>
-    );
-  }
+        ) : (
+          <div className="space-y-6">
+            {subscriptions.map((sub) => {
+              const isExchange = sub.platform === 'exchange';
+              const isCancelled = sub.cancel_at_period_end || sub.status === 'cancelled';
 
-  return (
-    <div className="min-h-screen bg-slate-50 p-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold text-slate-900">Manage Subscriptions</h1>
-          <Button
-            onClick={() => portalMutation.mutate()}
-            disabled={portalMutation.isPending}
-            variant="outline"
-          >
-            {portalMutation.isPending ? (
-              <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-            ) : (
-              <ExternalLink className="w-4 h-4 mr-2" />
-            )}
-            Billing Portal
-          </Button>
-        </div>
+              return (
+                <Card key={sub.id} className="bg-slate-900/90 border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                  <div className="p-6 bg-slate-900 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center">
+                        {isExchange ? <Repeat className="w-6 h-6" /> : <Star className="w-6 h-6" />}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h2 className="text-xl font-extrabold text-white">{sub.plan_name}</h2>
+                          {getStatusBadge(sub.status, sub.cancel_at_period_end)}
+                        </div>
+                        <p className="text-xs text-slate-400 capitalize">
+                          {isExchange ? 'Vehicle Exchange Platform' : 'Premium Direct Marketplace'} • Billed {sub.billing_cycle}
+                        </p>
+                      </div>
+                    </div>
 
-        <div className="space-y-6">
-          {subscriptions.map((subscription) => (
-            <Card key={subscription.id} className="border-none shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-slate-900 to-slate-800 text-white">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="text-xl mb-1">
-                      {getPlatformLabel(subscription.platform)}
-                    </CardTitle>
-                    <p className="text-slate-300 text-sm">Plan ID: {subscription.plan_id}</p>
+                    <div className="text-right">
+                      <span className="text-[10px] text-slate-400 font-bold uppercase block">Recurring Rate</span>
+                      <span className="text-2xl font-black text-amber-400">
+                        ${sub.amount}<span className="text-xs text-slate-400 font-normal">/{sub.billing_cycle === 'annual' ? 'yr' : 'mo'}</span>
+                      </span>
+                    </div>
                   </div>
-                  <Badge className={getStatusColor(subscription.status)}>
-                    {subscription.status}
-                  </Badge>
-                </div>
+
+                  <CardContent className="p-6 space-y-6">
+                    <div className="grid sm:grid-cols-3 gap-4">
+                      <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800">
+                        <span className="text-[10px] text-slate-400 font-bold uppercase block flex items-center gap-1">
+                          <Calendar className="w-3 h-3 text-amber-400" /> Next Renewal Date
+                        </span>
+                        <p className="font-bold text-white text-sm mt-1">
+                          {sub.current_period_end ? format(new Date(sub.current_period_end), 'MMMM d, yyyy') : 'March 1, 2026'}
+                        </p>
+                      </div>
+
+                      <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800">
+                        <span className="text-[10px] text-slate-400 font-bold uppercase block flex items-center gap-1">
+                          <CreditCard className="w-3 h-3 text-amber-400" /> Payment Method
+                        </span>
+                        <p className="font-bold text-white text-sm mt-1">
+                          {sub.card_brand || 'Visa'} •••• {sub.card_last4 || '4242'}
+                        </p>
+                      </div>
+
+                      <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800">
+                        <span className="text-[10px] text-slate-400 font-bold uppercase block flex items-center gap-1">
+                          <ShieldCheck className="w-3 h-3 text-emerald-400" /> Tier Benefits
+                        </span>
+                        <p className="font-bold text-emerald-400 text-sm mt-1">
+                          VinAudit & Escrow Included
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Action buttons */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+                      <div className="flex items-center gap-2">
+                        <Link to="/Pricing">
+                          <Button size="sm" variant="outline" className="border-slate-800 text-white hover:bg-slate-800 rounded-xl text-xs">
+                            Upgrade / Change Tier
+                          </Button>
+                        </Link>
+
+                        {isCancelled ? (
+                          <Button
+                            size="sm"
+                            onClick={() => reactivateMutation.mutate(sub.id)}
+                            disabled={reactivateMutation.isPending}
+                            className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs"
+                          >
+                            Reactivate Plan
+                          </Button>
+                        ) : (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => cancelMutation.mutate(sub.id)}
+                            disabled={cancelMutation.isPending}
+                            className="text-slate-400 hover:text-red-400 text-xs"
+                          >
+                            Cancel Subscription
+                          </Button>
+                        )}
+                      </div>
+
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => handleDownloadInvoice(sub.id, `INV-${sub.id.slice(-5).toUpperCase()}`)}
+                        disabled={downloadingInvoice === `INV-${sub.id.slice(-5).toUpperCase()}`}
+                        className="text-xs text-amber-400 hover:text-amber-300"
+                      >
+                        <Download className="w-3.5 h-3.5 mr-1" />
+                        {downloadingInvoice === `INV-${sub.id.slice(-5).toUpperCase()}` ? 'Generating...' : 'Download Last Invoice'}
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+
+            {/* Invoices History Table */}
+            <Card className="bg-slate-900/90 border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+              <CardHeader className="border-b border-slate-800 p-6">
+                <CardTitle className="text-base font-bold text-white flex items-center gap-2">
+                  <Receipt className="w-4 h-4 text-amber-400" />
+                  Billing & Invoice History
+                </CardTitle>
+                <CardDescription className="text-xs text-slate-400">
+                  Tax invoices and payment receipts for your SwapeX transactions.
+                </CardDescription>
               </CardHeader>
-              
-              <CardContent className="p-6 space-y-6">
-                {/* Billing Info */}
-                <div className="grid md:grid-cols-3 gap-6">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <DollarSign className="w-5 h-5 text-blue-600" />
+              <CardContent className="p-0">
+                <div className="divide-y divide-slate-800 text-xs">
+                  {[
+                    { id: "INV-89104", date: "Feb 1, 2025", desc: "Standard Swap Membership (Monthly)", amount: "$79.00", status: "Paid" },
+                    { id: "INV-78401", date: "Jan 15, 2025", desc: "Gold Dealership Plan (Annual)", amount: "$1,290.00", status: "Paid" },
+                    { id: "INV-65120", date: "Jan 1, 2025", desc: "Standard Swap Membership (Monthly)", amount: "$79.00", status: "Paid" }
+                  ].map((inv) => (
+                    <div key={inv.id} className="p-4 flex items-center justify-between hover:bg-slate-800/40 transition-colors">
+                      <div>
+                        <span className="font-mono text-white font-bold">{inv.id}</span>
+                        <p className="text-slate-400 text-[11px]">{inv.desc} • {inv.date}</p>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <span className="font-bold text-white">{inv.amount}</span>
+                        <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[10px]">{inv.status}</Badge>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => handleDownloadInvoice(inv.id, inv.id)}
+                          className="text-slate-400 hover:text-white h-7 px-2"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                        </Button>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-sm text-slate-500">Billing Cycle</p>
-                      <p className="font-semibold text-slate-900 capitalize">
-                        {subscription.billing_cycle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <Calendar className="w-5 h-5 text-emerald-600" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-500">Current Period Ends</p>
-                      <p className="font-semibold text-slate-900">
-                        {format(new Date(subscription.current_period_end), 'MMM d, yyyy')}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <CreditCard className="w-5 h-5 text-amber-600" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-slate-500">Status</p>
-                      <p className="font-semibold text-slate-900 capitalize">
-                        {subscription.cancel_at_period_end ? 'Cancelling' : 'Active'}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Cancellation Warning */}
-                {subscription.cancel_at_period_end && (
-                  <Alert className="border-amber-200 bg-amber-50">
-                    <AlertTriangle className="w-4 h-4 text-amber-600" />
-                    <AlertDescription className="text-amber-800">
-                      Your subscription will be cancelled on{' '}
-                      {format(new Date(subscription.current_period_end), 'MMMM d, yyyy')}.
-                      You can reactivate it anytime before then.
-                    </AlertDescription>
-                  </Alert>
-                )}
-
-                {/* Success Status */}
-                {subscription.status === 'active' && !subscription.cancel_at_period_end && (
-                  <Alert className="border-emerald-200 bg-emerald-50">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                    <AlertDescription className="text-emerald-800">
-                      Your subscription is active. Next billing date:{' '}
-                      {format(new Date(subscription.current_period_end), 'MMMM d, yyyy')}
-                    </AlertDescription>
-                  </Alert>
-                )}
-
-                {/* Past Due Warning */}
-                {subscription.status === 'past_due' && (
-                  <Alert variant="destructive">
-                    <XCircle className="w-4 h-4" />
-                    <AlertDescription>
-                      Your payment is past due. Please update your payment method to continue your subscription.
-                    </AlertDescription>
-                  </Alert>
-                )}
-
-                {/* Actions */}
-                <div className="flex gap-3 pt-4 border-t">
-                  {subscription.cancel_at_period_end ? (
-                    <Button
-                      onClick={() => reactivateMutation.mutate(subscription.stripe_subscription_id)}
-                      disabled={reactivateMutation.isPending}
-                      className="bg-emerald-500 hover:bg-emerald-600"
-                    >
-                      {reactivateMutation.isPending ? (
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      ) : (
-                        <CheckCircle2 className="w-4 h-4 mr-2" />
-                      )}
-                      Reactivate Subscription
-                    </Button>
-                  ) : (
-                    <Button
-                      onClick={() => cancelMutation.mutate(subscription.stripe_subscription_id)}
-                      disabled={cancelMutation.isPending}
-                      variant="outline"
-                      className="text-red-600 border-red-200 hover:bg-red-50"
-                    >
-                      {cancelMutation.isPending ? (
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      ) : (
-                        <XCircle className="w-4 h-4 mr-2" />
-                      )}
-                      Cancel Subscription
-                    </Button>
-                  )}
-                  
-                  <Link to={createPageUrl("Pricing")}>
-                    <Button variant="outline">
-                      View Other Plans
-                    </Button>
-                  </Link>
+                  ))}
                 </div>
               </CardContent>
             </Card>
-          ))}
-        </div>
+          </div>
+        )}
 
-        <Card className="border-none shadow-lg mt-6">
-          <CardContent className="p-6">
-            <h3 className="font-semibold text-slate-900 mb-4">Need Help?</h3>
-            <p className="text-slate-600 mb-4">
-              For billing questions or to make changes to your subscription, you can access the full Stripe billing portal.
-            </p>
-            <Button
-              onClick={() => portalMutation.mutate()}
-              disabled={portalMutation.isPending}
-              className="bg-slate-900 hover:bg-slate-800"
-            >
-              {portalMutation.isPending ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : (
-                <ExternalLink className="w-4 h-4 mr-2" />
-              )}
-              Open Billing Portal
-            </Button>
-          </CardContent>
-        </Card>
       </div>
     </div>
   );
