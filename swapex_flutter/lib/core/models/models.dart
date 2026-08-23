@@ -1,4 +1,5 @@
 /// SWAPEX Data Models — Offer, Message, Agreement, Notification
+library;
 
 class Offer {
   final String id;

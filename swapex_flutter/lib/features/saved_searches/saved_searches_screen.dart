@@ -90,7 +90,7 @@ class _SavedSearchesScreenState extends ConsumerState<SavedSearchesScreen> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _savedSearches.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 16),
+                    separatorBuilder: (_, _) => const SizedBox(height: 16),
                     itemBuilder: (context, index) {
                       final item = _savedSearches[index];
                       return Container(

@@ -62,7 +62,7 @@ class _AdminDisputesScreenState extends ConsumerState<AdminDisputesScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: _disputes.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 16),
+                  separatorBuilder: (_, _) => const SizedBox(height: 16),
                   itemBuilder: (context, index) {
                     final item = _disputes[index];
                     return Container(

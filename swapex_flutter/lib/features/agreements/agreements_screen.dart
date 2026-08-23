@@ -17,7 +17,7 @@ class AgreementsScreen extends ConsumerWidget {
     return Scaffold(
       body: agreementsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, __) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Error: $e')),
         data: (agreements) {
           if (agreements.isEmpty) {
             return const EmptyState(
@@ -44,7 +44,7 @@ class AgreementsScreen extends ConsumerWidget {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: agreements.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 16),
+                      separatorBuilder: (_, _) => const SizedBox(height: 16),
                       itemBuilder: (context, index) {
                         final agreement = agreements[index];
                         return Container(
@@ -54,7 +54,7 @@ class AgreementsScreen extends ConsumerWidget {
                             borderRadius: BorderRadius.circular(16),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.04),
+                                color: Colors.black.withValues(alpha: 0.04),
                                 blurRadius: 16,
                                 offset: const Offset(0, 4),
                               ),

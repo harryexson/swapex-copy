@@ -21,7 +21,7 @@ class VehicleDetailsScreen extends ConsumerWidget {
 
     return vehicleAsync.when(
       loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
-      error: (e, __) => Scaffold(body: Center(child: Text('Error: $e'))),
+      error: (e, _) => Scaffold(body: Center(child: Text('Error: $e'))),
       data: (vehicle) {
         if (vehicle == null) {
           return Scaffold(body: const Center(child: EmptyState(icon: Icons.error_outline, title: 'Vehicle not found')));
@@ -83,7 +83,7 @@ class _VehicleContent extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 20, offset: const Offset(0, 4))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 20, offset: const Offset(0, 4))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,7 +98,7 @@ class _VehicleContent extends StatelessWidget {
                   width: double.infinity,
                   height: 380,
                   fit: BoxFit.cover,
-                  placeholder: (_, __) => Container(height: 380, color: AppColors.surfaceVariant),
+                  placeholder: (_, _) => Container(height: 380, color: AppColors.surfaceVariant),
                 ),
                 if (vehicle.carfaxVerified)
                   Positioned(
@@ -244,7 +244,7 @@ class _ActionPanel extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 20, offset: const Offset(0, 4))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 20, offset: const Offset(0, 4))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

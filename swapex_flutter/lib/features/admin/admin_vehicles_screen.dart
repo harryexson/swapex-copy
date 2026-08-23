@@ -24,7 +24,7 @@ class AdminVehiclesScreen extends ConsumerWidget {
       ),
       body: vehiclesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, __) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Error: $e')),
         data: (vehicles) {
           return SingleChildScrollView(
             padding: Responsive.pagePadding(context),
@@ -45,7 +45,7 @@ class AdminVehiclesScreen extends ConsumerWidget {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: vehicles.length,
-                        separatorBuilder: (_, __) => const Divider(height: 1),
+                        separatorBuilder: (_, _) => const Divider(height: 1),
                         itemBuilder: (context, index) {
                           final v = vehicles[index];
                           return ListTile(

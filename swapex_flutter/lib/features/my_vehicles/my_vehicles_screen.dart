@@ -18,7 +18,7 @@ class MyVehiclesScreen extends ConsumerWidget {
 
     return vehicles.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, __) => Center(child: Text('Error: $e')),
+      error: (e, _) => Center(child: Text('Error: $e')),
       data: (vehicleList) {
         return Scaffold(
           floatingActionButton: FloatingActionButton.extended(
@@ -48,14 +48,14 @@ class MyVehiclesScreen extends ConsumerWidget {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: vehicleList.length,
-                            separatorBuilder: (_, __) => const SizedBox(height: 12),
+                            separatorBuilder: (_, _) => const SizedBox(height: 12),
                             itemBuilder: (context, i) {
                               final vehicle = vehicleList[i];
                               return Container(
                                 decoration: BoxDecoration(
                                   color: AppColors.surface,
                                   borderRadius: BorderRadius.circular(16),
-                                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 16, offset: const Offset(0, 4))],
+                                  boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16, offset: const Offset(0, 4))],
                                 ),
                                 child: ListTile(
                                   contentPadding: const EdgeInsets.all(16),
@@ -64,7 +64,7 @@ class MyVehiclesScreen extends ConsumerWidget {
                                     child: CachedNetworkImage(
                                       imageUrl: vehicle.primaryPhotoUrl,
                                       width: 80, height: 60, fit: BoxFit.cover,
-                                      placeholder: (_, __) => Container(width: 80, height: 60, color: AppColors.surfaceVariant),
+                                      placeholder: (_, _) => Container(width: 80, height: 60, color: AppColors.surfaceVariant),
                                     ),
                                   ),
                                   title: Text(vehicle.displayName, style: AppTextStyles.titleSmall.copyWith(color: AppColors.textPrimary)),
@@ -186,7 +186,7 @@ class _AddVehicleFormState extends State<_AddVehicleForm> {
               children: [
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    value: _bodyType,
+                    initialValue: _bodyType,
                     decoration: const InputDecoration(labelText: 'Body Type'),
                     items: ['sedan', 'suv', 'coupe', 'hatchback', 'truck', 'van', 'convertible'].map((t) => DropdownMenuItem(value: t, child: Text(t[0].toUpperCase() + t.substring(1)))).toList(),
                     onChanged: (v) => setState(() => _bodyType = v!),
@@ -195,7 +195,7 @@ class _AddVehicleFormState extends State<_AddVehicleForm> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    value: _fuelType,
+                    initialValue: _fuelType,
                     decoration: const InputDecoration(labelText: 'Fuel Type'),
                     items: ['gasoline', 'diesel', 'electric', 'hybrid'].map((t) => DropdownMenuItem(value: t, child: Text(t[0].toUpperCase() + t.substring(1)))).toList(),
                     onChanged: (v) => setState(() => _fuelType = v!),
@@ -208,7 +208,7 @@ class _AddVehicleFormState extends State<_AddVehicleForm> {
               children: [
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    value: _transmission,
+                    initialValue: _transmission,
                     decoration: const InputDecoration(labelText: 'Transmission'),
                     items: ['automatic', 'manual'].map((t) => DropdownMenuItem(value: t, child: Text(t[0].toUpperCase() + t.substring(1)))).toList(),
                     onChanged: (v) => setState(() => _transmission = v!),
@@ -217,7 +217,7 @@ class _AddVehicleFormState extends State<_AddVehicleForm> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    value: _condition,
+                    initialValue: _condition,
                     decoration: const InputDecoration(labelText: 'Condition'),
                     items: ['excellent', 'very_good', 'good', 'fair', 'poor'].map((t) => DropdownMenuItem(value: t, child: Text(t.replaceAll('_', ' ')))).toList(),
                     onChanged: (v) => setState(() => _condition = v!),

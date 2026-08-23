@@ -26,7 +26,7 @@ class MarketplaceVehicleDetailsScreen extends ConsumerWidget {
       ),
       body: vehicleAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, __) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Error: $e')),
         data: (vehicle) {
           if (vehicle == null) {
             return const EmptyState(

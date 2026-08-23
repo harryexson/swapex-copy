@@ -46,7 +46,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
           Expanded(
             child: allVehicles.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, __) => Center(child: Text('Error: $e')),
+              error: (e, _) => Center(child: Text('Error: $e')),
               data: (vehicles) {
                 final filtered = _applyFilters(vehicles, currentUser?.email);
 
@@ -770,8 +770,8 @@ class _AutoUltimateCardState extends State<_AutoUltimateCard> {
                   child: CachedNetworkImage(
                     imageUrl: v.primaryPhotoUrl,
                     fit: BoxFit.contain,
-                    placeholder: (_, __) => Container(color: AppColors.surfaceVariant),
-                    errorWidget: (_, __, ___) => const Icon(Icons.directions_car, size: 48, color: AppColors.textTertiary),
+                    placeholder: (_, _) => Container(color: AppColors.surfaceVariant),
+                    errorWidget: (_, _, _) => const Icon(Icons.directions_car, size: 48, color: AppColors.textTertiary),
                   ),
                 ),
               ),

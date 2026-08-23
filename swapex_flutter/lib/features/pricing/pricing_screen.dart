@@ -207,7 +207,7 @@ class _PricingTierCard extends StatelessWidget {
             : Border.all(color: AppColors.cardBorder),
         boxShadow: [
           BoxShadow(
-            color: isPopular ? AppColors.accent.withOpacity(0.12) : Colors.black.withOpacity(0.04),
+            color: isPopular ? AppColors.accent.withValues(alpha: 0.12) : Colors.black.withValues(alpha: 0.04),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),

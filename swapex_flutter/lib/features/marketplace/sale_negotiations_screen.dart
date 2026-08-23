@@ -67,7 +67,7 @@ class _SaleNegotiationsScreenState extends ConsumerState<SaleNegotiationsScreen>
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _negotiations.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 16),
+                    separatorBuilder: (_, _) => const SizedBox(height: 16),
                     itemBuilder: (context, index) {
                       final item = _negotiations[index];
                       return Container(

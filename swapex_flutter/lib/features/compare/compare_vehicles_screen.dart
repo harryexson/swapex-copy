@@ -34,7 +34,7 @@ class _CompareVehiclesScreenState extends ConsumerState<CompareVehiclesScreen> {
       ),
       body: vehiclesAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, __) => Center(child: Text('Error: $e')),
+        error: (e, _) => Center(child: Text('Error: $e')),
         data: (vehicles) {
           if (vehicles.length < 2) {
             return const EmptyState(
@@ -65,7 +65,7 @@ class _CompareVehiclesScreenState extends ConsumerState<CompareVehiclesScreen> {
                       children: [
                         Expanded(
                           child: DropdownButtonFormField<Vehicle>(
-                            value: _vehicle1,
+                            initialValue: _vehicle1,
                             decoration: const InputDecoration(labelText: 'First Vehicle'),
                             items: vehicles.map((v) => DropdownMenuItem(value: v, child: Text(v.displayName, overflow: TextOverflow.ellipsis))).toList(),
                             onChanged: (v) => setState(() => _vehicle1 = v),
@@ -80,7 +80,7 @@ class _CompareVehiclesScreenState extends ConsumerState<CompareVehiclesScreen> {
                         const SizedBox(width: 16),
                         Expanded(
                           child: DropdownButtonFormField<Vehicle>(
-                            value: _vehicle2,
+                            initialValue: _vehicle2,
                             decoration: const InputDecoration(labelText: 'Second Vehicle'),
                             items: vehicles.map((v) => DropdownMenuItem(value: v, child: Text(v.displayName, overflow: TextOverflow.ellipsis))).toList(),
                             onChanged: (v) => setState(() => _vehicle2 = v),

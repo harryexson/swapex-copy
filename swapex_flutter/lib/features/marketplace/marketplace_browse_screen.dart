@@ -48,7 +48,7 @@ class MarketplaceBrowseScreen extends ConsumerWidget {
 
                 vehiclesAsync.when(
                   loading: () => const Center(child: CircularProgressIndicator()),
-                  error: (e, __) => Center(child: Text('Error: $e')),
+                  error: (e, _) => Center(child: Text('Error: $e')),
                   data: (vehicles) {
                     if (vehicles.isEmpty) {
                       return const EmptyState(
@@ -101,7 +101,7 @@ class _MarketplaceCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 16,
                 offset: const Offset(0, 4),
               ),

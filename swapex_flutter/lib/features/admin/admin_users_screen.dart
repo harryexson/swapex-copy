@@ -50,7 +50,7 @@ class _AdminUsersScreenState extends ConsumerState<AdminUsersScreen> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _users.length,
-                    separatorBuilder: (_, __) => const Divider(height: 1),
+                    separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (context, index) {
                       final user = _users[index];
                       return ListTile(

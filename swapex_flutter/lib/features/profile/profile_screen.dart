@@ -34,7 +34,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     return userAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, __) => Center(child: Text('Error loading profile: $e')),
+      error: (e, _) => Center(child: Text('Error loading profile: $e')),
       data: (user) {
         if (user == null) return const SizedBox.shrink();
 

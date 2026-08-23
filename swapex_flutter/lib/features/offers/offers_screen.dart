@@ -47,7 +47,7 @@ class OffersScreen extends ConsumerWidget {
           Expanded(
             child: offers.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, __) => Center(child: Text('Error: $e')),
+              error: (e, _) => Center(child: Text('Error: $e')),
               data: (offerList) {
                 final received = offerList.where((o) => o.offeredTo == user?.email).toList();
                 final sent = offerList.where((o) => o.offeredBy == user?.email).toList();
@@ -85,7 +85,7 @@ class _OfferList extends StatelessWidget {
     return ListView.separated(
       padding: Responsive.pagePadding(context),
       itemCount: offers.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, i) {
         final offer = offers[i];
         return Container(
@@ -93,7 +93,7 @@ class _OfferList extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(16),
-            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 16, offset: const Offset(0, 4))],
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 16, offset: const Offset(0, 4))],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

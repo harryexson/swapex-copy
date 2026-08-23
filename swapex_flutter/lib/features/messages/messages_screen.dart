@@ -65,7 +65,7 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
+                        color: Colors.black.withValues(alpha: 0.04),
                         blurRadius: 16,
                         offset: const Offset(0, 4),
                       ),
@@ -193,7 +193,7 @@ class _ConversationList extends StatelessWidget {
 
     return ListView.separated(
       itemCount: conversations.length,
-      separatorBuilder: (_, __) => const Divider(height: 1),
+      separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final chat = conversations[index];
         final otherUser = chat.senderEmail == currentUserEmail ? chat.recipientEmail : chat.senderEmail;
@@ -202,7 +202,7 @@ class _ConversationList extends StatelessWidget {
 
         return ListTile(
           selected: isSelected,
-          selectedTileColor: AppColors.accentSurface.withOpacity(0.5),
+          selectedTileColor: AppColors.accentSurface.withValues(alpha: 0.5),
           leading: CircleAvatar(
             backgroundColor: AppColors.accent,
             foregroundColor: Colors.white,
