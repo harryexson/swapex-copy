@@ -21,8 +21,8 @@ export default function LoginPage() {
   const query = new URLSearchParams(location.search);
   const redirectTarget = query.get("redirect") || "/Dashboard";
 
-  const [identifier, setIdentifier] = useState("demo_user@swapex.com");
-  const [password, setPassword] = useState("Password123!");
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(null);
@@ -72,26 +72,28 @@ export default function LoginPage() {
           <p className="text-slate-400 text-xs mt-1">Access verified swaps, sales, escrow agreements, and messages.</p>
         </div>
 
-        {/* Quick Demo Switcher */}
-        <div className="mb-6 bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
-          <div className="flex items-center gap-2 mb-2.5">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-xs font-bold text-white uppercase tracking-wider">Quick Demo 1-Click Login</span>
+        {/* Quick Demo Switcher — local development only, never rendered in a production build */}
+        {import.meta.env.DEV && (
+          <div className="mb-6 bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
+            <div className="flex items-center gap-2 mb-2.5">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-xs font-bold text-white uppercase tracking-wider">Quick Demo 1-Click Login (Dev Only)</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {INITIAL_USERS.map((u) => (
+                <button
+                  key={u.id}
+                  type="button"
+                  onClick={() => handleDemoLogin(u)}
+                  className="text-left p-2.5 bg-slate-950/80 hover:bg-amber-500/10 border border-slate-800 hover:border-amber-500/40 rounded-xl transition-all"
+                >
+                  <p className="text-xs font-bold text-white truncate">{u.full_name}</p>
+                  <p className="text-[10px] text-amber-400 font-medium truncate">{u.membership_plan}</p>
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            {INITIAL_USERS.map((u) => (
-              <button
-                key={u.id}
-                type="button"
-                onClick={() => handleDemoLogin(u)}
-                className="text-left p-2.5 bg-slate-950/80 hover:bg-amber-500/10 border border-slate-800 hover:border-amber-500/40 rounded-xl transition-all"
-              >
-                <p className="text-xs font-bold text-white truncate">{u.full_name}</p>
-                <p className="text-[10px] text-amber-400 font-medium truncate">{u.membership_plan}</p>
-              </button>
-            ))}
-          </div>
-        </div>
+        )}
 
         {/* Login Card */}
         <Card className="bg-slate-900/90 border-slate-800 text-slate-100 rounded-3xl shadow-2xl backdrop-blur-xl">

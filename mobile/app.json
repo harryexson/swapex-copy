@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "SwapeX",
+    "slug": "swapex",
+    "scheme": "swapex",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#020617"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.swapex.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "SwapeX needs camera access so you can photograph your vehicle for listings and inspection reports.",
+        "NSPhotoLibraryUsageDescription": "SwapeX needs photo library access so you can attach vehicle photos to your listings."
+      }
+    },
+    "android": {
+      "package": "com.swapex.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#020617"
+      },
+      "permissions": ["CAMERA", "READ_EXTERNAL_STORAGE"]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": ["expo-router", "expo-secure-store"],
+    "extra": {
+      "router": { "origin": false }
+    }
+  }
+}

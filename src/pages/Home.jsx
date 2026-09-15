@@ -4,13 +4,14 @@ import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SWAPEX_LOGO_URL, BRAND_NAME } from "../components/brand/Logo";
-import { 
-  ArrowRight, 
-  Car, 
-  Star, 
-  Shield, 
-  FileText, 
+import {
+  ArrowRight,
+  Car,
+  Star,
+  Shield,
+  FileText,
   Sparkles,
   CheckCircle,
   Users,
@@ -24,10 +25,21 @@ import {
   Calculator,
   HelpCircle,
   Menu,
-  X
+  X,
+  Quote,
+  MapPin,
+  Fuel,
+  Gauge
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/lib/AuthContext";
+
+const TRUST_AVATARS = [
+  "https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100&auto=format&fit=crop&q=60",
+  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=60",
+  "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=60",
+  "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=100&auto=format&fit=crop&q=60",
+];
 
 export default function HomePage() {
   const { user } = useAuth();
@@ -115,12 +127,25 @@ export default function HomePage() {
     { value: "4.95★", label: "Community Rating" }
   ];
 
+  const testimonials = [
+    {
+      quote: "I swapped my 911 for a McLaren 720S in nine days flat. The escrow and digital bill of sale made it feel safer than a dealership trade-in.",
+      name: "Marcus D.",
+      role: "Verified Trader · 3 completed swaps",
+    },
+    {
+      quote: "Listed my truck on the marketplace side and had a financed offer within 48 hours. Having both swap and sale in one app is the whole point.",
+      name: "Priya S.",
+      role: "Marketplace Seller",
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-amber-500 selection:text-white">
       {/* Navigation Header */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-xl' 
+        scrolled
+          ? 'bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 py-3 shadow-xl'
           : 'bg-transparent py-5'
       }`}>
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
@@ -138,8 +163,8 @@ export default function HomePage() {
                   key={link.title}
                   to={link.url}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-                    isActive 
-                      ? 'bg-amber-500 text-slate-950 shadow-md' 
+                    isActive
+                      ? 'bg-amber-500 text-slate-950 shadow-md'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                   }`}
                 >
@@ -174,7 +199,7 @@ export default function HomePage() {
           </div>
 
           {/* Mobile Menu Trigger */}
-          <button 
+          <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
           >
@@ -215,12 +240,38 @@ export default function HomePage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative pt-36 pb-24 px-6 overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900/60 to-slate-950">
+      <section className="relative pt-32 pb-24 px-6 overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900/60 to-slate-950">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none" />
-        
+
         <div className="max-w-7xl mx-auto relative z-10">
+          {/* Social proof bar */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-3 mb-10"
+          >
+            <div className="flex -space-x-3">
+              {TRUST_AVATARS.map((src, i) => (
+                <Avatar key={i} className="w-8 h-8 border-2 border-slate-950 ring-1 ring-slate-700">
+                  <AvatarImage src={src} alt="Verified trader" />
+                  <AvatarFallback className="bg-slate-800 text-slate-300 text-[10px]">SX</AvatarFallback>
+                </Avatar>
+              ))}
+            </div>
+            <p className="text-xs sm:text-sm text-slate-400 font-medium">
+              <span className="text-white font-bold">Trusted by 10,000+</span> verified traders &amp; sellers
+            </p>
+            <div className="hidden sm:flex items-center gap-1 ml-2">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+              ))}
+              <span className="text-xs text-slate-400 ml-1">4.95</span>
+            </div>
+          </motion.div>
+
           <div className="grid lg:grid-cols-12 gap-12 items-center">
-            
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -275,25 +326,45 @@ export default function HomePage() {
               </div>
             </motion.div>
 
-            {/* Hero Visual Showcase */}
+            {/* Hero Visual Showcase — app-mockup style stacked cards */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-5 relative"
+              className="lg:col-span-5 relative h-[420px] hidden sm:block"
             >
-              <div className="p-3 bg-gradient-to-br from-slate-800/80 via-slate-900/90 to-slate-950 border border-slate-800 rounded-3xl shadow-2xl relative">
-                <img 
+              {/* Background marketplace card */}
+              <div className="absolute top-4 right-0 w-[78%] p-3 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl rotate-[4deg] opacity-90">
+                <img
+                  src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&auto=format&fit=crop&q=80"
+                  alt="Marketplace listing"
+                  className="rounded-2xl w-full h-40 object-cover"
+                />
+                <div className="mt-3 px-1">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-bold text-white text-sm">2023 Ford F-150 Raptor</h4>
+                    <span className="text-amber-400 font-black text-sm">$68,900</span>
+                  </div>
+                  <div className="flex items-center gap-3 mt-1 text-[10px] text-slate-400">
+                    <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> Austin, TX</span>
+                    <span className="flex items-center gap-1"><Gauge className="w-3 h-3" /> 12,400 mi</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Foreground swap match card */}
+              <div className="absolute bottom-0 left-0 w-[85%] p-3 bg-gradient-to-br from-slate-800/90 via-slate-900/95 to-slate-950 border border-slate-800 rounded-3xl shadow-2xl -rotate-[3deg]">
+                <img
                   src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=900&auto=format&fit=crop&q=80"
                   alt="Porsche 911 Turbo S"
-                  className="rounded-2xl w-full h-[360px] object-cover"
+                  className="rounded-2xl w-full h-[220px] object-cover"
                 />
                 <div className="absolute top-6 left-6 flex gap-2">
                   <Badge className="bg-slate-950/90 backdrop-blur-md text-amber-400 font-bold border-amber-500/30">
-                    🔄 Live Swap Target
+                    🔄 Live Swap Match
                   </Badge>
                   <Badge className="bg-emerald-500 text-white font-bold border-none">
-                    VinAudit Verified
+                    Verified
                   </Badge>
                 </div>
 
@@ -303,13 +374,22 @@ export default function HomePage() {
                     <p className="text-xs text-slate-400">Targeting: Ferrari F8 / McLaren 720S</p>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-500 font-bold uppercase block">Est. Parity Value</span>
+                    <span className="text-[10px] text-slate-500 font-bold uppercase block">Est. Parity</span>
                     <span className="text-lg font-black text-amber-400">$195,000</span>
                   </div>
                 </div>
               </div>
-            </motion.div>
 
+              {/* Floating chat bubble */}
+              <motion.div
+                initial={{ opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+                className="absolute top-0 -right-4 bg-white text-slate-900 rounded-2xl rounded-tr-sm px-4 py-2.5 shadow-2xl text-xs font-semibold max-w-[180px]"
+              >
+                "Deal confirmed — escrow released 🎉"
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -415,6 +495,36 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Testimonials */}
+      <section className="py-20 px-6 bg-slate-900/40 border-t border-slate-800/80">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 mb-3">Real Trades, Real Traders</Badge>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white">Loved By Collectors & Everyday Sellers</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {testimonials.map((t, idx) => (
+              <Card key={idx} className="bg-slate-900/90 border-slate-800 p-8 rounded-3xl relative">
+                <Quote className="w-8 h-8 text-amber-500/30 mb-4" />
+                <p className="text-slate-200 text-base leading-relaxed mb-6">"{t.quote}"</p>
+                <div className="flex items-center gap-3">
+                  <Avatar className="w-10 h-10">
+                    <AvatarFallback className="bg-amber-500/10 text-amber-400 font-bold">
+                      {t.name.split(" ").map(n => n[0]).join("")}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="text-sm font-bold text-white">{t.name}</p>
+                    <p className="text-xs text-slate-400">{t.role}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 px-6 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 text-center">
         <div className="max-w-4xl mx-auto space-y-6">
@@ -439,7 +549,7 @@ export default function HomePage() {
       </section>
 
       {/* Public Footer */}
-      <footer className="bg-slate-950 border-t border-slate-800 text-slate-400 py-12 px-6">
+      <footer className="bg-slate-950 border-t border-slate-800 text-slate-400 py-12 px-6 pb-24 sm:pb-12">
         <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 mb-8">
           <div className="space-y-3 md:col-span-2">
             <div className="flex items-center gap-3">
@@ -477,6 +587,18 @@ export default function HomePage() {
           © 2025 {BRAND_NAME}. All rights reserved. Registered automotive exchange network.
         </div>
       </footer>
+
+      {/* Sticky mobile conversion bar */}
+      {!user && (
+        <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-md border-t border-slate-800 px-4 py-3 flex items-center gap-3">
+          <Link to="/Login" className="flex-1">
+            <Button variant="outline" className="w-full border-slate-700 text-white text-xs font-bold">Sign In</Button>
+          </Link>
+          <Link to="/FreeTrial" className="flex-1">
+            <Button className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-bold">Start Free Trial</Button>
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

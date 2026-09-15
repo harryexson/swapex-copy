@@ -1,6 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { supabase, isSupabaseConfigured } from '@/api/supabaseClient';
-import { INITIAL_USERS } from '@/api/mockData';
 
 const AuthContext = createContext();
 
@@ -43,22 +42,8 @@ export const AuthProvider = ({ children }) => {
     try {
       setIsLoadingAuth(true);
 
-      // Check localStorage for saved session
-      const savedUserStr = localStorage.getItem('swapex_active_user');
-      if (savedUserStr) {
-        try {
-          const parsed = JSON.parse(savedUserStr);
-          setUser(parsed);
-          setProfile(parsed);
-          setIsAuthenticated(true);
-          setIsLoadingAuth(false);
-          return;
-        } catch {
-          // ignore
-        }
-      }
-
       if (isSupabaseConfigured) {
+        // Supabase's own session (validated JWT) is the only source of truth for auth.
         const { data: { session }, error } = await supabase.auth.getSession();
         if (!error && session?.user) {
           setUser(session.user);
@@ -69,18 +54,17 @@ export const AuthProvider = ({ children }) => {
         }
       }
 
-      // Default demo session for smooth preview & development
-      const defaultUser = INITIAL_USERS[0];
-      setUser(defaultUser);
-      setProfile(defaultUser);
-      setIsAuthenticated(true);
-      localStorage.setItem('swapex_active_user', JSON.stringify(defaultUser));
+      // No valid session — make sure any stale cached profile can't be mistaken for auth.
+      localStorage.removeItem('swapex_active_user');
+      sessionStorage.removeItem('swapex_active_user');
+      setUser(null);
+      setProfile(null);
+      setIsAuthenticated(false);
     } catch (error) {
-      console.warn('Auth check fallback:', error);
-      const defaultUser = INITIAL_USERS[0];
-      setUser(defaultUser);
-      setProfile(defaultUser);
-      setIsAuthenticated(true);
+      console.warn('Auth check failed:', error);
+      setUser(null);
+      setProfile(null);
+      setIsAuthenticated(false);
     } finally {
       setIsLoadingAuth(false);
     }
@@ -128,7 +112,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   const updateProfile = async (updates) => {
-    const current = profile || user || INITIAL_USERS[0];
+    if (!user) throw new Error('You must be signed in to update your profile.');
+    const current = profile || user;
     const updated = { ...current, ...updates, updated_at: new Date().toISOString() };
     
     if (isSupabaseConfigured && user?.id) {
@@ -150,96 +135,60 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (identifier, password, rememberMe = true) => {
     setIsLoadingAuth(true);
+    setAuthError(null);
     try {
-      // Find in mock accounts or match email/username
-      const matched = INITIAL_USERS.find(
-        u => u.email.toLowerCase() === identifier.toLowerCase() || 
-             (u.username && u.username.toLowerCase() === identifier.toLowerCase())
-      );
-
-      if (matched) {
-        setUser(matched);
-        setProfile(matched);
-        setIsAuthenticated(true);
-        if (rememberMe) {
-          localStorage.setItem('swapex_active_user', JSON.stringify(matched));
-        } else {
-          sessionStorage.setItem('swapex_active_user', JSON.stringify(matched));
-        }
-        return matched;
+      if (!isSupabaseConfigured) {
+        throw new Error('Authentication is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
       }
 
-      if (isSupabaseConfigured) {
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email: identifier,
-          password,
-        });
-        if (error) throw error;
-        return data;
-      }
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: identifier,
+        password,
+      });
+      if (error) throw error;
 
-      // If generic email entered, create active user session
-      const newUser = {
-        id: `usr-${Date.now()}`,
-        email: identifier.includes('@') ? identifier : `${identifier}@swapex.com`,
-        username: identifier.includes('@') ? identifier.split('@')[0] : identifier,
-        full_name: identifier.includes('@') ? identifier.split('@')[0] : identifier,
-        membership_status: "active",
-        created_date: new Date().toISOString()
-      };
-      setUser(newUser);
-      setProfile(newUser);
+      setUser(data.user);
       setIsAuthenticated(true);
-      if (rememberMe) {
-        localStorage.setItem('swapex_active_user', JSON.stringify(newUser));
-      }
-      return newUser;
+      await loadProfile(data.user);
+      return data;
+    } catch (error) {
+      setAuthError(error.message || 'Failed to sign in.');
+      throw error;
     } finally {
       setIsLoadingAuth(false);
     }
   };
 
+  // Dev-only convenience for local preview builds. Never reachable in production
+  // (import.meta.env.DEV is stripped/false in a production Vite build), and it
+  // never bypasses the real Supabase session — it only exists so screens can be
+  // clicked through without a seeded Supabase user while developing locally.
   const loginWithDemoUser = (demoUser) => {
+    if (!import.meta.env.DEV) return;
     setUser(demoUser);
     setProfile(demoUser);
     setIsAuthenticated(true);
-    localStorage.setItem('swapex_active_user', JSON.stringify(demoUser));
+    sessionStorage.setItem('swapex_active_user', JSON.stringify(demoUser));
   };
 
   const register = async (email, password, metadata = {}) => {
-    const newUser = {
-      id: `usr-${Date.now()}`,
-      email,
-      username: metadata.username || email.split('@')[0],
-      full_name: metadata.full_name || metadata.username || email.split('@')[0],
-      phone: metadata.phone || "",
-      location: metadata.location || { city: "Chicago", state: "IL", zip: "60601" },
-      membership_status: "active",
-      membership_plan: metadata.plan || "Standard Swap (14-Day Trial)",
-      free_trial_active: true,
-      trial_ends_at: new Date(Date.now() + 14 * 86400000).toISOString(),
-      account_status: "Active",
-      created_date: new Date().toISOString(),
-      ...metadata
-    };
-
-    if (isSupabaseConfigured) {
-      try {
-        await supabase.auth.signUp({
-          email,
-          password,
-          options: { data: metadata },
-        });
-      } catch (err) {
-        console.warn('Supabase register error:', err);
-      }
+    if (!isSupabaseConfigured) {
+      throw new Error('Authentication is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
     }
 
-    setUser(newUser);
-    setProfile(newUser);
-    setIsAuthenticated(true);
-    localStorage.setItem('swapex_active_user', JSON.stringify(newUser));
-    return newUser;
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: metadata },
+    });
+    if (error) throw error;
+
+    if (data.user) {
+      setUser(data.user);
+      setIsAuthenticated(Boolean(data.session));
+      await loadProfile(data.user);
+    }
+    return data;
   };
 
   const loginWithGoogle = async () => {
@@ -253,7 +202,7 @@ export const AuthProvider = ({ children }) => {
       if (error) throw error;
       return data;
     }
-    return loginWithDemoUser(INITIAL_USERS[0]);
+    throw new Error('Authentication is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
   };
 
   const logout = async () => {
@@ -299,7 +248,7 @@ export const AuthProvider = ({ children }) => {
     window.location.href = '/Login';
   };
 
-  const effectiveUser = profile || user || INITIAL_USERS[0];
+  const effectiveUser = isAuthenticated ? (profile || user) : null;
 
   return (
     <AuthContext.Provider value={{
