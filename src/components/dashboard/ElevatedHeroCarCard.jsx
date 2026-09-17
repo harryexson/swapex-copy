@@ -88,7 +88,7 @@ export default function ElevatedHeroCarCard({
           </div>
 
           <Link to={`${createPageUrl(vehicle.type === 'marketplace' ? "MarketplaceVehicleDetails" : "VehicleDetails")}?id=${vehicle.id}`}>
-            <Button className="bg-slate-950 hover:bg-slate-800 text-white rounded-full px-6 py-6 font-bold text-xs shadow-md flex items-center gap-2 group-hover:bg-amber-600 transition-colors">
+            <Button className="bg-slate-950 hover:bg-slate-800 text-white rounded-full px-6 py-6 font-bold text-xs shadow-md flex items-center gap-2 group-hover:bg-amber-500 transition-colors">
               <span>Make an Offer</span>
               <span>🏎️</span>
             </Button>

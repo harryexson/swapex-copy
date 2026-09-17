@@ -185,16 +185,16 @@ export default function MarketplaceBrowsePage() {
   const paginatedVehicles = filteredVehicles.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8 space-y-8">
+    <div className="min-h-screen bg-gray-50 text-gray-900 p-4 sm:p-8 space-y-8">
       <div className="max-w-7xl mx-auto space-y-8">
 
         {/* Page Hero Header */}
-        <div className="relative p-6 sm:p-10 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative p-6 sm:p-10 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-950 border border-gray-200 rounded-3xl overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="relative z-10 max-w-3xl space-y-3">
             <div className="flex items-center gap-2">
-              <Badge className="bg-amber-500 text-slate-950 font-black px-3 py-1">
+              <Badge className="bg-amber-400 text-gray-900 font-black px-3 py-1">
                 <Star className="w-3.5 h-3.5 mr-1" /> PREMIUM DIRECT MARKETPLACE
               </Badge>
               <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/30 text-xs">
@@ -206,7 +206,7 @@ export default function MarketplaceBrowsePage() {
               Curated Automotive Sales & Inventory
             </h1>
             
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+            <p className="text-gray-500 text-sm sm:text-base leading-relaxed">
               Explore premium sports cars, luxury SUVs, and collectors' vehicles available for direct purchase with integrated lender financing and escrow delivery.
             </p>
           </div>
@@ -225,13 +225,13 @@ export default function MarketplaceBrowsePage() {
 
           <div className="lg:col-span-4 flex items-center gap-3">
             <Select value={sortBy} onValueChange={(val) => setSortBy(val)}>
-              <SelectTrigger className="bg-slate-900 border-slate-800 text-white rounded-2xl py-5 text-xs font-semibold">
+              <SelectTrigger className="bg-white border-gray-200 text-gray-900 rounded-2xl py-5 text-xs font-semibold">
                 <div className="flex items-center gap-2">
                   <ArrowUpDown className="w-3.5 h-3.5 text-amber-400" />
                   <SelectValue placeholder="Sort By" />
                 </div>
               </SelectTrigger>
-              <SelectContent className="bg-slate-900 border-slate-800 text-white">
+              <SelectContent className="bg-white border-gray-200 text-gray-900">
                 <SelectItem value="date_newest">Newest Inventory First</SelectItem>
                 <SelectItem value="price_high">Price: High to Low</SelectItem>
                 <SelectItem value="price_low">Price: Low to High</SelectItem>
@@ -241,7 +241,7 @@ export default function MarketplaceBrowsePage() {
             </Select>
 
             <Link to="/FinancingTools">
-              <Button variant="outline" className="border-slate-800 text-slate-300 hover:text-white text-xs py-5 rounded-2xl whitespace-nowrap">
+              <Button variant="outline" className="border-gray-200 text-gray-600 hover:text-gray-900 text-xs py-5 rounded-2xl whitespace-nowrap">
                 🏦 Loan Calculator
               </Button>
             </Link>
@@ -264,25 +264,25 @@ export default function MarketplaceBrowsePage() {
 
           {/* Vehicle Grid & Pagination */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 pb-3">
-              <span>Showing <strong className="text-white">{filteredVehicles.length}</strong> available marketplace sales</span>
+            <div className="flex items-center justify-between text-xs text-gray-500 border-b border-gray-200 pb-3">
+              <span>Showing <strong className="text-gray-900">{filteredVehicles.length}</strong> available marketplace sales</span>
               <span>Page {currentPage} of {totalPages}</span>
             </div>
 
             {isLoading ? (
               <div className="grid sm:grid-cols-2 gap-6">
                 {[1, 2, 3, 4].map(i => (
-                  <Skeleton key={i} className="h-96 rounded-3xl bg-slate-900" />
+                  <Skeleton key={i} className="h-96 rounded-3xl bg-white" />
                 ))}
               </div>
             ) : paginatedVehicles.length === 0 ? (
-              <div className="p-16 bg-slate-900/60 border border-slate-800 rounded-3xl text-center space-y-4">
-                <ShoppingBag className="w-12 h-12 text-slate-700 mx-auto" />
-                <h3 className="text-xl font-bold text-white">No Matching Sales Inventory Found</h3>
-                <p className="text-xs text-slate-400 max-w-md mx-auto">
+              <div className="p-16 bg-gray-50 border border-gray-200 rounded-3xl text-center space-y-4">
+                <ShoppingBag className="w-12 h-12 text-gray-300 mx-auto" />
+                <h3 className="text-xl font-bold text-gray-900">No Matching Sales Inventory Found</h3>
+                <p className="text-xs text-gray-500 max-w-md mx-auto">
                   Try adjusting your price or mileage filters, or reset all criteria to view all available marketplace inventory.
                 </p>
-                <Button onClick={handleResetFilters} className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs">
+                <Button onClick={handleResetFilters} className="bg-amber-400 hover:bg-amber-600 text-gray-900 font-bold text-xs">
                   Reset All Filters
                 </Button>
               </div>
@@ -296,13 +296,13 @@ export default function MarketplaceBrowsePage() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 pt-6 border-t border-slate-800">
+              <div className="flex items-center justify-center gap-2 pt-6 border-t border-gray-200">
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                  className="border-slate-800 text-slate-300 hover:text-white rounded-xl"
+                  className="border-gray-200 text-gray-600 hover:text-gray-900 rounded-xl"
                 >
                   Previous
                 </Button>
@@ -313,8 +313,8 @@ export default function MarketplaceBrowsePage() {
                     onClick={() => setCurrentPage(pg)}
                     className={`rounded-xl font-bold text-xs h-9 w-9 ${
                       currentPage === pg 
-                        ? 'bg-amber-500 text-slate-950' 
-                        : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-white'
+                        ? 'bg-amber-400 text-gray-900' 
+                        : 'bg-white border border-gray-200 text-gray-500 hover:text-gray-900'
                     }`}
                   >
                     {pg}
@@ -325,7 +325,7 @@ export default function MarketplaceBrowsePage() {
                   size="sm"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                  className="border-slate-800 text-slate-300 hover:text-white rounded-xl"
+                  className="border-gray-200 text-gray-600 hover:text-gray-900 rounded-xl"
                 >
                   Next
                 </Button>

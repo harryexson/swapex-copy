@@ -324,7 +324,7 @@ export default function InspirationVehicleCard({
           {/* View Details / Action Button */}
           <div className="mt-3.5">
             <Link to={detailUrl}>
-              <Button className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold py-2.5 flex items-center justify-center gap-2 group-hover:bg-amber-600 transition-colors">
+              <Button className="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold py-2.5 flex items-center justify-center gap-2 group-hover:bg-amber-500 transition-colors">
                 <span>View Listing & Swap Options</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Button>

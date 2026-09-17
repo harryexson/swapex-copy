@@ -99,11 +99,11 @@ export default function MarketplaceVehicleCard({ vehicle }) {
       transition={{ duration: 0.3 }}
       className="h-full"
     >
-      <Card className="bg-slate-900/90 border-slate-800 hover:border-amber-500/40 text-slate-100 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full group">
+      <Card className="bg-white border-gray-200 hover:border-amber-500/40 text-gray-900 rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between h-full group">
         
         {/* Photo Container */}
         <div>
-          <div className="relative h-56 overflow-hidden bg-slate-950">
+          <div className="relative h-56 overflow-hidden bg-gray-50">
             <img
               src={primaryPhoto}
               alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
@@ -112,7 +112,7 @@ export default function MarketplaceVehicleCard({ vehicle }) {
             
             {/* Top Bar Badges */}
             <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
-              <Badge className="bg-amber-500 text-slate-950 font-bold border-none text-[11px] shadow-md">
+              <Badge className="bg-amber-400 text-gray-900 font-bold border-none text-[11px] shadow-md">
                 💎 Direct Sale
               </Badge>
               {vehicle.is_dealer && (
@@ -132,7 +132,7 @@ export default function MarketplaceVehicleCard({ vehicle }) {
               <button
                 type="button"
                 onClick={handleShare}
-                className="p-2 rounded-xl bg-slate-950/70 backdrop-blur-md text-slate-300 hover:text-white hover:bg-slate-900 transition-all"
+                className="p-2 rounded-xl bg-white/90 backdrop-blur-md text-gray-600 hover:text-gray-900 hover:bg-white transition-all"
                 title="Share vehicle"
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
@@ -141,7 +141,7 @@ export default function MarketplaceVehicleCard({ vehicle }) {
                 type="button"
                 onClick={toggleSave}
                 className={`p-2 rounded-xl backdrop-blur-md transition-all ${
-                  isSaved ? 'bg-red-500 text-white' : 'bg-slate-950/70 text-slate-300 hover:text-white hover:bg-slate-900'
+                  isSaved ? 'bg-red-500 text-white' : 'bg-white/90 text-gray-600 hover:text-gray-900 hover:bg-white'
                 }`}
                 title="Save vehicle"
               >
@@ -150,11 +150,11 @@ export default function MarketplaceVehicleCard({ vehicle }) {
             </div>
 
             {/* Bottom Photo Overlay */}
-            <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-slate-950 via-slate-950/80 to-transparent flex items-center justify-between text-xs">
+            <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent flex items-center justify-between text-xs">
               <span className="text-amber-400 font-semibold flex items-center gap-1">
                 {vehicle.dealer_name ? `🏢 ${vehicle.dealer_name}` : '👤 Private Seller'}
               </span>
-              <span className="text-slate-300 flex items-center gap-1">
+              <span className="text-white/90 flex items-center gap-1">
                 <MapPin className="w-3.5 h-3.5 text-amber-400" />
                 {vehicle.location ? `${vehicle.location.city}, ${vehicle.location.state}` : 'Miami, FL'}
               </span>
@@ -164,31 +164,31 @@ export default function MarketplaceVehicleCard({ vehicle }) {
           {/* Content Area */}
           <CardContent className="p-5 space-y-4">
             <div>
-              <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">Marketplace Listing</span>
-              <h3 className="text-xl font-extrabold text-white group-hover:text-amber-400 transition-colors">
+              <span className="text-[10px] text-gray-500 uppercase font-bold tracking-wider block">Marketplace Listing</span>
+              <h3 className="text-xl font-extrabold text-gray-900 group-hover:text-amber-400 transition-colors">
                 {vehicle.year} {vehicle.make} {vehicle.model}
               </h3>
-              <p className="text-xs text-slate-400">{vehicle.trim || vehicle.body_type} • {vehicle.horsepower || 570} HP</p>
+              <p className="text-xs text-gray-500">{vehicle.trim || vehicle.body_type} • {vehicle.horsepower || 570} HP</p>
             </div>
 
             {/* Price & Finance Estimate */}
-            <div className="p-3.5 bg-slate-950/80 border border-slate-800 rounded-2xl flex items-center justify-between">
+            <div className="p-3.5 bg-gray-50 border border-gray-200 rounded-2xl flex items-center justify-between">
               <div>
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Asking Price</span>
+                <span className="text-[10px] text-gray-500 font-bold uppercase block">Asking Price</span>
                 <span className="text-2xl font-black text-amber-400">
                   ${(vehicle.asking_price || 215000).toLocaleString()}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-slate-400 font-bold uppercase block">Est. Financing</span>
-                <span className="text-xs font-bold text-white">
+                <span className="text-[10px] text-gray-500 font-bold uppercase block">Est. Financing</span>
+                <span className="text-xs font-bold text-gray-900">
                   ~${Math.round((vehicle.asking_price || 215000) * 0.016)}/mo
                 </span>
               </div>
             </div>
 
             {/* Specs Grid */}
-            <div className="grid grid-cols-2 gap-2 text-xs text-slate-300 bg-slate-950/40 p-3 rounded-2xl border border-slate-800/80">
+            <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 bg-gray-50 p-3 rounded-2xl border border-gray-100">
               <div className="flex items-center gap-1.5">
                 <Gauge className="w-3.5 h-3.5 text-amber-500" />
                 <span>{vehicle.mileage ? `${vehicle.mileage.toLocaleString()} mi` : '1,800 mi'}</span>
@@ -218,8 +218,8 @@ export default function MarketplaceVehicleCard({ vehicle }) {
               variant="outline"
               size="sm"
               onClick={() => addToCompare(vehicle)}
-              className={`border-slate-800 text-xs rounded-xl ${
-                inCompare ? 'bg-amber-500/20 text-amber-400 border-amber-500/40' : 'text-slate-300 hover:bg-slate-800'
+              className={`border-gray-200 text-xs rounded-xl ${
+                inCompare ? 'bg-amber-400/20 text-amber-400 border-amber-500/40' : 'text-gray-600 hover:bg-gray-100'
               }`}
               title="Add to Compare Matrix"
             >
@@ -230,24 +230,24 @@ export default function MarketplaceVehicleCard({ vehicle }) {
             {/* Buy / Express Interest Dialog */}
             <Dialog open={buyModalOpen} onOpenChange={setBuyModalOpen}>
               <DialogTrigger asChild>
-                <Button size="sm" className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-md shadow-amber-500/15">
+                <Button size="sm" className="bg-amber-400 hover:bg-amber-600 text-gray-900 font-bold text-xs rounded-xl shadow-md shadow-amber-500/15">
                   <ShoppingBag className="w-3.5 h-3.5 mr-1" /> Buy / Inquire
                 </Button>
               </DialogTrigger>
 
-              <DialogContent className="bg-slate-900 border-slate-800 text-white max-w-lg rounded-3xl p-6">
+              <DialogContent className="bg-white border-gray-200 text-gray-900 max-w-lg rounded-3xl p-6">
                 <DialogHeader>
-                  <DialogTitle className="text-xl font-bold text-white flex items-center gap-2">
+                  <DialogTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
                     <ShoppingBag className="w-5 h-5 text-amber-400" />
                     Express Purchase Interest
                   </DialogTitle>
                 </DialogHeader>
 
                 <form onSubmit={handleExpressInterest} className="space-y-4 pt-2">
-                  <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 flex items-center justify-between">
+                  <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 flex items-center justify-between">
                     <div>
-                      <p className="font-bold text-white text-base">{vehicle.year} {vehicle.make} {vehicle.model}</p>
-                      <p className="text-xs text-slate-400">{vehicle.trim || vehicle.body_type}</p>
+                      <p className="font-bold text-gray-900 text-base">{vehicle.year} {vehicle.make} {vehicle.model}</p>
+                      <p className="text-xs text-gray-500">{vehicle.trim || vehicle.body_type}</p>
                     </div>
                     <span className="text-xl font-black text-amber-400">
                       ${(vehicle.asking_price || 215000).toLocaleString()}
@@ -255,33 +255,33 @@ export default function MarketplaceVehicleCard({ vehicle }) {
                   </div>
 
                   <div>
-                    <Label className="text-xs font-semibold text-slate-300">Your Full Name</Label>
+                    <Label className="text-xs font-semibold text-gray-600">Your Full Name</Label>
                     <Input
                       required
                       value={buyerName}
                       onChange={(e) => setBuyerName(e.target.value)}
-                      className="bg-slate-950 border-slate-800 text-white mt-1.5"
+                      className="bg-gray-50 border-gray-200 text-gray-900 mt-1.5"
                     />
                   </div>
 
                   <div>
-                    <Label className="text-xs font-semibold text-slate-300">Phone Number for Verification</Label>
+                    <Label className="text-xs font-semibold text-gray-600">Phone Number for Verification</Label>
                     <Input
                       required
                       value={buyerPhone}
                       onChange={(e) => setBuyerPhone(e.target.value)}
-                      className="bg-slate-950 border-slate-800 text-white mt-1.5"
+                      className="bg-gray-50 border-gray-200 text-gray-900 mt-1.5"
                     />
                   </div>
 
-                  <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-xs text-slate-300">
+                  <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-xs text-gray-600">
                     🛡️ SwapeX Escrow will hold funds until nationwide inspection and title transfer are completed.
                   </div>
 
                   <Button
                     type="submit"
                     disabled={submittingInterest}
-                    className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl shadow-lg shadow-amber-500/20"
+                    className="w-full bg-amber-400 hover:bg-amber-600 text-gray-900 font-bold py-5 rounded-xl shadow-lg shadow-amber-500/20"
                   >
                     {submittingInterest ? "Submitting Inquiry..." : "Submit Purchase Inquiry"}
                   </Button>
@@ -291,7 +291,7 @@ export default function MarketplaceVehicleCard({ vehicle }) {
           </div>
 
           <Link to={`/MarketplaceVehicleDetails?id=${vehicle.id}`} className="block">
-            <Button variant="ghost" size="sm" className="w-full text-slate-400 hover:text-amber-400 hover:bg-slate-800/60 text-xs rounded-xl">
+            <Button variant="ghost" size="sm" className="w-full text-gray-500 hover:text-amber-400 hover:bg-gray-100 text-xs rounded-xl">
               View Full Vehicle Specs <ArrowRight className="w-3.5 h-3.5 ml-1" />
             </Button>
           </Link>

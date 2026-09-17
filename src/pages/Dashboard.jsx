@@ -564,7 +564,7 @@ export default function Dashboard() {
         {/* ─── QUICK ESCROW APPOINTMENT & TEST SEED BAR ─── */}
         <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[28px] p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-lg">
+            <div className="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-lg">
               🛡️
             </div>
             <div>
@@ -592,7 +592,7 @@ export default function Dashboard() {
             </Button>
 
             <Link to={createPageUrl("AppointmentBooking")}>
-              <Button className="rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs px-5 py-5 shadow-md">
+              <Button className="rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-5 py-5 shadow-md">
                 <span>Book Appointment</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
               </Button>
