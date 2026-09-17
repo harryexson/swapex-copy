@@ -34,12 +34,12 @@ export default function HomeScreen() {
 
         {!profile?.membership_status || profile.membership_status === "none" ? (
           <Pressable style={styles.trialCard} onPress={() => router.push("/pricing")}>
-            <Sparkles color={colors.background} size={18} />
+            <Sparkles color={colors.accentText} size={18} />
             <View style={{ flex: 1 }}>
               <Text style={styles.trialTitle}>Start your 14-day free trial</Text>
               <Text style={styles.trialSub}>Unlock listings, matching & escrow</Text>
             </View>
-            <ArrowRight color={colors.background} size={18} />
+            <ArrowRight color={colors.accentText} size={18} />
           </Pressable>
         ) : null}
 
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     padding: 14,
     marginBottom: 24,
   },
-  trialTitle: { color: colors.background, fontWeight: "800", fontSize: 13 },
+  trialTitle: { color: colors.accentText, fontWeight: "800", fontSize: 13 },
   trialSub: { color: "rgba(2,6,23,0.7)", fontSize: 11, fontWeight: "600" },
   sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
   sectionTitle: { color: colors.textPrimary, fontWeight: "800", fontSize: 15 },

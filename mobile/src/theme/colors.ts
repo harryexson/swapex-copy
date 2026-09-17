@@ -1,18 +1,19 @@
-// Mirrors tailwind.config.js (web) + swapex_flutter/lib/core/theme/app_colors.dart
-// so the RN app, web app, and legacy Flutter app all read as the same brand.
+// Mirrors src/index.css + tailwind.config.js (web) so the RN app and
+// web app read as the same brand: light theme, gold/amber accent.
 export const colors = {
-  background: "#020617", // slate-950
-  surface: "#0f172a", // slate-900
-  surfaceAlt: "#1e293b", // slate-800
-  border: "#1e293b", // slate-800
-  borderStrong: "#334155", // slate-700
-  textPrimary: "#f1f5f9", // slate-100
-  textSecondary: "#94a3b8", // slate-400
-  textMuted: "#64748b", // slate-500
+  background: "#f9fafb", // gray-50
+  surface: "#ffffff", // white cards
+  surfaceAlt: "#f3f4f6", // gray-100
+  border: "#e5e7eb", // gray-200
+  borderStrong: "#d1d5db", // gray-300
+  textPrimary: "#111827", // gray-900
+  textSecondary: "#6b7280", // gray-500
+  textMuted: "#9ca3af", // gray-400
 
-  accent: "#f59e0b", // amber-500
-  accentStrong: "#d97706", // amber-600
-  accentSoft: "rgba(245, 158, 11, 0.1)",
+  accent: "#fbbf24", // amber-400
+  accentStrong: "#f59e0b", // amber-500
+  accentSoft: "rgba(251, 191, 36, 0.12)",
+  accentText: "#111827", // dark text on amber (not white — amber-400 is light)
 
   actionBlue: "#1d64f2",
   success: "#10b981", // emerald-500
@@ -23,8 +24,8 @@ export const colors = {
 };
 
 export const gradients = {
-  hero: ["#0f172a", "#1e293b", "#020617"] as const,
-  accent: ["#f59e0b", "#f97316", "#f59e0b"] as const,
+  hero: ["#ffffff", "#f9fafb", "#ffffff"] as const,
+  accent: ["#fbbf24", "#f97316", "#fbbf24"] as const,
 };
 
 export const radii = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 };

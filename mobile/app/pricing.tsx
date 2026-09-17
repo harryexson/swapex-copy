@@ -49,7 +49,7 @@ export default function PricingScreen() {
         <View key={plan.id} style={[styles.card, idx === 1 && styles.cardFeatured]}>
           {idx === 1 && (
             <View style={styles.popularBadge}>
-              <Star size={10} color={colors.background} />
+              <Star size={10} color={colors.accentText} />
               <Text style={styles.popularText}>Most Popular</Text>
             </View>
           )}
@@ -73,7 +73,7 @@ export default function PricingScreen() {
             disabled={checkingOut === plan.plan_id}
           >
             {checkingOut === plan.plan_id ? (
-              <ActivityIndicator color={colors.background} />
+              <ActivityIndicator color={colors.accentText} />
             ) : (
               <Text style={styles.subscribeText}>Get Started</Text>
             )}
@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.pill,
     marginBottom: 10,
   },
-  popularText: { color: colors.background, fontSize: 10, fontWeight: "800" },
+  popularText: { color: colors.accentText, fontSize: 10, fontWeight: "800" },
   planName: { color: colors.textPrimary, fontSize: 17, fontWeight: "800" },
   planDesc: { color: colors.textSecondary, fontSize: 12, marginTop: 2, marginBottom: 10 },
   planPrice: { color: colors.textPrimary, fontSize: 28, fontWeight: "900", marginBottom: 12 },
@@ -122,5 +122,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 8,
   },
-  subscribeText: { color: colors.background, fontWeight: "800", fontSize: 13 },
+  subscribeText: { color: colors.accentText, fontWeight: "800", fontSize: 13 },
 });

@@ -34,7 +34,7 @@ export function VehicleCard({
       />
       {vehicle.carfax_verified && (
         <View style={styles.verifiedBadge}>
-          <ShieldCheck size={12} color={colors.background} />
+          <ShieldCheck size={12} color={colors.accentText} />
           <Text style={styles.verifiedText}>Verified</Text>
         </View>
       )}
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: radii.pill,
   },
-  verifiedText: { color: colors.background, fontSize: 10, fontWeight: "700" },
+  verifiedText: { color: colors.accentText, fontSize: 10, fontWeight: "700" },
   body: { padding: 12, gap: 6 },
   titleRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
   title: { color: colors.textPrimary, fontWeight: "700", fontSize: 14, flex: 1 },

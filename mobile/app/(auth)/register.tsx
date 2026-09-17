@@ -81,7 +81,7 @@ export default function RegisterScreen() {
       </View>
 
       <Pressable style={styles.button} onPress={handleSubmit} disabled={loading}>
-        {loading ? <ActivityIndicator color={colors.background} /> : <Text style={styles.buttonText}>Start Free Trial</Text>}
+        {loading ? <ActivityIndicator color={colors.accentText} /> : <Text style={styles.buttonText}>Start Free Trial</Text>}
       </Pressable>
 
       <Link href="/(auth)/login" style={styles.link}>
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   button: { backgroundColor: colors.accent, borderRadius: radii.md, paddingVertical: 16, alignItems: "center", marginTop: 8 },
-  buttonText: { color: colors.background, fontWeight: "800", fontSize: 15 },
+  buttonText: { color: colors.accentText, fontWeight: "800", fontSize: 15 },
   link: { color: colors.accent, textAlign: "center", marginTop: 20, fontSize: 12, fontWeight: "600" },
   errorBox: {
     backgroundColor: "rgba(244,63,94,0.12)",
@@ -117,5 +117,5 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 16,
   },
-  errorText: { color: "#fda4af", fontSize: 12 },
+  errorText: { color: "#be123c", fontSize: 12 },
 });

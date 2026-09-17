@@ -31,7 +31,7 @@ export default function VehicleDetailsScreen() {
           </Text>
           {vehicle.carfax_verified && (
             <View style={styles.verifiedPill}>
-              <ShieldCheck size={12} color={colors.background} />
+              <ShieldCheck size={12} color={colors.accentText} />
               <Text style={styles.verifiedText}>Verified</Text>
             </View>
           )}
@@ -57,7 +57,7 @@ export default function VehicleDetailsScreen() {
         </View>
 
         <Pressable style={styles.cta}>
-          <MessageCircle size={16} color={colors.background} />
+          <MessageCircle size={16} color={colors.accentText} />
           <Text style={styles.ctaText}>
             {type === "sale" ? "Message Seller" : "Propose a Swap"}
           </Text>
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: radii.pill,
   },
-  verifiedText: { color: colors.background, fontSize: 10, fontWeight: "700" },
+  verifiedText: { color: colors.accentText, fontSize: 10, fontWeight: "700" },
   price: { color: colors.accent, fontSize: 24, fontWeight: "900", marginTop: 8 },
   specGrid: { flexDirection: "row", gap: 20, marginTop: 20, marginBottom: 28 },
   specItem: { alignItems: "center", gap: 6 },
@@ -98,5 +98,5 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
     paddingVertical: 16,
   },
-  ctaText: { color: colors.background, fontWeight: "800", fontSize: 14 },
+  ctaText: { color: colors.accentText, fontWeight: "800", fontSize: 14 },
 });
