@@ -75,10 +75,10 @@ export default function FloatingHeroFilterBar({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto bg-white rounded-[28px] p-4 sm:p-5 border border-slate-100 shadow-[0_16px_50px_rgba(0,0,0,0.08)]">
+    <div className="w-full max-w-5xl mx-auto bg-white/[0.04] rounded-[28px] p-4 sm:p-5 border border-white/10 shadow-[0_16px_50px_rgba(0,0,0,0.08)]">
       
       {/* Top Channel Pill Tabs (Attached Image 2) */}
-      <div className="flex items-center gap-2 pb-4 border-b border-slate-100/80 mb-4 overflow-x-auto scrollbar-none">
+      <div className="flex items-center gap-2 pb-4 border-b border-white/10/80 mb-4 overflow-x-auto scrollbar-none">
         <button
           onClick={() => {
             setActiveTab("swap");
@@ -94,8 +94,8 @@ export default function FloatingHeroFilterBar({
           }}
           className={`text-xs px-5 py-2.5 rounded-full font-bold transition-all ${
             activeTab === "swap"
-              ? "bg-slate-950 text-white shadow-sm"
-              : "bg-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50"
+              ? "bg-amber-400 text-black shadow-sm"
+              : "bg-transparent text-neutral-500 hover:text-white hover:bg-white/[0.03]"
           }`}
         >
           Car Swap
@@ -116,8 +116,8 @@ export default function FloatingHeroFilterBar({
           }}
           className={`text-xs px-5 py-2.5 rounded-full font-bold transition-all ${
             activeTab === "sale"
-              ? "bg-slate-950 text-white shadow-sm"
-              : "bg-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50"
+              ? "bg-amber-400 text-black shadow-sm"
+              : "bg-transparent text-neutral-500 hover:text-white hover:bg-white/[0.03]"
           }`}
         >
           Marketplace Sale
@@ -138,8 +138,8 @@ export default function FloatingHeroFilterBar({
           }}
           className={`text-xs px-5 py-2.5 rounded-full font-bold transition-all ${
             activeTab === "escrow"
-              ? "bg-slate-950 text-white shadow-sm"
-              : "bg-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-50"
+              ? "bg-amber-400 text-black shadow-sm"
+              : "bg-transparent text-neutral-500 hover:text-white hover:bg-white/[0.03]"
           }`}
         >
           Delivery / Escrow
@@ -152,21 +152,21 @@ export default function FloatingHeroFilterBar({
         {/* Segment 1: Vehicle Type */}
         <div className="lg:col-span-3">
           <DropdownMenu>
-            <DropdownMenuTrigger className="w-full text-left p-2.5 rounded-2xl hover:bg-slate-50 transition-colors flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center flex-shrink-0 text-slate-600">
+            <DropdownMenuTrigger className="w-full text-left p-2.5 rounded-2xl hover:bg-white/[0.03] transition-colors flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-white/[0.06] flex items-center justify-center flex-shrink-0 text-neutral-400">
                 <Car className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">
                   Choose Vehicle Type
                 </span>
-                <div className="text-xs font-black text-slate-900 truncate flex items-center gap-1">
+                <div className="text-xs font-black text-white truncate flex items-center gap-1">
                   <span>{vehicleType}</span>
-                  <ChevronDown className="w-3 h-3 text-slate-400 flex-shrink-0" />
+                  <ChevronDown className="w-3 h-3 text-neutral-500 flex-shrink-0" />
                 </div>
               </div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56 rounded-2xl p-2 bg-white shadow-xl">
+            <DropdownMenuContent align="start" className="w-56 rounded-2xl p-2 bg-white/[0.04] shadow-xl">
               {vehicleTypes.map((type) => (
                 <DropdownMenuItem
                   key={type}
@@ -180,25 +180,25 @@ export default function FloatingHeroFilterBar({
           </DropdownMenu>
         </div>
 
-        <div className="hidden lg:block w-px h-8 bg-slate-100" />
+        <div className="hidden lg:block w-px h-8 bg-white/[0.06]" />
 
         {/* Segment 2: Current Location */}
         <div className="lg:col-span-3">
           <DropdownMenu>
-            <DropdownMenuTrigger className="w-full text-left p-2.5 rounded-2xl hover:bg-slate-50 transition-colors flex items-center gap-3">
+            <DropdownMenuTrigger className="w-full text-left p-2.5 rounded-2xl hover:bg-white/[0.03] transition-colors flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-amber-50 flex items-center justify-center flex-shrink-0 text-amber-600">
                 <Target className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">
                   Current Location
                 </span>
-                <div className="text-xs font-black text-slate-900 truncate">
+                <div className="text-xs font-black text-white truncate">
                   {currentLocation}
                 </div>
               </div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56 rounded-2xl p-2 bg-white shadow-xl">
+            <DropdownMenuContent align="start" className="w-56 rounded-2xl p-2 bg-white/[0.04] shadow-xl">
               {locations.map((loc) => (
                 <DropdownMenuItem
                   key={loc}
@@ -212,25 +212,25 @@ export default function FloatingHeroFilterBar({
           </DropdownMenu>
         </div>
 
-        <div className="hidden lg:block w-px h-8 bg-slate-100" />
+        <div className="hidden lg:block w-px h-8 bg-white/[0.06]" />
 
         {/* Segment 3: Target Make / Model */}
         <div className="lg:col-span-3">
           <DropdownMenu>
-            <DropdownMenuTrigger className="w-full text-left p-2.5 rounded-2xl hover:bg-slate-50 transition-colors flex items-center gap-3">
+            <DropdownMenuTrigger className="w-full text-left p-2.5 rounded-2xl hover:bg-white/[0.03] transition-colors flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0 text-blue-600">
                 <MapPin className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">
                   Target Make / Model
                 </span>
-                <div className="text-xs font-black text-slate-900 truncate">
+                <div className="text-xs font-black text-white truncate">
                   {targetMakeModel}
                 </div>
               </div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56 rounded-2xl p-2 bg-white shadow-xl">
+            <DropdownMenuContent align="start" className="w-56 rounded-2xl p-2 bg-white/[0.04] shadow-xl">
               {targetMakes.map((make) => (
                 <DropdownMenuItem
                   key={make}
@@ -244,25 +244,25 @@ export default function FloatingHeroFilterBar({
           </DropdownMenu>
         </div>
 
-        <div className="hidden lg:block w-px h-8 bg-slate-100" />
+        <div className="hidden lg:block w-px h-8 bg-white/[0.06]" />
 
         {/* Segment 4: Swap Schedule & CTA */}
         <div className="lg:col-span-3 flex items-center gap-2">
           <DropdownMenu>
-            <DropdownMenuTrigger className="w-full text-left p-2.5 rounded-2xl hover:bg-slate-50 transition-colors flex items-center gap-3">
+            <DropdownMenuTrigger className="w-full text-left p-2.5 rounded-2xl hover:bg-white/[0.03] transition-colors flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-emerald-50 flex items-center justify-center flex-shrink-0 text-emerald-600">
                 <Calendar className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500 block">
                   Swap Schedule
                 </span>
-                <div className="text-xs font-black text-slate-900 truncate">
+                <div className="text-xs font-black text-white truncate">
                   {swapSchedule}
                 </div>
               </div>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-56 rounded-2xl p-2 bg-white shadow-xl">
+            <DropdownMenuContent align="start" className="w-56 rounded-2xl p-2 bg-white/[0.04] shadow-xl">
               {schedules.map((sch) => (
                 <DropdownMenuItem
                   key={sch}

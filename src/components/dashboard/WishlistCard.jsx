@@ -27,11 +27,11 @@ export default function WishlistCard({
       transition={{ duration: 0.2 }}
       className="w-full"
     >
-      <div className="bg-white rounded-[28px] p-5 sm:p-6 border border-slate-100/80 shadow-[0_6px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.07)] transition-all duration-300 flex flex-col justify-between group">
+      <div className="bg-white/[0.04] rounded-[28px] p-5 sm:p-6 border border-white/10/80 shadow-[0_6px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.07)] transition-all duration-300 flex flex-col justify-between group">
         
         {/* Top Header: Badge & Favorite Heart */}
         <div className="flex items-center justify-between">
-          <Badge className="bg-slate-950 text-white font-extrabold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
+          <Badge className="bg-amber-400 text-black font-extrabold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
             {isNew ? "NEW" : "USED"}
           </Badge>
 
@@ -40,7 +40,7 @@ export default function WishlistCard({
               e.preventDefault();
               if (onToggleFavorite) onToggleFavorite(vehicle, !isFavorite);
             }}
-            className="w-8 h-8 rounded-full bg-slate-50 hover:bg-rose-50 flex items-center justify-center text-rose-500 transition-colors"
+            className="w-8 h-8 rounded-full bg-white/[0.03] hover:bg-rose-50 flex items-center justify-center text-rose-500 transition-colors"
           >
             <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
           </button>
@@ -63,26 +63,26 @@ export default function WishlistCard({
           <div className="flex items-start justify-between gap-2">
             <div>
               <Link to={`${createPageUrl(vehicle.type === 'marketplace' ? "MarketplaceVehicleDetails" : "VehicleDetails")}?id=${vehicle.id}`}>
-                <h4 className="text-base font-extrabold text-slate-900 group-hover:text-amber-600 transition-colors leading-tight">
+                <h4 className="text-base font-extrabold text-white group-hover:text-amber-600 transition-colors leading-tight">
                   {vehicle.year} {vehicle.make} {vehicle.model}
                 </h4>
               </Link>
-              <div className="flex items-center gap-1 text-xs text-slate-500 font-medium mt-0.5">
+              <div className="flex items-center gap-1 text-xs text-neutral-500 font-medium mt-0.5">
                 <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-                <span className="font-bold text-slate-800">{rating}</span>
+                <span className="font-bold text-white">{rating}</span>
                 <span>Reviews ({trips} Trips)</span>
               </div>
             </div>
 
             <div className="text-right">
-              <div className="text-lg sm:text-xl font-black text-slate-950">
+              <div className="text-lg sm:text-xl font-black text-white">
                 ${price.toLocaleString()}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 text-[11px] text-slate-400 pt-1">
-            <MapPin className="w-3 h-3 text-slate-400 flex-shrink-0" />
+          <div className="flex items-center gap-1 text-[11px] text-neutral-500 pt-1">
+            <MapPin className="w-3 h-3 text-neutral-500 flex-shrink-0" />
             <span className="truncate">{location}</span>
           </div>
         </div>

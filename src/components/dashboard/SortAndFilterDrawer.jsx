@@ -53,12 +53,12 @@ export default function SortAndFilterDrawer({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto rounded-[32px] p-6 bg-white border border-slate-100 shadow-2xl">
+      <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto rounded-[32px] p-6 bg-white/[0.04] border border-white/10 shadow-2xl">
         
         {/* Modal Handle & Header */}
-        <div className="w-12 h-1 bg-slate-200 rounded-full mx-auto mb-3" />
-        <DialogHeader className="flex flex-row items-center justify-between pb-2 border-b border-slate-100">
-          <DialogTitle className="text-xl font-extrabold text-slate-900 mx-auto">
+        <div className="w-12 h-1 bg-white/20 rounded-full mx-auto mb-3" />
+        <DialogHeader className="flex flex-row items-center justify-between pb-2 border-b border-white/10">
+          <DialogTitle className="text-xl font-extrabold text-white mx-auto">
             Sort & Filter
           </DialogTitle>
         </DialogHeader>
@@ -67,7 +67,7 @@ export default function SortAndFilterDrawer({
           
           {/* 1. Car Brands */}
           <div>
-            <label className="text-xs font-bold text-slate-900 block mb-2.5">
+            <label className="text-xs font-bold text-white block mb-2.5">
               Car Brands
             </label>
             <div className="flex flex-wrap gap-2">
@@ -79,8 +79,8 @@ export default function SortAndFilterDrawer({
                     onClick={() => setSelectedBrand(b)}
                     className={`text-xs px-4 py-2 rounded-full font-bold transition-all ${
                       active
-                        ? "bg-slate-950 text-white shadow-sm"
-                        : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/80"
+                        ? "bg-amber-400 text-black shadow-sm"
+                        : "bg-white/[0.03] text-neutral-300 hover:bg-white/[0.06] border border-white/10/80"
                     }`}
                   >
                     {b}
@@ -92,7 +92,7 @@ export default function SortAndFilterDrawer({
 
           {/* 2. Car Condition */}
           <div>
-            <label className="text-xs font-bold text-slate-900 block mb-2.5">
+            <label className="text-xs font-bold text-white block mb-2.5">
               Car Condition
             </label>
             <div className="flex flex-wrap gap-2">
@@ -104,8 +104,8 @@ export default function SortAndFilterDrawer({
                     onClick={() => setCondition(c)}
                     className={`text-xs px-5 py-2 rounded-full font-bold transition-all ${
                       active
-                        ? "bg-slate-950 text-white shadow-sm"
-                        : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/80"
+                        ? "bg-amber-400 text-black shadow-sm"
+                        : "bg-white/[0.03] text-neutral-300 hover:bg-white/[0.06] border border-white/10/80"
                     }`}
                   >
                     {c}
@@ -118,10 +118,10 @@ export default function SortAndFilterDrawer({
           {/* 3. Price Range with Histogram */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold text-slate-900">
+              <label className="text-xs font-bold text-white">
                 Price Range
               </label>
-              <span className="text-xs font-extrabold text-slate-900">
+              <span className="text-xs font-extrabold text-white">
                 ${priceRange[0]}K - ${priceRange[1]}K
               </span>
             </div>
@@ -136,7 +136,7 @@ export default function SortAndFilterDrawer({
                     key={i}
                     style={{ height: `${height}%` }}
                     className={`flex-1 rounded-t-sm transition-all duration-300 ${
-                      isInRange ? "bg-slate-900" : "bg-slate-200"
+                      isInRange ? "bg-amber-400" : "bg-white/[0.04]/10"
                     }`}
                   />
                 );
@@ -152,7 +152,7 @@ export default function SortAndFilterDrawer({
               step={5}
               className="py-1"
             />
-            <div className="flex justify-between text-xs font-bold text-slate-500 mt-2">
+            <div className="flex justify-between text-xs font-bold text-neutral-500 mt-2">
               <span>${priceRange[0]}K</span>
               <span>${priceRange[1]}K</span>
             </div>
@@ -160,7 +160,7 @@ export default function SortAndFilterDrawer({
 
           {/* 4. Sort By */}
           <div>
-            <label className="text-xs font-bold text-slate-900 block mb-2.5">
+            <label className="text-xs font-bold text-white block mb-2.5">
               Sort By
             </label>
             <div className="flex flex-wrap gap-2">
@@ -172,8 +172,8 @@ export default function SortAndFilterDrawer({
                     onClick={() => setSortBy(s)}
                     className={`text-xs px-4 py-2 rounded-full font-bold transition-all ${
                       active
-                        ? "bg-slate-950 text-white shadow-sm"
-                        : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/80"
+                        ? "bg-amber-400 text-black shadow-sm"
+                        : "bg-white/[0.03] text-neutral-300 hover:bg-white/[0.06] border border-white/10/80"
                     }`}
                   >
                     {s}
@@ -185,7 +185,7 @@ export default function SortAndFilterDrawer({
 
           {/* 5. Rating */}
           <div>
-            <label className="text-xs font-bold text-slate-900 block mb-2.5">
+            <label className="text-xs font-bold text-white block mb-2.5">
               Rating
             </label>
             <div className="flex flex-wrap gap-2">
@@ -197,8 +197,8 @@ export default function SortAndFilterDrawer({
                     onClick={() => setRating(r)}
                     className={`text-xs px-4 py-2 rounded-full font-bold flex items-center gap-1.5 transition-all ${
                       active
-                        ? "bg-slate-950 text-white shadow-sm"
-                        : "bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/80"
+                        ? "bg-amber-400 text-black shadow-sm"
+                        : "bg-white/[0.03] text-neutral-300 hover:bg-white/[0.06] border border-white/10/80"
                     }`}
                   >
                     <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
@@ -210,17 +210,17 @@ export default function SortAndFilterDrawer({
           </div>
 
           {/* Action Buttons: Reset & Apply (Exact Inspiration layout) */}
-          <div className="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
+          <div className="grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
             <Button
               variant="outline"
               onClick={handleReset}
-              className="w-full rounded-full py-6 text-xs font-bold border-slate-200 text-slate-700 hover:bg-slate-50"
+              className="w-full rounded-full py-6 text-xs font-bold border-white/10 text-neutral-300 hover:bg-white/[0.03]"
             >
               Reset
             </Button>
             <Button
               onClick={handleApply}
-              className="w-full rounded-full py-6 text-xs font-bold bg-slate-950 hover:bg-slate-800 text-white shadow-md"
+              className="w-full rounded-full py-6 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-black shadow-md"
             >
               Apply
             </Button>

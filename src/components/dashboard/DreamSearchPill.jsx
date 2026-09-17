@@ -44,21 +44,21 @@ export default function DreamSearchPill({
   };
 
   return (
-    <div className="w-full bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-[0_10px_40px_rgba(0,0,0,0.04)] space-y-6">
+    <div className="w-full bg-white/[0.04] rounded-3xl p-6 sm:p-8 border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.04)] space-y-6">
       
       {/* Tagline & Marketplace Channel Badges */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
             Drive the Car of your dreams
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+          <p className="text-xs sm:text-sm text-neutral-500 font-medium mt-1">
             Explore verified vehicles available across the Swap Exchange & Direct Marketplaces
           </p>
         </div>
 
         {/* Channel Selector Pills */}
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100/80 rounded-2xl self-start sm:self-auto overflow-x-auto max-w-full">
+        <div className="flex items-center gap-1.5 p-1 bg-white/[0.06]/80 rounded-2xl self-start sm:self-auto overflow-x-auto max-w-full">
           {[
             { id: "all", label: "All Channels" },
             { id: "swap", label: "🔄 Swap Exchange" },
@@ -70,8 +70,8 @@ export default function DreamSearchPill({
               onClick={() => onMarketplaceChange && onMarketplaceChange(ch.id)}
               className={`text-xs font-bold px-3.5 py-1.5 rounded-xl whitespace-nowrap transition-all ${
                 activeMarketplace === ch.id
-                  ? "bg-slate-900 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-amber-400 text-black shadow-sm"
+                  : "text-neutral-400 hover:text-white"
               }`}
             >
               {ch.label}
@@ -82,11 +82,11 @@ export default function DreamSearchPill({
 
       {/* Multi-Segment Pill Search Bar (Exact Inspiration layout!) */}
       <form onSubmit={handleSearchSubmit}>
-        <div className="bg-slate-50 border border-slate-200/90 rounded-2xl sm:rounded-full p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
+        <div className="bg-white/[0.03] border border-white/10/90 rounded-2xl sm:rounded-full p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
           
           {/* 1. CAR BRAND Segment */}
-          <div className="lg:col-span-3 px-4 py-2 hover:bg-white rounded-xl sm:rounded-full transition-all border border-transparent hover:border-slate-200">
-            <span className="text-[10px] uppercase font-extrabold tracking-wider text-slate-400 block">
+          <div className="lg:col-span-3 px-4 py-2 hover:bg-white/[0.04] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
+            <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 block">
               CAR BRAND
             </span>
             <div className="relative flex items-center justify-between">
@@ -96,44 +96,44 @@ export default function DreamSearchPill({
                   setSelectedBrand(e.target.value);
                   setSelectedModel("Any");
                 }}
-                className="w-full bg-transparent text-sm font-bold text-slate-900 outline-none cursor-pointer appearance-none pr-4"
+                className="w-full bg-transparent text-sm font-bold text-white outline-none cursor-pointer appearance-none pr-4"
               >
                 {brands.map((b) => (
                   <option key={b} value={b}>{b}</option>
                 ))}
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-0 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-neutral-500 absolute right-0 pointer-events-none" />
             </div>
           </div>
 
           {/* Divider */}
-          <div className="hidden lg:block w-[1px] h-8 bg-slate-200" />
+          <div className="hidden lg:block w-[1px] h-8 bg-white/10" />
 
           {/* 2. CAR MODEL Segment */}
-          <div className="lg:col-span-2 px-4 py-2 hover:bg-white rounded-xl sm:rounded-full transition-all border border-transparent hover:border-slate-200">
-            <span className="text-[10px] uppercase font-extrabold tracking-wider text-slate-400 block">
+          <div className="lg:col-span-2 px-4 py-2 hover:bg-white/[0.04] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
+            <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 block">
               CAR MODEL
             </span>
             <div className="relative flex items-center justify-between">
               <select
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
-                className="w-full bg-transparent text-sm font-bold text-slate-900 outline-none cursor-pointer appearance-none pr-4"
+                className="w-full bg-transparent text-sm font-bold text-white outline-none cursor-pointer appearance-none pr-4"
               >
                 {currentModels.map((m) => (
                   <option key={m} value={m}>{m}</option>
                 ))}
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-0 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-neutral-500 absolute right-0 pointer-events-none" />
             </div>
           </div>
 
           {/* Divider */}
-          <div className="hidden lg:block w-[1px] h-8 bg-slate-200" />
+          <div className="hidden lg:block w-[1px] h-8 bg-white/10" />
 
           {/* 3. LOCATION Segment */}
-          <div className="lg:col-span-3 px-4 py-2 hover:bg-white rounded-xl sm:rounded-full transition-all border border-transparent hover:border-slate-200">
-            <span className="text-[10px] uppercase font-extrabold tracking-wider text-slate-400 block">
+          <div className="lg:col-span-3 px-4 py-2 hover:bg-white/[0.04] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
+            <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 block">
               EXCHANGE / PICKUP LOCATION
             </span>
             <div className="flex items-center gap-1.5">
@@ -142,17 +142,17 @@ export default function DreamSearchPill({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="City or Airport Hub"
-                className="w-full bg-transparent text-sm font-bold text-slate-900 outline-none"
+                className="w-full bg-transparent text-sm font-bold text-white outline-none"
               />
             </div>
           </div>
 
           {/* Divider */}
-          <div className="hidden lg:block w-[1px] h-8 bg-slate-200" />
+          <div className="hidden lg:block w-[1px] h-8 bg-white/10" />
 
           {/* 4. TIMEFRAME / DATE Segment */}
-          <div className="lg:col-span-2 px-4 py-2 hover:bg-white rounded-xl sm:rounded-full transition-all border border-transparent hover:border-slate-200">
-            <span className="text-[10px] uppercase font-extrabold tracking-wider text-slate-400 block">
+          <div className="lg:col-span-2 px-4 py-2 hover:bg-white/[0.04] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
+            <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 block">
               TIMEFRAME / DATES
             </span>
             <div className="flex items-center justify-between gap-1">
@@ -161,9 +161,9 @@ export default function DreamSearchPill({
                 value={timeframe}
                 onChange={(e) => setTimeframe(e.target.value)}
                 placeholder="Immediate / Apr 27"
-                className="w-full bg-transparent text-sm font-bold text-slate-900 outline-none"
+                className="w-full bg-transparent text-sm font-bold text-white outline-none"
               />
-              <Calendar className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+              <Calendar className="w-3.5 h-3.5 text-neutral-500 flex-shrink-0" />
             </div>
           </div>
 

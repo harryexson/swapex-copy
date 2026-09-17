@@ -90,7 +90,7 @@ export default function PopularCarsSection({ onSelectCar }) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-xl">🔥</span>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
             Popular Cars
           </h3>
         </div>
@@ -128,7 +128,7 @@ export default function PopularCarsSection({ onSelectCar }) {
                 {/* Top Row: Brand Crest + Name + Availability Pill */}
                 <div className="relative z-10 flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm p-1.5 shadow-sm flex items-center justify-center flex-shrink-0">
+                    <div className="w-9 h-9 rounded-full bg-white/[0.04]/90 backdrop-blur-sm p-1.5 shadow-sm flex items-center justify-center flex-shrink-0">
                       <img 
                         src={car.brandLogo} 
                         alt={car.make} 
@@ -139,10 +139,10 @@ export default function PopularCarsSection({ onSelectCar }) {
                       />
                     </div>
                     <div>
-                      <h4 className="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+                      <h4 className="text-base sm:text-lg font-extrabold text-white leading-tight">
                         {car.make} {car.model}
                       </h4>
-                      <p className="text-xs text-slate-500 font-medium">
+                      <p className="text-xs text-neutral-500 font-medium">
                         {car.trim}
                       </p>
                     </div>
@@ -152,10 +152,10 @@ export default function PopularCarsSection({ onSelectCar }) {
                     variant="outline" 
                     className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border-none shadow-sm ${
                       car.availabilityType === 'available'
-                        ? 'bg-white/90 text-slate-800'
+                        ? 'bg-white/[0.04]/90 text-white'
                         : car.availabilityType === 'arriving'
-                        ? 'bg-white/90 text-amber-800'
-                        : 'bg-white/90 text-rose-700'
+                        ? 'bg-white/[0.04]/90 text-amber-800'
+                        : 'bg-white/[0.04]/90 text-rose-700'
                     }`}
                   >
                     {car.availability}
@@ -181,10 +181,10 @@ export default function PopularCarsSection({ onSelectCar }) {
                       className="w-8 h-8 rounded-full object-cover border-2 border-white shadow-sm"
                     />
                     <div>
-                      <p className="text-xs font-bold text-slate-900 leading-none">
+                      <p className="text-xs font-bold text-white leading-none">
                         {car.seller.name}
                       </p>
-                      <span className="text-[10px] text-slate-500 font-medium flex items-center gap-0.5 mt-0.5">
+                      <span className="text-[10px] text-neutral-500 font-medium flex items-center gap-0.5 mt-0.5">
                         <CheckCircle2 className="w-2.5 h-2.5 text-[#3B66FF]" />
                         {car.seller.badge}
                       </span>
@@ -193,11 +193,11 @@ export default function PopularCarsSection({ onSelectCar }) {
 
                   {/* Price Tag */}
                   <div className="text-right">
-                    <div className="text-lg font-black text-slate-950">
+                    <div className="text-lg font-black text-white">
                       {car.rate}
-                      <span className="text-xs font-normal text-slate-500">{car.rateUnit}</span>
+                      <span className="text-xs font-normal text-neutral-500">{car.rateUnit}</span>
                     </div>
-                    <span className="text-[10px] text-slate-400 font-semibold block">
+                    <span className="text-[10px] text-neutral-500 font-semibold block">
                       Swap: {car.swapValue}
                     </span>
                   </div>
