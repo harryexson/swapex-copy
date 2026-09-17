@@ -193,7 +193,7 @@ export default function VehicleDetailsPage() {
             <TabsTrigger value="inspections">
               Inspection Reports
               {inspectionReports.length > 0 && (
-                <Badge className="ml-2 bg-amber-500">{inspectionReports.length}</Badge>
+                <Badge className="ml-2 bg-amber-400 text-gray-900">{inspectionReports.length}</Badge>
               )}
             </TabsTrigger>
           </TabsList>
@@ -351,7 +351,7 @@ export default function VehicleDetailsPage() {
                         <Button
                           onClick={() => setShowOfferForm(true)}
                           disabled={myVehicles.length === 0}
-                          className="w-full bg-amber-500 hover:bg-amber-600 text-white rounded-xl py-6"
+                          className="w-full bg-amber-400 hover:bg-amber-500 text-gray-900 rounded-xl py-6"
                         >
                           <Send className="w-5 h-5 mr-2" />
                           Make an Offer
@@ -448,7 +448,7 @@ export default function VehicleDetailsPage() {
                         <Button
                           onClick={handleSubmitOffer}
                           disabled={createOfferMutation.isPending}
-                          className="flex-1 bg-amber-500 hover:bg-amber-600"
+                          className="flex-1 bg-amber-400 hover:bg-amber-500 text-gray-900"
                         >
                           {createOfferMutation.isPending ? 'Sending...' : 'Send Offer'}
                         </Button>
