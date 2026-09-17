@@ -1,19 +1,19 @@
 // Mirrors src/index.css + tailwind.config.js (web) so the RN app and
-// web app read as the same brand: light theme, gold/amber accent.
+// web app read as the same brand: dark premium theme, gold/amber accent.
 export const colors = {
-  background: "#f9fafb", // gray-50
-  surface: "#ffffff", // white cards
-  surfaceAlt: "#f3f4f6", // gray-100
-  border: "#e5e7eb", // gray-200
-  borderStrong: "#d1d5db", // gray-300
-  textPrimary: "#111827", // gray-900
-  textSecondary: "#6b7280", // gray-500
-  textMuted: "#9ca3af", // gray-400
+  background: "#08090c", // near-black
+  surface: "#111318", // elevated glass-like card surface (solid, RN has no backdrop-blur)
+  surfaceAlt: "#16181f",
+  border: "rgba(255,255,255,0.1)",
+  borderStrong: "rgba(255,255,255,0.16)",
+  textPrimary: "#ffffff",
+  textSecondary: "#d4d4d4", // neutral-300
+  textMuted: "#a3a3a3", // neutral-400
 
   accent: "#fbbf24", // amber-400
-  accentStrong: "#f59e0b", // amber-500
+  accentStrong: "#fcd34d", // amber-300 (hover/lighter)
   accentSoft: "rgba(251, 191, 36, 0.12)",
-  accentText: "#111827", // dark text on amber (not white — amber-400 is light)
+  accentText: "#000000", // dark text on amber (not white — amber-400 is light)
 
   actionBlue: "#1d64f2",
   success: "#10b981", // emerald-500
@@ -24,7 +24,7 @@ export const colors = {
 };
 
 export const gradients = {
-  hero: ["#ffffff", "#f9fafb", "#ffffff"] as const,
+  hero: ["#0b0c10", "#08090c", "#000000"] as const,
   accent: ["#fbbf24", "#f97316", "#fbbf24"] as const,
 };
 
