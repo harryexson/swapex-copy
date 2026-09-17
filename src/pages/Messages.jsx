@@ -252,7 +252,7 @@ export default function MessagesPage() {
                                     {getTypeLabel(conversation.type)}
                                   </Badge>
                                   {unreadCount > 0 && (
-                                    <Badge className="bg-amber-500 text-white text-xs min-w-[20px] h-5 flex items-center justify-center">
+                                    <Badge className="bg-amber-400 text-white text-xs min-w-[20px] h-5 flex items-center justify-center">
                                       {unreadCount}
                                     </Badge>
                                   )}
