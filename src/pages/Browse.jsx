@@ -208,11 +208,11 @@ export default function BrowsePage() {
   const paginatedVehicles = filteredVehicles.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 p-4 sm:p-8 space-y-8">
+    <div className="min-h-screen bg-[#08090c] text-white p-4 sm:p-8 space-y-8">
       <div className="max-w-7xl mx-auto space-y-8">
 
         {/* Page Hero Header */}
-        <div className="relative p-6 sm:p-10 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-950 border border-gray-200 rounded-3xl overflow-hidden shadow-2xl">
+        <div className="relative p-6 sm:p-10 bg-gradient-to-br from-white/[0.06] via-white/[0.03] to-transparent backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
           <div className="absolute top-0 right-0 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="relative z-10 max-w-3xl space-y-3">
@@ -229,7 +229,7 @@ export default function BrowsePage() {
               Vehicle-to-Vehicle Exchange Marketplace
             </h1>
             
-            <p className="text-gray-500 text-sm sm:text-base leading-relaxed">
+            <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
               Trade your car directly with verified owners. Discover matching swap partners, lock in agreed cash parity, and execute digital legally binding contracts.
             </p>
           </div>
@@ -248,13 +248,13 @@ export default function BrowsePage() {
 
           <div className="lg:col-span-4 flex items-center gap-3">
             <Select value={sortBy} onValueChange={(val) => setSortBy(val)}>
-              <SelectTrigger className="bg-white border-gray-200 text-gray-900 rounded-2xl py-5 text-xs font-semibold">
+              <SelectTrigger className="bg-white/[0.04] border-white/10 text-white rounded-2xl py-5 text-xs font-semibold">
                 <div className="flex items-center gap-2">
                   <ArrowUpDown className="w-3.5 h-3.5 text-amber-400" />
                   <SelectValue placeholder="Sort By" />
                 </div>
               </SelectTrigger>
-              <SelectContent className="bg-white border-gray-200 text-gray-900">
+              <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
                 <SelectItem value="date_newest">Newest Swaps First</SelectItem>
                 <SelectItem value="price_high">Highest Swap Value</SelectItem>
                 <SelectItem value="price_low">Lowest Swap Value</SelectItem>
@@ -287,22 +287,22 @@ export default function BrowsePage() {
 
           {/* Vehicle Grid & Pagination */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="flex items-center justify-between text-xs text-gray-500 border-b border-gray-200/80 pb-3">
-              <span>Showing <strong className="text-gray-900">{filteredVehicles.length}</strong> available vehicle swaps</span>
+            <div className="flex items-center justify-between text-xs text-neutral-500 border-b border-white/10 pb-3">
+              <span>Showing <strong className="text-white">{filteredVehicles.length}</strong> available vehicle swaps</span>
               <span>Page {currentPage} of {totalPages}</span>
             </div>
 
             {isLoading ? (
               <div className="grid sm:grid-cols-2 gap-6">
                 {[1, 2, 3, 4].map(i => (
-                  <Skeleton key={i} className="h-96 rounded-3xl bg-white" />
+                  <Skeleton key={i} className="h-96 rounded-3xl bg-white/[0.04]" />
                 ))}
               </div>
             ) : paginatedVehicles.length === 0 ? (
-              <div className="p-16 bg-gray-50 border border-gray-200 rounded-3xl text-center space-y-4">
-                <Repeat className="w-12 h-12 text-gray-300 mx-auto" />
-                <h3 className="text-xl font-bold text-gray-900">No Matching Swap Listings Found</h3>
-                <p className="text-xs text-gray-500 max-w-md mx-auto">
+              <div className="p-16 bg-white/[0.03] border border-white/10 rounded-3xl text-center space-y-4">
+                <Repeat className="w-12 h-12 text-white/10 mx-auto" />
+                <h3 className="text-xl font-bold text-white">No Matching Swap Listings Found</h3>
+                <p className="text-xs text-neutral-500 max-w-md mx-auto">
                   Try adjusting your make/model or distance criteria, or reset all filters to explore the entire active exchange garage.
                 </p>
                 <Button onClick={handleResetFilters} className="bg-amber-400 hover:bg-amber-600 text-gray-900 font-bold text-xs">
@@ -319,13 +319,13 @@ export default function BrowsePage() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 pt-6 border-t border-gray-200">
+              <div className="flex items-center justify-center gap-2 pt-6 border-t border-white/10">
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                  className="border-gray-200 text-gray-600 hover:text-gray-900 rounded-xl"
+                  className="border-white/15 text-neutral-400 hover:text-white rounded-xl"
                 >
                   Previous
                 </Button>
@@ -337,7 +337,7 @@ export default function BrowsePage() {
                     className={`rounded-xl font-bold text-xs h-9 w-9 ${
                       currentPage === pg 
                         ? 'bg-amber-400 text-gray-900' 
-                        : 'bg-white border border-gray-200 text-gray-500 hover:text-gray-900'
+                        : 'bg-white/[0.04] border border-white/10 text-neutral-500 hover:text-white'
                     }`}
                   >
                     {pg}
@@ -348,7 +348,7 @@ export default function BrowsePage() {
                   size="sm"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                  className="border-gray-200 text-gray-600 hover:text-gray-900 rounded-xl"
+                  className="border-white/15 text-neutral-400 hover:text-white rounded-xl"
                 >
                   Next
                 </Button>

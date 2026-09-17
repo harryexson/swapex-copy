@@ -108,21 +108,21 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
   return (
     <div className="relative w-full">
       <div className="relative flex items-center">
-        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 w-4 h-4" />
         <Input
           ref={inputRef}
           placeholder={placeholder || "Search by make, model, year, trim, or location..."}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setShowSuggestions(true)}
-          className="bg-white border-gray-200 text-gray-900 pl-10 pr-24 py-5 rounded-2xl text-sm focus:border-amber-500/50 shadow-inner"
+          className="bg-white/[0.04] border-white/10 text-white pl-10 pr-24 py-5 rounded-2xl text-sm focus:border-amber-500/50 shadow-inner"
         />
         <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
           {value && (
             <button
               type="button"
               onClick={handleClear}
-              className="p-1 rounded-full text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+              className="p-1 rounded-full text-neutral-500 hover:text-white hover:bg-white/10 transition-colors"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -150,34 +150,34 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="absolute z-50 w-full mt-2 bg-white border border-gray-200 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl"
+            className="absolute z-50 w-full mt-2 bg-[#0d0e12]/95 border border-white/10 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl"
           >
             {/* Live suggestions */}
             {suggestions.length > 0 && (
-              <div className="p-2 border-b border-gray-200">
-                <p className="text-[10px] font-bold text-gray-500 uppercase tracking-wider px-3 py-1">Matching Vehicles</p>
+              <div className="p-2 border-b border-white/10">
+                <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider px-3 py-1">Matching Vehicles</p>
                 {suggestions.map((s, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => handleSelectQuery(s.text)}
-                    className="w-full px-3 py-2 text-left hover:bg-gray-100 rounded-xl transition-colors flex items-center justify-between group"
+                    className="w-full px-3 py-2 text-left hover:bg-white/10 rounded-xl transition-colors flex items-center justify-between group"
                   >
-                    <span className="text-xs font-semibold text-gray-800 group-hover:text-amber-400 flex items-center gap-2">
-                      <Search className="w-3.5 h-3.5 text-gray-400" />
+                    <span className="text-xs font-semibold text-neutral-200 group-hover:text-amber-400 flex items-center gap-2">
+                      <Search className="w-3.5 h-3.5 text-neutral-500" />
                       {s.text}
                     </span>
-                    <Badge className="bg-white text-[10px] text-gray-500 capitalize">{s.type}</Badge>
+                    <Badge className="bg-white/[0.06] text-[10px] text-neutral-500 capitalize">{s.type}</Badge>
                   </button>
                 ))}
               </div>
             )}
 
             {/* Recent & Popular searches */}
-            <div className="p-3 bg-gray-50 grid sm:grid-cols-2 gap-4">
+            <div className="p-3 bg-white/[0.02] grid sm:grid-cols-2 gap-4">
               <div>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <History className="w-3 h-3 text-gray-500" /> Recent Searches
+                <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                  <History className="w-3 h-3 text-neutral-500" /> Recent Searches
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {recentSearches.map((q, idx) => (
@@ -185,7 +185,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
                       key={idx}
                       type="button"
                       onClick={() => handleSelectQuery(q)}
-                      className="px-2.5 py-1 bg-white hover:bg-amber-500/20 border border-gray-200 text-[11px] font-medium text-gray-700 hover:text-amber-400 rounded-lg transition-all"
+                      className="px-2.5 py-1 bg-white/[0.04] hover:bg-amber-500/20 border border-white/10 text-[11px] font-medium text-neutral-300 hover:text-amber-400 rounded-lg transition-all"
                     >
                       {q}
                     </button>
@@ -194,7 +194,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
               </div>
 
               <div>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                   <TrendingUp className="w-3 h-3 text-amber-400" /> Popular Swaps
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -203,7 +203,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
                       key={idx}
                       type="button"
                       onClick={() => handleSelectQuery(p)}
-                      className="px-2.5 py-1 bg-white hover:bg-gray-100 border border-gray-200 text-[11px] font-medium text-gray-700 hover:text-gray-900 rounded-lg transition-all"
+                      className="px-2.5 py-1 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-[11px] font-medium text-neutral-300 hover:text-white rounded-lg transition-all"
                     >
                       {p}
                     </button>

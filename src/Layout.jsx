@@ -261,21 +261,21 @@ export default function Layout({ children, currentPageName }) {
     <CompareProvider>
       {user && <RealTimeNotifications userEmail={user.email} />}
       <SidebarProvider>
-        <div className="min-h-screen flex w-full bg-gray-50 text-gray-900">
-          <Sidebar className="border-r border-gray-200 bg-white text-gray-900">
-            <SidebarHeader className="border-b border-gray-200 p-4">
+        <div className="min-h-screen flex w-full bg-[#08090c] text-white">
+          <Sidebar className="border-r border-white/10 bg-[#0b0c10] text-white">
+            <SidebarHeader className="border-b border-white/10 p-4">
               <Link to="/Dashboard" className="flex items-center gap-3">
                 <img
                   src={SWAPEX_LOGO_URL}
                   alt={BRAND_NAME}
-                  className="w-9 h-9 object-contain rounded-xl bg-gray-50 p-1.5 border border-gray-200"
+                  className="w-9 h-9 object-contain rounded-xl bg-white/5 p-1.5 border border-white/10"
                 />
                 <div>
-                  <h2 className="font-extrabold text-gray-900 text-lg tracking-wide flex items-center gap-1.5">
+                  <h2 className="font-extrabold text-white text-lg tracking-wide flex items-center gap-1.5">
                     {BRAND_NAME}
                     {isAdminPage && <Badge className="bg-red-500 text-white text-[10px] py-0">ADMIN</Badge>}
                   </h2>
-                  <p className="text-[11px] text-gray-500">
+                  <p className="text-[11px] text-neutral-500">
                     {isAdminPage ? 'Back Office Admin' : 'Premier Dual Exchange'}
                   </p>
                 </div>
@@ -289,7 +289,7 @@ export default function Layout({ children, currentPageName }) {
                     {navItems.map((item) => (
                       item.items ? (
                         <div key={item.title} className="mb-3">
-                          <SidebarGroupLabel className="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-3 py-1.5">
+                          <SidebarGroupLabel className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider px-3 py-1.5">
                             {item.title}
                           </SidebarGroupLabel>
                           {item.items.map((subItem) => {
@@ -301,11 +301,11 @@ export default function Layout({ children, currentPageName }) {
                                   className={`rounded-xl mb-1 transition-all ${
                                     isActive
                                       ? 'bg-amber-400 text-gray-900 font-bold shadow-sm'
-                                      : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                                      : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                                   }`}
                                 >
                                   <Link to={subItem.url} className="flex items-center gap-3 px-3 py-2.5">
-                                    <subItem.icon className={`w-4 h-4 ${isActive ? 'text-gray-900' : 'text-gray-400'}`} />
+                                    <subItem.icon className={`w-4 h-4 ${isActive ? 'text-black' : 'text-neutral-500'}`} />
                                     <span className="text-sm">{subItem.title}</span>
                                   </Link>
                                 </SidebarMenuButton>
@@ -323,11 +323,11 @@ export default function Layout({ children, currentPageName }) {
                                 className={`rounded-xl mb-1 transition-all ${
                                   isActive
                                     ? 'bg-amber-400 text-gray-900 font-bold shadow-sm'
-                                    : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                                    : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                                 }`}
                               >
                                 <Link to={item.url} className="flex items-center gap-3 px-3 py-2.5">
-                                  <item.icon className={`w-4 h-4 ${isActive ? 'text-gray-900' : 'text-gray-400'}`} />
+                                  <item.icon className={`w-4 h-4 ${isActive ? 'text-black' : 'text-neutral-500'}`} />
                                   <span className="text-sm">{item.title}</span>
                                   {item.title === "Messages" && unreadCount > 0 && (
                                     <Badge className={`ml-auto text-[10px] ${isActive ? 'bg-gray-900 text-white' : 'bg-amber-400 text-gray-900 font-bold'}`}>
@@ -346,13 +346,13 @@ export default function Layout({ children, currentPageName }) {
               </SidebarGroup>
 
               {user?.role === 'admin' && (
-                <SidebarGroup className="mt-2 pt-2 border-t border-gray-200">
-                  <SidebarGroupLabel className="text-[11px] font-bold text-gray-400 uppercase tracking-wider px-3">
+                <SidebarGroup className="mt-2 pt-2 border-t border-white/10">
+                  <SidebarGroupLabel className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider px-3">
                     Portal Mode
                   </SidebarGroupLabel>
                   <SidebarGroupContent>
                     <SidebarMenuItem>
-                      <SidebarMenuButton asChild className="rounded-xl text-gray-600 hover:bg-gray-100">
+                      <SidebarMenuButton asChild className="rounded-xl text-neutral-400 hover:bg-white/10">
                         <Link to={isAdminPage ? "/Dashboard" : "/AdminDashboard"} className="flex items-center gap-3 px-3 py-2">
                           <Shield className="w-4 h-4 text-amber-500" />
                           <span className="text-sm font-semibold">{isAdminPage ? 'Switch to Trader View' : 'Switch to Admin View'}</span>
@@ -364,23 +364,23 @@ export default function Layout({ children, currentPageName }) {
               )}
             </SidebarContent>
 
-            <SidebarFooter className="border-t border-gray-200 p-4 bg-white">
+            <SidebarFooter className="border-t border-white/10 p-4 bg-white">
               {user ? (
                 <div className="space-y-3">
                   <Link to="/Profile" className="flex items-center gap-3 group">
                     <img
                       src={user.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400'}
                       alt={user.full_name}
-                      className="w-10 h-10 rounded-xl object-cover border border-gray-200 group-hover:border-amber-400 transition-colors"
+                      className="w-10 h-10 rounded-xl object-cover border border-white/10 group-hover:border-amber-400 transition-colors"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-gray-900 text-sm truncate group-hover:text-amber-600 transition-colors">{user.full_name}</p>
-                      <p className="text-xs text-gray-500 truncate">{user.email}</p>
+                      <p className="font-bold text-white text-sm truncate group-hover:text-amber-600 transition-colors">{user.full_name}</p>
+                      <p className="text-xs text-neutral-500 truncate">{user.email}</p>
                     </div>
                   </Link>
                   <button
                     onClick={handleLogout}
-                    className="flex items-center gap-2 text-xs font-semibold text-gray-500 hover:text-red-500 transition-colors w-full px-2 py-1.5 rounded-lg hover:bg-gray-100"
+                    className="flex items-center gap-2 text-xs font-semibold text-neutral-500 hover:text-red-400 transition-colors w-full px-2 py-1.5 rounded-lg hover:bg-white/10"
                   >
                     <LogOut className="w-4 h-4" />
                     <span>Sign Out</span>
@@ -389,7 +389,7 @@ export default function Layout({ children, currentPageName }) {
               ) : (
                 <div className="flex flex-col gap-2">
                   <Link to="/Login">
-                    <Button size="sm" variant="outline" className="w-full border-gray-200 text-gray-700 hover:text-gray-900">
+                    <Button size="sm" variant="outline" className="w-full border-white/15 text-neutral-300 hover:text-white">
                       Sign In
                     </Button>
                   </Link>
@@ -403,11 +403,11 @@ export default function Layout({ children, currentPageName }) {
             </SidebarFooter>
           </Sidebar>
 
-          <main className="flex-1 flex flex-col overflow-hidden bg-gray-50">
-            <header className="bg-white/90 backdrop-blur-md border-b border-gray-200 px-6 py-4 sticky top-0 z-40">
+          <main className="flex-1 flex flex-col overflow-hidden bg-[#08090c]">
+            <header className="bg-black/60 backdrop-blur-xl border-b border-white/10 px-6 py-4 sticky top-0 z-40">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <SidebarTrigger className="text-gray-500 hover:text-gray-900 hover:bg-gray-100 p-2 rounded-lg" />
+                  <SidebarTrigger className="text-neutral-400 hover:text-white hover:bg-white/10 p-2 rounded-lg" />
 
                   <div className="flex items-center gap-2 md:hidden">
                     <img
@@ -415,10 +415,10 @@ export default function Layout({ children, currentPageName }) {
                       alt={BRAND_NAME}
                       className="w-7 h-7 object-contain"
                     />
-                    <span className="font-extrabold text-gray-900 text-lg">{BRAND_NAME}</span>
+                    <span className="font-extrabold text-white text-lg">{BRAND_NAME}</span>
                   </div>
 
-                  <h1 className="hidden md:block text-lg font-bold text-gray-900 capitalize">
+                  <h1 className="hidden md:block text-lg font-bold text-white capitalize">
                     {(() => {
                       const path = location.pathname.replace(/^\//, '');
                       if (!path) return 'Dashboard';
@@ -431,11 +431,11 @@ export default function Layout({ children, currentPageName }) {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <Link to="/CompareVehicles" className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition-colors" title="Compare Matrix">
+                  <Link to="/CompareVehicles" className="p-2 text-neutral-400 hover:text-white hover:bg-white/10 rounded-xl transition-colors" title="Compare Matrix">
                     <Scale className="w-5 h-5" />
                   </Link>
 
-                  <Link to="/Favorites" className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition-colors" title="Saved Garage">
+                  <Link to="/Favorites" className="p-2 text-neutral-400 hover:text-white hover:bg-white/10 rounded-xl transition-colors" title="Saved Garage">
                     <Heart className="w-5 h-5" />
                   </Link>
 
@@ -443,7 +443,7 @@ export default function Layout({ children, currentPageName }) {
 
                   {user ? (
                     <Link to="/Profile" title="My Profile">
-                      <div className="w-9 h-9 rounded-xl overflow-hidden border border-gray-200 hover:border-amber-400 transition-colors">
+                      <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 hover:border-amber-400 transition-colors">
                         <img
                           src={user.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400'}
                           alt={user.full_name}
