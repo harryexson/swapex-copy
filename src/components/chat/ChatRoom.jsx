@@ -180,12 +180,12 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
   };
 
   return (
-    <div className="flex flex-col h-full bg-white/[0.03] backdrop-blur-xl text-white rounded-3xl overflow-hidden border border-white/10">
+    <div className="flex flex-col h-full bg-[#1F1F1F] backdrop-blur-xl text-white rounded-3xl overflow-hidden border border-white/10">
 
       {/* Chat Room Header */}
-      <div className="p-4 bg-black/40 border-b border-white/10 flex items-center justify-between">
+      <div className="p-4 bg-[#070707]/70 border-b border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-black font-black text-sm shadow-md">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#26C090] to-[#1FA87C] flex items-center justify-center text-black font-black text-sm shadow-md">
             {otherUserEmail?.[0]?.toUpperCase() || 'U'}
           </div>
           <div>
@@ -201,11 +201,11 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
           {/* Share Vehicle Dialog */}
           <Dialog open={shareVehicleOpen} onOpenChange={setShareVehicleOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" variant="outline" className="border-white/10 text-xs text-neutral-300 hover:text-white hover:bg-white/[0.05] rounded-xl">
-                <Car className="w-3.5 h-3.5 mr-1 text-amber-400" /> Share Car
+              <Button size="sm" variant="outline" className="border-white/10 text-xs text-neutral-400 hover:text-white hover:bg-[#242424] rounded-xl">
+                <Car className="w-3.5 h-3.5 mr-1 text-[#26C090]" /> Share Car
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-[#0d0e12] border-white/10 text-white max-w-lg rounded-3xl p-6">
+            <DialogContent className="bg-[#0F0F0F] border-white/10 text-white max-w-lg rounded-3xl p-6">
               <DialogHeader>
                 <DialogTitle className="text-lg font-bold">Select Vehicle to Share</DialogTitle>
               </DialogHeader>
@@ -214,13 +214,13 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
                   <div
                     key={veh.id}
                     onClick={() => handleShareVehicle(veh)}
-                    className="p-3 bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 rounded-2xl cursor-pointer transition-all flex items-center justify-between group"
+                    className="p-3 bg-[#1F1F1F] hover:bg-[#242424] border border-white/10 rounded-2xl cursor-pointer transition-all flex items-center justify-between group"
                   >
                     <div>
-                      <p className="font-bold text-sm text-white group-hover:text-amber-400">{veh.year} {veh.make} {veh.model}</p>
+                      <p className="font-bold text-sm text-white group-hover:text-[#26C090]">{veh.year} {veh.make} {veh.model}</p>
                       <p className="text-xs text-neutral-500">${(veh.estimated_value || veh.asking_price).toLocaleString()} • {veh.mileage?.toLocaleString()} mi</p>
                     </div>
-                    <Button size="sm" className="bg-amber-400 text-black font-bold text-xs">Share</Button>
+                    <Button size="sm" className="bg-[#26C090] text-black font-bold text-xs">Share</Button>
                   </div>
                 ))}
               </div>
@@ -230,25 +230,25 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
           {/* Share Offer Dialog */}
           <Dialog open={shareOfferOpen} onOpenChange={setShareOfferOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" className="bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs rounded-xl shadow-md shadow-amber-500/20">
+              <Button size="sm" className="bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold text-xs rounded-xl shadow-md shadow-[#26C090]/20">
                 <Repeat className="w-3.5 h-3.5 mr-1" /> Propose Swap
               </Button>
             </DialogTrigger>
-            <DialogContent className="bg-[#0d0e12] border-white/10 text-white max-w-md rounded-3xl p-6">
+            <DialogContent className="bg-[#0F0F0F] border-white/10 text-white max-w-md rounded-3xl p-6">
               <DialogHeader>
                 <DialogTitle className="text-lg font-bold">Propose Swap in Chat</DialogTitle>
               </DialogHeader>
               <div className="space-y-4 pt-2">
                 <div>
-                  <label className="text-xs font-semibold text-neutral-300 block mb-1">Your Proposed Escrow Cash Parity ($)</label>
+                  <label className="text-xs font-semibold text-neutral-400 block mb-1">Your Proposed Escrow Cash Parity ($)</label>
                   <Input
                     type="number"
                     value={offerCash}
                     onChange={(e) => setOfferCash(e.target.value)}
-                    className="bg-white/[0.04] border-white/10 text-white"
+                    className="bg-[#1F1F1F] border-white/10 text-white"
                   />
                 </div>
-                <Button onClick={handleShareOffer} className="w-full bg-amber-400 hover:bg-amber-300 text-black font-bold py-5 rounded-xl">
+                <Button onClick={handleShareOffer} className="w-full bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold py-5 rounded-xl">
                   Post Proposal to Chat
                 </Button>
               </div>
@@ -272,18 +272,18 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
               >
                 <div className={`max-w-[80%] rounded-2xl p-3.5 shadow-md ${
                   isMe
-                    ? 'bg-amber-400 text-black font-medium'
-                    : 'bg-white/[0.05] border border-white/10 text-white'
+                    ? 'bg-[#26C090] text-black font-medium'
+                    : 'bg-[#242424] border border-white/10 text-white'
                 }`}>
 
                   {/* Vehicle Share Card in message */}
                   {msg.message_type === 'vehicle_share' && (
-                    <div className={`mb-2 p-2 rounded-xl border flex items-center gap-3 ${isMe ? 'bg-black/10 border-black/10' : 'bg-white/[0.05] border-white/10'}`}>
+                    <div className={`mb-2 p-2 rounded-xl border flex items-center gap-3 ${isMe ? 'bg-black/10 border-black/10' : 'bg-[#242424] border-white/10'}`}>
                       {msg.document_url && (
                         <img src={msg.document_url} alt="Vehicle" className="w-14 h-14 rounded-lg object-cover" />
                       )}
                       <div>
-                        <span className={`text-[10px] font-bold uppercase block ${isMe ? 'text-black/70' : 'text-amber-400'}`}>🚗 Shared Vehicle Listing</span>
+                        <span className={`text-[10px] font-bold uppercase block ${isMe ? 'text-black/70' : 'text-[#26C090]'}`}>🚗 Shared Vehicle Listing</span>
                         <p className={`font-bold text-xs ${isMe ? 'text-black' : 'text-white'}`}>{msg.document_name}</p>
                       </div>
                     </div>
@@ -291,8 +291,8 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
 
                   {/* Offer Share Card in message */}
                   {msg.message_type === 'offer_share' && (
-                    <div className={`mb-2 p-3 rounded-xl border ${isMe ? 'bg-black/10 border-black/10' : 'bg-white/[0.05] border-amber-400/30'}`}>
-                      <span className={`text-[10px] font-bold uppercase flex items-center gap-1 ${isMe ? 'text-black/70' : 'text-amber-400'}`}>
+                    <div className={`mb-2 p-3 rounded-xl border ${isMe ? 'bg-black/10 border-black/10' : 'bg-[#242424] border-[#26C090]/30'}`}>
+                      <span className={`text-[10px] font-bold uppercase flex items-center gap-1 ${isMe ? 'text-black/70' : 'text-[#26C090]'}`}>
                         <Repeat className="w-3 h-3" /> Official Swap Proposal
                       </span>
                       <p className={`text-xs mt-1 font-semibold ${isMe ? 'text-black' : 'text-white'}`}>{msg.content}</p>
@@ -307,8 +307,8 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
                   )}
 
                   {msg.message_type === 'document' && msg.document_url && (
-                    <div className={`mb-2 p-2 rounded-xl flex items-center gap-2 ${isMe ? 'bg-black/10' : 'bg-white/[0.05]'}`}>
-                      <FileText className={`w-4 h-4 ${isMe ? 'text-black/70' : 'text-amber-400'}`} />
+                    <div className={`mb-2 p-2 rounded-xl flex items-center gap-2 ${isMe ? 'bg-black/10' : 'bg-[#242424]'}`}>
+                      <FileText className={`w-4 h-4 ${isMe ? 'text-black/70' : 'text-[#26C090]'}`} />
                       <span className="text-xs underline truncate">{msg.document_name}</span>
                     </div>
                   )}
@@ -335,11 +335,11 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
             <motion.div
               initial={{ opacity: 0, y: 5 }}
               animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2 text-xs text-neutral-400 bg-white/[0.05] p-2.5 rounded-2xl w-fit border border-white/10"
+              className="flex items-center gap-2 text-xs text-neutral-400 bg-[#242424] p-2.5 rounded-2xl w-fit border border-white/10"
             >
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce" />
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce [animation-delay:0.2s]" />
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-bounce [animation-delay:0.4s]" />
+              <span className="w-2 h-2 rounded-full bg-[#26C090] animate-bounce" />
+              <span className="w-2 h-2 rounded-full bg-[#26C090] animate-bounce [animation-delay:0.2s]" />
+              <span className="w-2 h-2 rounded-full bg-[#26C090] animate-bounce [animation-delay:0.4s]" />
               <span className="ml-1 text-[11px] font-medium">{otherUserEmail?.split('@')[0]} is typing...</span>
             </motion.div>
           )}
@@ -348,13 +348,13 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
 
       {/* Selected Attachments Preview */}
       {selectedFiles.length > 0 && (
-        <div className="p-2.5 bg-black/40 border-t border-white/10 flex gap-2 flex-wrap">
+        <div className="p-2.5 bg-[#070707]/70 border-t border-white/10 flex gap-2 flex-wrap">
           {selectedFiles.map(f => (
-            <div key={f.id} className="relative p-1.5 bg-white/[0.05] rounded-xl border border-white/10 text-xs flex items-center gap-2 text-neutral-300">
+            <div key={f.id} className="relative p-1.5 bg-[#242424] rounded-xl border border-white/10 text-xs flex items-center gap-2 text-neutral-400">
               {f.preview ? (
                 <img src={f.preview} alt="preview" className="w-8 h-8 rounded-lg object-cover" />
               ) : (
-                <FileText className="w-4 h-4 text-amber-400" />
+                <FileText className="w-4 h-4 text-[#26C090]" />
               )}
               <span className="truncate max-w-[120px]">{f.file.name}</span>
               <button onClick={() => setSelectedFiles(selectedFiles.filter(item => item.id !== f.id))} className="text-neutral-500 hover:text-red-400">
@@ -366,7 +366,7 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
       )}
 
       {/* Input Composer */}
-      <div className="p-3 bg-black/40 border-t border-white/10 flex items-center gap-2">
+      <div className="p-3 bg-[#070707]/70 border-t border-white/10 flex items-center gap-2">
         <input
           ref={fileInputRef}
           type="file"
@@ -379,7 +379,7 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
           variant="ghost"
           size="icon"
           onClick={() => fileInputRef.current?.click()}
-          className="text-neutral-400 hover:text-white hover:bg-white/[0.05] rounded-xl"
+          className="text-neutral-400 hover:text-white hover:bg-[#242424] rounded-xl"
           title="Attach photo or inspection report"
         >
           <Paperclip className="w-4 h-4" />
@@ -395,13 +395,13 @@ export default function ChatRoom({ conversationId, currentUserEmail, otherUserEm
               handleSendMessage();
             }
           }}
-          className="bg-white/[0.04] border-white/10 text-white rounded-xl text-xs py-5"
+          className="bg-[#1F1F1F] border-white/10 text-white rounded-xl text-xs py-5"
         />
 
         <Button
           onClick={handleSendMessage}
           disabled={uploading || (!newMessage.trim() && selectedFiles.length === 0)}
-          className="bg-amber-400 hover:bg-amber-300 text-black font-bold rounded-xl px-4 py-5"
+          className="bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold rounded-xl px-4 py-5"
         >
           {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
         </Button>

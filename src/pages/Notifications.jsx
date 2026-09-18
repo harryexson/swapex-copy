@@ -79,14 +79,14 @@ export default function NotificationsPage() {
 
   const getIconForType = (type) => {
     switch (type) {
-      case "offer_update": return { icon: Repeat, color: "text-amber-400 bg-amber-500/10 border-amber-500/20" };
+      case "offer_update": return { icon: Repeat, color: "text-[#26C090] bg-[#26C090]/10 border-[#26C090]/20" };
       case "swap_request": return { icon: Car, color: "text-blue-400 bg-blue-500/10 border-blue-500/20" };
       case "vehicle_match": return { icon: Car, color: "text-purple-400 bg-purple-500/10 border-purple-500/20" };
       case "price_drop": return { icon: TrendingDown, color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20" };
       case "finance_update": return { icon: CreditCard, color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20" };
       case "escrow_update": return { icon: ShieldCheck, color: "text-teal-400 bg-teal-500/10 border-teal-500/20" };
-      case "chat_message": return { icon: MessageSquare, color: "text-amber-400 bg-amber-500/10 border-amber-500/20" };
-      default: return { icon: Info, color: "text-neutral-400 bg-white/[0.05] border-white/10" };
+      case "chat_message": return { icon: MessageSquare, color: "text-[#26C090] bg-[#26C090]/10 border-[#26C090]/20" };
+      default: return { icon: Info, color: "text-neutral-400 bg-[#242424] border-white/10" };
     }
   };
 
@@ -112,14 +112,14 @@ export default function NotificationsPage() {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="min-h-screen bg-[#08090c] text-white p-6 md:p-10">
+    <div className="min-h-screen bg-[#161616] text-white p-6 md:p-10">
       <div className="max-w-5xl mx-auto space-y-8">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center border border-amber-500/20">
+              <div className="w-10 h-10 bg-[#26C090]/10 text-[#26C090] rounded-xl flex items-center justify-center border border-[#26C090]/20">
                 <Bell className="w-5 h-5" />
               </div>
               <div>
@@ -132,7 +132,7 @@ export default function NotificationsPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Button variant="outline" size="sm" onClick={markAllAsRead} className="border-white/10 text-neutral-300 hover:text-white">
+            <Button variant="outline" size="sm" onClick={markAllAsRead} className="border-white/10 text-neutral-400 hover:text-white">
               <CheckCheck className="w-4 h-4 mr-1.5" /> Mark All as Read
             </Button>
           </div>
@@ -152,8 +152,8 @@ export default function NotificationsPage() {
                 onClick={() => setActiveFilter(cat.id)}
                 className={`rounded-xl text-xs font-semibold px-3 py-1.5 transition-all ${
                   activeFilter === cat.id
-                    ? 'bg-amber-500 text-slate-950 font-bold shadow-md'
-                    : 'bg-[#0b0c10] text-neutral-400 hover:text-white border border-white/10'
+                    ? 'bg-[#26C090] text-slate-950 font-bold shadow-md'
+                    : 'bg-[#070707] text-neutral-400 hover:text-white border border-white/10'
                 }`}
               >
                 {cat.label} ({count})
@@ -164,7 +164,7 @@ export default function NotificationsPage() {
 
         {/* Notifications List */}
         {filteredNotifications.length === 0 ? (
-          <Card className="bg-[#0b0c10]/80 border-white/10 text-center py-16">
+          <Card className="bg-[#070707]/80 border-white/10 text-center py-16">
             <CardContent className="space-y-3">
               <Bell className="w-12 h-12 text-slate-700 mx-auto" />
               <h3 className="text-lg font-bold text-white">No Notifications in this Category</h3>
@@ -181,8 +181,8 @@ export default function NotificationsPage() {
                   key={notif.id}
                   className={`border transition-all rounded-2xl ${
                     !notif.read 
-                      ? 'bg-gradient-to-r from-slate-900 via-slate-900 to-slate-900/70 border-amber-500/40 shadow-lg' 
-                      : 'bg-white/[0.03] border-white/10'
+                      ? 'bg-gradient-to-r from-slate-900 via-slate-900 to-slate-900/70 border-[#26C090]/40 shadow-lg' 
+                      : 'bg-[#1F1F1F] border-white/10'
                   }`}
                 >
                   <CardContent className="p-4 sm:p-5 flex items-start justify-between gap-4">
@@ -195,14 +195,14 @@ export default function NotificationsPage() {
                         <div className="flex items-center gap-2">
                           <h3 className="text-sm font-bold text-white">{notif.title}</h3>
                           {!notif.read && (
-                            <span className="w-2 h-2 rounded-full bg-amber-400" />
+                            <span className="w-2 h-2 rounded-full bg-[#26C090]" />
                           )}
                           <span className="text-[10px] text-neutral-500">
                             {new Date(notif.created_date).toLocaleDateString()} at {new Date(notif.created_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
                         
-                        <p className="text-xs text-neutral-300 leading-relaxed max-w-2xl">
+                        <p className="text-xs text-neutral-400 leading-relaxed max-w-2xl">
                           {notif.message}
                         </p>
                       </div>
@@ -211,7 +211,7 @@ export default function NotificationsPage() {
                     <div className="flex items-center gap-2 flex-shrink-0">
                       {notif.link && (
                         <Link to={notif.link} onClick={() => markSingleAsRead(notif.id)}>
-                          <Button size="sm" className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs">
+                          <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold text-xs">
                             View <ArrowRight className="w-3.5 h-3.5 ml-1" />
                           </Button>
                         </Link>

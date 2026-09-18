@@ -96,7 +96,7 @@ export default function VehicleHistoryReportModal({
             <div className="bg-slate-950 text-white rounded-[24px] p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="space-y-1 text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <Award className="w-5 h-5 text-amber-400" />
+                  <Award className="w-5 h-5 text-[#26C090]" />
                   <span className="text-sm font-bold uppercase tracking-wider text-slate-300">
                     Parity Safety & Title Score
                   </span>

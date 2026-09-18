@@ -123,7 +123,7 @@ export default function AllMyListingsPage() {
   const activeMarketplaceCount = marketplaceVehicles.filter(v => v.status === 'active').length;
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">My Listings</h1>
@@ -147,7 +147,7 @@ export default function AllMyListingsPage() {
           <Card className="border-none shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-lg font-medium">Marketplace Listings</CardTitle>
-              <Star className="w-5 h-5 text-amber-600" />
+              <Star className="w-5 h-5 text-[#1FA87C]" />
             </CardHeader>
             <CardContent>
               <div className="text-3xl font-bold text-white">{activeMarketplaceCount}</div>
@@ -190,14 +190,14 @@ export default function AllMyListingsPage() {
             </div>
 
             {!exchangeAccess?.canPerformAction && !showExchangeForm && (
-              <Alert className="mb-6 border-amber-400/20 bg-amber-400/10">
-                <AlertCircle className="w-4 h-4 text-amber-600" />
+              <Alert className="mb-6 border-[#26C090]/20 bg-[#26C090]/10">
+                <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
                 <AlertDescription className="flex items-center justify-between">
                   <span className="text-amber-800">
                     {exchangeAccess?.reason || "You've reached your vehicle limit for Exchange."}
                   </span>
                   <Link to={createPageUrl("Pricing")}>
-                    <Button size="sm" className="bg-amber-500 hover:bg-amber-600 ml-4">
+                    <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] ml-4">
                       Upgrade Plan
                       <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>
@@ -253,13 +253,13 @@ export default function AllMyListingsPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleEditExchange(vehicle)}
-                        className="bg-white/[0.04]"
+                        className="bg-[#1F1F1F]"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
                       </Button>
                       <Link to={`${createPageUrl("VehicleDetails")}?id=${vehicle.id}`}>
-                        <Button variant="outline" size="sm" className="bg-white/[0.04]">
+                        <Button variant="outline" size="sm" className="bg-[#1F1F1F]">
                           <Eye className="w-4 h-4 mr-1" />
                           View
                         </Button>
@@ -268,7 +268,7 @@ export default function AllMyListingsPage() {
                     <div className="absolute top-4 right-4">
                       <Badge className={
                         vehicle.status === 'active' ? 'bg-emerald-500' :
-                        vehicle.status === 'pending_verification' ? 'bg-amber-500' :
+                        vehicle.status === 'pending_verification' ? 'bg-[#26C090]' :
                         vehicle.status === 'swapped' ? 'bg-blue-500' :
                         'bg-slate-500'
                       }>
@@ -292,7 +292,7 @@ export default function AllMyListingsPage() {
                 <Button
                   onClick={() => setShowMarketplaceForm(true)}
                   disabled={!marketplaceAccess?.canPerformAction}
-                  className="bg-amber-600 hover:bg-amber-700"
+                  className="bg-[#26C090] hover:bg-[#1FA87C]"
                 >
                   <Plus className="w-4 h-4 mr-2" />
                   Add Marketplace Vehicle
@@ -301,14 +301,14 @@ export default function AllMyListingsPage() {
             </div>
 
             {!marketplaceAccess?.canPerformAction && !showMarketplaceForm && (
-              <Alert className="mb-6 border-amber-400/20 bg-amber-400/10">
-                <AlertCircle className="w-4 h-4 text-amber-600" />
+              <Alert className="mb-6 border-[#26C090]/20 bg-[#26C090]/10">
+                <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
                 <AlertDescription className="flex items-center justify-between">
                   <span className="text-amber-800">
                     {marketplaceAccess?.reason || "You've reached your vehicle limit for Marketplace."}
                   </span>
                   <Link to={createPageUrl("Pricing")}>
-                    <Button size="sm" className="bg-amber-500 hover:bg-amber-600 ml-4">
+                    <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] ml-4">
                       Upgrade Plan
                       <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>
@@ -348,7 +348,7 @@ export default function AllMyListingsPage() {
                   <Star className="w-16 h-16 text-slate-300 mx-auto mb-4" />
                   <h3 className="text-2xl font-bold text-white mb-3">No Marketplace Vehicles</h3>
                   <p className="text-neutral-400 mb-6">Start listing vehicles for sale</p>
-                  <Button onClick={() => setShowMarketplaceForm(true)} className="bg-amber-600 hover:bg-amber-700">
+                  <Button onClick={() => setShowMarketplaceForm(true)} className="bg-[#26C090] hover:bg-[#1FA87C]">
                     <Plus className="w-5 h-5 mr-2" />
                     List Your First Vehicle
                   </Button>
@@ -364,13 +364,13 @@ export default function AllMyListingsPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleEditMarketplace(vehicle)}
-                        className="bg-white/[0.04]"
+                        className="bg-[#1F1F1F]"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
                       </Button>
                       <Link to={`${createPageUrl("MarketplaceVehicleDetails")}?id=${vehicle.id}`}>
-                        <Button variant="outline" size="sm" className="bg-white/[0.04]">
+                        <Button variant="outline" size="sm" className="bg-[#1F1F1F]">
                           <Eye className="w-4 h-4 mr-1" />
                           View
                         </Button>
@@ -379,7 +379,7 @@ export default function AllMyListingsPage() {
                     <div className="absolute top-4 right-4">
                       <Badge className={
                         vehicle.status === 'active' ? 'bg-emerald-500' :
-                        vehicle.status === 'pending_verification' ? 'bg-amber-500' :
+                        vehicle.status === 'pending_verification' ? 'bg-[#26C090]' :
                         vehicle.status === 'sold' ? 'bg-blue-500' :
                         'bg-slate-500'
                       }>

@@ -38,13 +38,13 @@ export default function TermsOfServicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <Card className="border border-white/10 bg-white/[0.03] backdrop-blur-xl shadow-xl mb-8">
+          <Card className="border border-white/10 bg-[#1F1F1F] backdrop-blur-xl shadow-xl mb-8">
             <CardHeader className="bg-gradient-to-r from-slate-900 to-slate-800 text-white">
               <div className="flex items-center gap-4 mb-4">
                 <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-12 h-12 object-contain" />
@@ -64,10 +64,10 @@ export default function TermsOfServicePage() {
               {/* ID System */}
               <section>
                 <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
-                  <FileText className="w-6 h-6 text-amber-500" />
+                  <FileText className="w-6 h-6 text-[#26C090]" />
                   1. Unique Identification System
                 </h2>
-                <div className="space-y-3 text-neutral-300">
+                <div className="space-y-3 text-neutral-400">
                   <p><strong>1.1 Customer ID Assignment:</strong> Each user will be assigned unique customer identification numbers:</p>
                   <ul className="list-disc ml-6 space-y-2">
                     <li>Upon registration for the Vehicle Exchange platform, you will receive a unique <strong>Exchange Customer ID</strong> (format: EX-XXXXXXXX)</li>
@@ -98,7 +98,7 @@ export default function TermsOfServicePage() {
                     Violation of these requirements will result in immediate account suspension and possible legal action.
                   </AlertDescription>
                 </Alert>
-                <div className="space-y-3 text-neutral-300">
+                <div className="space-y-3 text-neutral-400">
                   <p><strong>2.1 You CANNOT and SHALL NOT:</strong></p>
                   <ul className="list-disc ml-6 space-y-2">
                     <li>List any vehicle on behalf of another person or entity</li>
@@ -144,7 +144,7 @@ export default function TermsOfServicePage() {
                     <strong>CRITICAL:</strong> By using this platform, you expressly acknowledge and agree to the following terms. This section is legally binding.
                   </AlertDescription>
                 </Alert>
-                <div className="space-y-4 text-neutral-300">
+                <div className="space-y-4 text-neutral-400">
                   <p><strong>3.1 Platform Owner Non-Liability:</strong></p>
                   <p>The owners, operators, employees, managers, investors, developers, third-party partners, vendors, marketers, endorsers, recommenders, verifiers, reviewers, associates, and any affiliated parties (collectively "Platform Parties") of SWAPEX are <strong>NOT LIABLE</strong> for:</p>
                   <ul className="list-disc ml-6 space-y-2">
@@ -226,7 +226,7 @@ export default function TermsOfServicePage() {
                 <h2 className="text-2xl font-bold text-white mb-4">
                   4. Additional Platform Rules & Regulations
                 </h2>
-                <div className="space-y-3 text-neutral-300">
+                <div className="space-y-3 text-neutral-400">
                   <p><strong>4.1 Code of Conduct:</strong></p>
                   <ul className="list-disc ml-6 space-y-2">
                     <li>You must conduct all interactions professionally and respectfully</li>
@@ -282,12 +282,12 @@ export default function TermsOfServicePage() {
 
               {/* Acknowledgment */}
               <section>
-                <Card className="border-2 border-amber-500 bg-amber-50">
+                <Card className="border-2 border-[#26C090] bg-[#26C090]/10">
                   <CardContent className="pt-6">
                     <h3 className="text-xl font-bold text-white mb-4">
                       Acknowledgment & Agreement
                     </h3>
-                    <div className="space-y-3 text-neutral-300 mb-6">
+                    <div className="space-y-3 text-neutral-400 mb-6">
                       <p>By checking the box below and clicking "I Accept", you acknowledge that:</p>
                       <ul className="list-disc ml-6 space-y-1">
                         <li>You have read, understood, and agree to all terms and conditions</li>
@@ -314,7 +314,7 @@ export default function TermsOfServicePage() {
                     <Button
                       onClick={handleAccept}
                       disabled={!accepted || loading}
-                      className="w-full bg-amber-500 hover:bg-amber-600 text-white py-6 text-lg"
+                      className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-black py-6 text-lg"
                     >
                       {loading ? 'Processing...' : (
                         <>

@@ -84,7 +84,7 @@ export default function ResetPasswordPage() {
                 </div>
               </div>
 
-              <Button type="submit" disabled={loading} className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+              <Button type="submit" disabled={loading} className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
                 {loading ? "Updating..." : "Save Password & Login"}
               </Button>
 

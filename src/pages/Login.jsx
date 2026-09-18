@@ -51,7 +51,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 selection:bg-amber-500 selection:text-white">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 selection:bg-[#26C090] selection:text-black">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -64,7 +64,7 @@ export default function LoginPage() {
             <img
               src={SWAPEX_LOGO_URL}
               alt={BRAND_NAME}
-              className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 p-2 group-hover:border-amber-500 transition-colors"
+              className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 p-2 group-hover:border-[#26C090] transition-colors"
             />
             <span className="text-2xl font-black text-white tracking-wide">{BRAND_NAME}</span>
           </Link>
@@ -76,7 +76,7 @@ export default function LoginPage() {
         {import.meta.env.DEV && (
           <div className="mb-6 bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
             <div className="flex items-center gap-2 mb-2.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Sparkles className="w-3.5 h-3.5 text-[#26C090]" />
               <span className="text-xs font-bold text-white uppercase tracking-wider">Quick Demo 1-Click Login (Dev Only)</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -85,10 +85,10 @@ export default function LoginPage() {
                   key={u.id}
                   type="button"
                   onClick={() => handleDemoLogin(u)}
-                  className="text-left p-2.5 bg-slate-950/80 hover:bg-amber-500/10 border border-slate-800 hover:border-amber-500/40 rounded-xl transition-all"
+                  className="text-left p-2.5 bg-slate-950/80 hover:bg-[#26C090]/10 border border-slate-800 hover:border-[#26C090]/40 rounded-xl transition-all"
                 >
                   <p className="text-xs font-bold text-white truncate">{u.full_name}</p>
-                  <p className="text-[10px] text-amber-400 font-medium truncate">{u.membership_plan}</p>
+                  <p className="text-[10px] text-[#26C090] font-medium truncate">{u.membership_plan}</p>
                 </button>
               ))}
             </div>
@@ -148,12 +148,12 @@ export default function LoginPage() {
                   <Checkbox 
                     checked={rememberMe} 
                     onCheckedChange={setRememberMe}
-                    className="border-slate-700 data-[state=checked]:bg-amber-500 data-[state=checked]:text-slate-950" 
+                    className="border-slate-700 data-[state=checked]:bg-[#26C090] data-[state=checked]:text-slate-950" 
                   />
                   <span>Remember Me</span>
                 </label>
 
-                <Link to="/ForgotPassword" className="text-amber-400 hover:underline font-semibold">
+                <Link to="/ForgotPassword" className="text-[#26C090] hover:underline font-semibold">
                   Forgot Password?
                 </Link>
               </div>
@@ -161,7 +161,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-6 rounded-xl text-base shadow-lg shadow-amber-500/20"
+                className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-6 rounded-xl text-base shadow-lg shadow-[#26C090]/20"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Sign In to SwapeX"}
               </Button>
@@ -170,7 +170,7 @@ export default function LoginPage() {
             <div className="mt-6 pt-6 border-t border-slate-800 text-center">
               <p className="text-xs text-slate-400">
                 New to SwapeX?{" "}
-                <Link to="/FreeTrial" className="text-amber-400 hover:underline font-bold">
+                <Link to="/FreeTrial" className="text-[#26C090] hover:underline font-bold">
                   Start 14-Day Free Trial
                 </Link>
               </p>

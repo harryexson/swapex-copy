@@ -219,7 +219,7 @@ export default function InspectionReportForm({ vehicle, vehiclePlatform, onCompl
       
       <label
         htmlFor={`photo-upload-${section}`}
-        className="flex items-center justify-center gap-2 p-4 border-2 border-dashed border-slate-300 rounded-lg hover:border-amber-500 cursor-pointer transition-colors"
+        className="flex items-center justify-center gap-2 p-4 border-2 border-dashed border-slate-300 rounded-lg hover:border-[#26C090] cursor-pointer transition-colors"
       >
         <Camera className="w-5 h-5 text-slate-400" />
         <span className="text-sm text-slate-600">
@@ -1066,7 +1066,7 @@ export default function InspectionReportForm({ vehicle, vehiclePlatform, onCompl
                 <Button variant="outline" onClick={onCancel} className="flex-1">
                   Cancel
                 </Button>
-                <Button onClick={handleSubmit} className="flex-1 bg-amber-500 hover:bg-amber-600">
+                <Button onClick={handleSubmit} className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]">
                   Submit Inspection Report
                 </Button>
               </div>

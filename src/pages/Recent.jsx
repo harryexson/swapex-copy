@@ -79,14 +79,14 @@ export default function RecentPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] text-white p-6 md:p-10">
+    <div className="min-h-screen bg-[#161616] text-white p-6 md:p-10">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center border border-amber-500/20">
+              <div className="w-10 h-10 bg-[#26C090]/10 text-[#26C090] rounded-xl flex items-center justify-center border border-[#26C090]/20">
                 <History className="w-5 h-5" />
               </div>
               <h1 className="text-3xl font-extrabold text-white">Recent Activity & Audit</h1>
@@ -94,24 +94,24 @@ export default function RecentPage() {
             <p className="text-neutral-400 text-sm mt-1">Review your browsing journey, comparison histories, contacted traders, and search queries.</p>
           </div>
 
-          <Button variant="outline" onClick={clearAllHistory} className="border-white/10 text-neutral-400 hover:text-red-400 hover:bg-[#0b0c10]">
+          <Button variant="outline" onClick={clearAllHistory} className="border-white/10 text-neutral-400 hover:text-red-400 hover:bg-[#070707]">
             <Trash2 className="w-4 h-4 mr-2" /> Clear All History
           </Button>
         </div>
 
         {/* Tabs */}
         <Tabs defaultValue="viewed" className="space-y-6">
-          <TabsList className="bg-[#0b0c10] border border-white/10 p-1 rounded-xl">
-            <TabsTrigger value="viewed" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+          <TabsList className="bg-[#070707] border border-white/10 p-1 rounded-xl">
+            <TabsTrigger value="viewed" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               <Eye className="w-4 h-4 mr-2" /> Recently Viewed ({recentlyViewed.length})
             </TabsTrigger>
-            <TabsTrigger value="compared" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+            <TabsTrigger value="compared" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               <GitCompare className="w-4 h-4 mr-2" /> Recently Compared ({recentlyCompared.length})
             </TabsTrigger>
-            <TabsTrigger value="contacted" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+            <TabsTrigger value="contacted" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               <MessageSquare className="w-4 h-4 mr-2" /> Recently Contacted ({recentlyContacted.length})
             </TabsTrigger>
-            <TabsTrigger value="searches" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+            <TabsTrigger value="searches" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               <Search className="w-4 h-4 mr-2" /> Recent Searches ({recentSearches.length})
             </TabsTrigger>
           </TabsList>
@@ -123,10 +123,10 @@ export default function RecentPage() {
                 const photo = vehicle.photos?.exterior_front?.[0] || 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800';
                 const isSwap = Boolean(vehicle.target_make || vehicle.swap_type);
                 return (
-                  <Card key={vehicle.id} className="bg-black/60 backdrop-blur-xl border-white/10 hover:border-white/10 text-white rounded-2xl overflow-hidden shadow-xl">
+                  <Card key={vehicle.id} className="bg-[#070707]/85 backdrop-blur-xl border-white/10 hover:border-white/10 text-white rounded-2xl overflow-hidden shadow-xl">
                     <div className="relative h-44">
                       <img src={photo} alt={vehicle.model} className="w-full h-full object-cover" />
-                      <Badge className="absolute top-3 left-3 bg-[#08090c]/80 text-white text-[10px] border-none">
+                      <Badge className="absolute top-3 left-3 bg-[#161616]/80 text-white text-[10px] border-none">
                         Viewed {vehicle.viewed_at}
                       </Badge>
                     </div>
@@ -136,11 +136,11 @@ export default function RecentPage() {
                         <p className="text-xs text-neutral-400">{vehicle.trim || vehicle.body_type}</p>
                       </div>
                       <div className="flex justify-between items-center border-t border-white/10 pt-3">
-                        <span className="text-base font-extrabold text-amber-400">
+                        <span className="text-base font-extrabold text-[#26C090]">
                           ${(vehicle.estimated_value || vehicle.asking_price || 0).toLocaleString()}
                         </span>
                         <Link to={isSwap ? `/VehicleDetails?id=${vehicle.id}` : `/MarketplaceVehicleDetails?id=${vehicle.id}`}>
-                          <Button size="sm" className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs">
+                          <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold text-xs">
                             View Details <ArrowRight className="w-3 h-3 ml-1" />
                           </Button>
                         </Link>
@@ -156,7 +156,7 @@ export default function RecentPage() {
           <TabsContent value="compared">
             <div className="space-y-4">
               {recentlyCompared.map((cmp) => (
-                <Card key={cmp.id} className="bg-black/60 backdrop-blur-xl border-white/10 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <Card key={cmp.id} className="bg-[#070707]/85 backdrop-blur-xl border-white/10 p-6 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <GitCompare className="w-4 h-4 text-blue-400" />
@@ -165,7 +165,7 @@ export default function RecentPage() {
                     <p className="text-xs text-neutral-400">Comparison generated {cmp.date}</p>
                     <div className="flex gap-2 mt-3">
                       {cmp.vehicles.map((v) => (
-                        <Badge key={v.id} className="bg-[#08090c] border-white/10 text-neutral-300 text-xs">
+                        <Badge key={v.id} className="bg-[#161616] border-white/10 text-neutral-400 text-xs">
                           {v.year} {v.make} {v.model} (${(v.estimated_value || v.asking_price).toLocaleString()})
                         </Badge>
                       ))}
@@ -173,7 +173,7 @@ export default function RecentPage() {
                   </div>
 
                   <Link to="/CompareVehicles">
-                    <Button size="sm" className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs">
+                    <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold text-xs">
                       Re-open Comparison Matrix <ExternalLink className="w-3 h-3 ml-1" />
                     </Button>
                   </Link>
@@ -186,7 +186,7 @@ export default function RecentPage() {
           <TabsContent value="contacted">
             <div className="space-y-4">
               {recentlyContacted.map((item, idx) => (
-                <Card key={idx} className="bg-black/60 backdrop-blur-xl border-white/10 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <Card key={idx} className="bg-[#070707]/85 backdrop-blur-xl border-white/10 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-4">
                     <img src={item.user.avatar_url} alt={item.user.full_name} className="w-12 h-12 rounded-2xl object-cover border border-white/10" />
                     <div>
@@ -197,7 +197,7 @@ export default function RecentPage() {
                   </div>
 
                   <Link to="/Messages">
-                    <Button size="sm" className="bg-white/[0.05] hover:bg-white/[0.08] text-white font-semibold text-xs">
+                    <Button size="sm" className="bg-[#242424] hover:bg-[#2E2E2E] text-white font-semibold text-xs">
                       <MessageSquare className="w-3.5 h-3.5 mr-1" /> Open Chat
                     </Button>
                   </Link>
@@ -208,17 +208,17 @@ export default function RecentPage() {
 
           {/* TAB 4: RECENT SEARCHES */}
           <TabsContent value="searches">
-            <Card className="bg-black/60 backdrop-blur-xl border-white/10 p-6 rounded-2xl">
+            <Card className="bg-[#070707]/85 backdrop-blur-xl border-white/10 p-6 rounded-2xl">
               <div className="space-y-3">
                 {recentSearches.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-3 bg-[#08090c] rounded-xl border border-white/10">
+                  <div key={idx} className="flex items-center justify-between p-3 bg-[#161616] rounded-xl border border-white/10">
                     <div className="flex items-center gap-3">
-                      <Search className="w-4 h-4 text-amber-500" />
+                      <Search className="w-4 h-4 text-[#26C090]" />
                       <span className="text-sm font-semibold text-white">{item.query}</span>
                       <span className="text-[10px] text-neutral-500">Searched {item.time}</span>
                     </div>
                     <Link to={`/Browse?q=${encodeURIComponent(item.query)}`}>
-                      <Button size="sm" variant="ghost" className="text-amber-400 hover:text-amber-300 text-xs">
+                      <Button size="sm" variant="ghost" className="text-[#26C090] hover:text-[#34D6A0] text-xs">
                         Search Again →
                       </Button>
                     </Link>

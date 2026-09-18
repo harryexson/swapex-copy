@@ -42,8 +42,8 @@ export default function TransactionHistory({
               </div>
             </div>
             {transaction.rating_received && (
-              <div className="flex items-center gap-1 text-amber-500">
-                <Star className="w-4 h-4 fill-amber-500" />
+              <div className="flex items-center gap-1 text-[#26C090]">
+                <Star className="w-4 h-4 fill-[#26C090]" />
                 <span className="font-bold">{transaction.rating_received.toFixed(1)}</span>
               </div>
             )}

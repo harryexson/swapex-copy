@@ -66,7 +66,7 @@ ${approved ? 'You will receive your refund within 5-7 business days.' : ''}`,
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Refund Requests</h1>
@@ -102,8 +102,8 @@ ${approved ? 'You will receive your refund within 5-7 business days.' : ''}`,
                           <p className="font-medium text-white capitalize">{refund.platform}</p>
                         </div>
                       </div>
-                      <div className="bg-[#08090c] rounded-lg p-3">
-                        <p className="text-sm font-medium text-neutral-300 mb-1">Reason:</p>
+                      <div className="bg-[#161616] rounded-lg p-3">
+                        <p className="text-sm font-medium text-neutral-400 mb-1">Reason:</p>
                         <p className="text-neutral-400">{refund.reason}</p>
                       </div>
                     </div>
@@ -135,7 +135,7 @@ ${approved ? 'You will receive your refund within 5-7 business days.' : ''}`,
                 <DialogTitle>Process Refund</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
-                <div className="bg-[#08090c] rounded-lg p-4">
+                <div className="bg-[#161616] rounded-lg p-4">
                   <p className="font-medium text-white">Amount: ${selectedRefund.amount}</p>
                   <p className="text-neutral-400">User: {selectedRefund.user_email}</p>
                 </div>

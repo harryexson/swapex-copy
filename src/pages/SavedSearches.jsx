@@ -128,14 +128,14 @@ export default function SavedSearchesPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#08090c] p-8">
+      <div className="min-h-screen bg-[#161616] p-8">
         <Skeleton className="h-96 max-w-4xl mx-auto" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>

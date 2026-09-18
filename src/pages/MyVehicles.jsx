@@ -83,7 +83,7 @@ export default function MyVehiclesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div>
@@ -100,7 +100,7 @@ export default function MyVehiclesPage() {
             <Button
               onClick={() => setShowForm(true)}
               disabled={!canListMore}
-              className="bg-amber-400 hover:bg-amber-300 text-black rounded-xl px-6 py-6 disabled:opacity-50"
+              className="bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-xl px-6 py-6 disabled:opacity-50"
             >
               <Plus className="w-5 h-5 mr-2" />
               List New Vehicle
@@ -111,14 +111,14 @@ export default function MyVehiclesPage() {
 
         {/* Subscription limit warning */}
         {!canListMore && accessInfo && !showForm && (
-          <Alert className="mb-6 border-amber-400/20 bg-amber-400/10">
-            <AlertCircle className="w-4 h-4 text-amber-600" />
+          <Alert className="mb-6 border-[#26C090]/20 bg-[#26C090]/10">
+            <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
             <AlertDescription className="flex items-center justify-between">
               <span className="text-amber-800">
                 {accessInfo.reason || `You've reached your vehicle limit. Upgrade to list more vehicles.`}
               </span>
               <Link to={createPageUrl("Pricing")}>
-                <Button size="sm" className="bg-amber-500 hover:bg-amber-600 ml-4">
+                <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] ml-4">
                   Upgrade Plan
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
@@ -161,7 +161,7 @@ export default function MyVehiclesPage() {
               </p>
               <Button
                 onClick={() => setShowForm(true)}
-                className="bg-amber-500 hover:bg-amber-600"
+                className="bg-[#26C090] hover:bg-[#1FA87C]"
               >
                 <Plus className="w-5 h-5 mr-2" />
                 List Your First Vehicle
@@ -177,7 +177,7 @@ export default function MyVehiclesPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => handleEdit(vehicle)}
-                  className="absolute top-4 left-4 bg-white/[0.04]"
+                  className="absolute top-4 left-4 bg-[#1F1F1F]"
                 >
                   Edit
                 </Button>

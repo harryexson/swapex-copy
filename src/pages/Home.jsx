@@ -141,21 +141,21 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#08090c] text-white selection:bg-amber-400 selection:text-black">
+    <div className="min-h-screen bg-[#161616] text-white selection:bg-[#26C090] selection:text-black">
       {/* Navigation Header */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-black/60 backdrop-blur-xl border-b border-white/10 py-3 shadow-2xl'
+          ? 'bg-[#070707]/85 backdrop-blur-xl border-b border-white/10 py-3 shadow-2xl'
           : 'bg-transparent py-5'
       }`}>
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
-            <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 p-1.5 group-hover:border-amber-400/60 transition-colors" />
+            <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 p-1.5 group-hover:border-[#26C090]/60 transition-colors" />
             <span className="text-2xl font-black text-white tracking-wide">{BRAND_NAME}</span>
           </Link>
 
           {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-1 bg-white/[0.04] border border-white/10 p-1.5 rounded-full backdrop-blur-md">
+          <div className="hidden lg:flex items-center gap-1 bg-[#1F1F1F] border border-white/10 p-1.5 rounded-full backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.url;
               return (
@@ -164,8 +164,8 @@ export default function HomePage() {
                   to={link.url}
                   className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
                     isActive
-                      ? 'bg-amber-400 text-black shadow-md shadow-amber-500/30'
-                      : 'text-neutral-300 hover:text-white hover:bg-white/10'
+                      ? 'bg-[#26C090] text-black shadow-md shadow-[#26C090]/30'
+                      : 'text-neutral-400 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   {link.title}
@@ -178,19 +178,19 @@ export default function HomePage() {
           <div className="hidden md:flex items-center gap-3">
             {user ? (
               <Link to="/Dashboard">
-                <Button className="bg-amber-400 hover:bg-amber-300 text-black font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/25">
+                <Button className="bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-[#26C090]/25">
                   Enter Dashboard <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </Link>
             ) : (
               <>
                 <Link to="/Login">
-                  <Button variant="ghost" className="text-neutral-300 hover:text-white hover:bg-white/10 text-xs font-semibold px-4">
+                  <Button variant="ghost" className="text-neutral-400 hover:text-white hover:bg-white/10 text-xs font-semibold px-4">
                     Sign In
                   </Button>
                 </Link>
                 <Link to="/FreeTrial">
-                  <Button className="bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/25">
+                  <Button className="bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold text-xs px-5 py-2.5 rounded-xl shadow-lg shadow-[#26C090]/25">
                     Start Free Trial
                   </Button>
                 </Link>
@@ -201,7 +201,7 @@ export default function HomePage() {
           {/* Mobile Menu Trigger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-neutral-300 hover:text-white"
+            className="lg:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-neutral-400 hover:text-white"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -221,17 +221,17 @@ export default function HomePage() {
                   key={link.title}
                   to={link.url}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 text-sm font-semibold text-neutral-300 hover:text-amber-400"
+                  className="block py-2 text-sm font-semibold text-neutral-400 hover:text-[#26C090]"
                 >
                   {link.title}
                 </Link>
               ))}
               <div className="pt-4 border-t border-white/10 flex flex-col gap-2">
                 <Link to="/Login" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="outline" className="w-full border-white/15 bg-transparent text-white hover:bg-white/10">Sign In</Button>
+                  <Button variant="outline" className="w-full border-white/10 bg-transparent text-white hover:bg-white/10">Sign In</Button>
                 </Link>
                 <Link to="/FreeTrial" onClick={() => setMobileMenuOpen(false)}>
-                  <Button className="w-full bg-amber-400 text-black font-bold">Start 14-Day Free Trial</Button>
+                  <Button className="w-full bg-[#26C090] text-black font-bold">Start 14-Day Free Trial</Button>
                 </Link>
               </div>
             </motion.div>
@@ -242,8 +242,8 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative pt-36 pb-28 px-6 overflow-hidden">
         {/* Cinematic glow backdrop */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(251,191,36,0.15),transparent)]" />
-        <div className="absolute top-1/3 -left-40 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[160px] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(38,192,144,0.15),transparent)]" />
+        <div className="absolute top-1/3 -left-40 w-[500px] h-[500px] bg-[#26C090]/10 rounded-full blur-[160px] pointer-events-none" />
         <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-[160px] pointer-events-none" />
         <div
           className="absolute inset-0 opacity-[0.03] pointer-events-none"
@@ -265,7 +265,7 @@ export default function HomePage() {
               {TRUST_AVATARS.map((src, i) => (
                 <Avatar key={i} className="w-8 h-8 border-2 border-[#08090c] ring-1 ring-white/15">
                   <AvatarImage src={src} alt="Verified trader" />
-                  <AvatarFallback className="bg-neutral-800 text-neutral-300 text-[10px]">SX</AvatarFallback>
+                  <AvatarFallback className="bg-neutral-800 text-neutral-400 text-[10px]">SX</AvatarFallback>
                 </Avatar>
               ))}
             </div>
@@ -274,7 +274,7 @@ export default function HomePage() {
             </p>
             <div className="hidden sm:flex items-center gap-1 ml-2">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <Star key={i} className="w-3.5 h-3.5 fill-[#26C090] text-[#26C090]" />
               ))}
               <span className="text-xs text-neutral-400 ml-1">4.95</span>
             </div>
@@ -288,14 +288,14 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-7 space-y-6"
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-400/10 border border-amber-400/25 rounded-full text-amber-300 text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#26C090]/10 border border-[#26C090]/25 rounded-full text-[#34D6A0] text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
                 <Sparkles className="w-3.5 h-3.5" />
                 The Premier Vehicle Swap & Marketplace Network
               </div>
 
               <h1 className="text-5xl sm:text-7xl font-black text-white leading-[1.05] tracking-tight">
                 Trade, Swap & Sell Vehicles{" "}
-                <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#34D6A0] via-[#26C090] to-[#1FA87C] bg-clip-text text-transparent">
                   Without Dealership Tax
                 </span>
               </h1>
@@ -306,15 +306,15 @@ export default function HomePage() {
 
               <div className="flex flex-col sm:flex-row gap-4 pt-2">
                 <Link to="/Browse">
-                  <Button size="lg" className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-black font-extrabold px-8 py-6 rounded-2xl shadow-2xl shadow-amber-500/30 text-base">
+                  <Button size="lg" className="w-full sm:w-auto bg-[#26C090] hover:bg-[#34D6A0] text-black font-extrabold px-8 py-6 rounded-2xl shadow-2xl shadow-[#26C090]/30 text-base">
                     <Repeat className="w-5 h-5 mr-2" />
                     Browse Exchange Swaps
                   </Button>
                 </Link>
 
                 <Link to="/MarketplaceBrowse">
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold px-8 py-6 rounded-2xl text-base backdrop-blur-sm">
-                    <Star className="w-5 h-5 mr-2 text-amber-400" />
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/10 bg-white/5 hover:bg-white/10 text-white font-bold px-8 py-6 rounded-2xl text-base backdrop-blur-sm">
+                    <Star className="w-5 h-5 mr-2 text-[#26C090]" />
                     Explore Marketplace
                   </Button>
                 </Link>
@@ -344,7 +344,7 @@ export default function HomePage() {
               className="lg:col-span-5 relative h-[460px] hidden sm:block"
             >
               {/* Background marketplace card */}
-              <div className="absolute top-4 right-0 w-[78%] p-3 bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl rotate-[4deg]">
+              <div className="absolute top-4 right-0 w-[78%] p-3 bg-[#1F1F1F] backdrop-blur-xl border border-white/10 rounded-3xl shadow-2xl rotate-[4deg]">
                 <img
                   src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&auto=format&fit=crop&q=80"
                   alt="Marketplace listing"
@@ -353,7 +353,7 @@ export default function HomePage() {
                 <div className="mt-3 px-1">
                   <div className="flex items-center justify-between">
                     <h4 className="font-bold text-white text-sm">2023 Ford F-150 Raptor</h4>
-                    <span className="text-amber-400 font-black text-sm">$68,900</span>
+                    <span className="text-[#26C090] font-black text-sm">$68,900</span>
                   </div>
                   <div className="flex items-center gap-3 mt-1 text-[10px] text-neutral-400">
                     <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> Austin, TX</span>
@@ -363,14 +363,14 @@ export default function HomePage() {
               </div>
 
               {/* Foreground swap match card — glossy glass */}
-              <div className="absolute bottom-0 left-0 w-[85%] p-3 bg-gradient-to-br from-white/[0.08] via-white/[0.04] to-transparent backdrop-blur-2xl border border-white/15 rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] -rotate-[3deg]">
+              <div className="absolute bottom-0 left-0 w-[85%] p-3 bg-gradient-to-br from-white/[0.08] via-white/[0.04] to-transparent backdrop-blur-2xl border border-white/10 rounded-3xl shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] -rotate-[3deg]">
                 <img
                   src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=900&auto=format&fit=crop&q=80"
                   alt="Porsche 911 Turbo S"
                   className="rounded-2xl w-full h-[220px] object-cover"
                 />
                 <div className="absolute top-6 left-6 flex gap-2">
-                  <Badge className="bg-black/70 backdrop-blur-md text-amber-300 font-bold border border-amber-400/30">
+                  <Badge className="bg-black/70 backdrop-blur-md text-[#34D6A0] font-bold border border-[#26C090]/30">
                     🔄 Live Swap Match
                   </Badge>
                   <Badge className="bg-emerald-500 text-white font-bold border-none">
@@ -378,14 +378,14 @@ export default function HomePage() {
                   </Badge>
                 </div>
 
-                <div className="p-4 bg-black/60 backdrop-blur-xl border border-white/10 rounded-2xl mt-3 flex items-center justify-between">
+                <div className="p-4 bg-[#070707]/85 backdrop-blur-xl border border-white/10 rounded-2xl mt-3 flex items-center justify-between">
                   <div>
                     <h3 className="font-extrabold text-white text-base">2025 Porsche 911 Turbo S</h3>
                     <p className="text-xs text-neutral-400">Targeting: Ferrari F8 / McLaren 720S</p>
                   </div>
                   <div className="text-right">
                     <span className="text-[10px] text-neutral-500 font-bold uppercase block">Est. Parity</span>
-                    <span className="text-lg font-black text-amber-400">$195,000</span>
+                    <span className="text-lg font-black text-[#26C090]">$195,000</span>
                   </div>
                 </div>
               </div>
@@ -421,15 +421,15 @@ export default function HomePage() {
       {/* Dual Platform Concept */}
       <section className="py-24 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <Badge className="bg-amber-400/10 text-amber-300 border-amber-400/25 mb-3">Two Platforms In One</Badge>
+          <Badge className="bg-[#26C090]/10 text-[#34D6A0] border-[#26C090]/25 mb-3">Two Platforms In One</Badge>
           <h2 className="text-3xl sm:text-4xl font-black text-white">Engineered for Both Swaps and Direct Sales</h2>
           <p className="text-neutral-500 text-sm mt-2">Whether you want to trade your car with cash difference or sell outright at top dollar.</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Exchange Card */}
-          <Card className="bg-white/[0.03] backdrop-blur-xl border-white/10 p-8 rounded-3xl relative overflow-hidden group hover:border-amber-400/40 hover:bg-white/[0.05] transition-all">
-            <div className="w-14 h-14 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6 border border-amber-400/25">
+          <Card className="bg-[#1F1F1F] backdrop-blur-xl border-white/10 p-8 rounded-3xl relative overflow-hidden group hover:border-[#26C090]/40 hover:bg-[#242424] transition-all">
+            <div className="w-14 h-14 bg-[#26C090]/10 text-[#26C090] rounded-2xl flex items-center justify-center mb-6 border border-[#26C090]/25">
               <Repeat className="w-7 h-7" />
             </div>
             <h3 className="text-2xl font-bold text-white mb-3">Vehicle Exchange Marketplace</h3>
@@ -437,15 +437,15 @@ export default function HomePage() {
               Trade your vehicle directly for another with automated parity calculations. Pay or receive the cash difference through our secure escrow without taking on new vehicle loans.
             </p>
             <Link to="/Browse">
-              <Button className="bg-amber-400 hover:bg-amber-300 text-black font-bold rounded-xl text-xs">
+              <Button className="bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold rounded-xl text-xs">
                 Explore Exchange Cars <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
             </Link>
           </Card>
 
           {/* Marketplace Card */}
-          <Card className="bg-white/[0.03] backdrop-blur-xl border-white/10 p-8 rounded-3xl relative overflow-hidden group hover:border-amber-400/40 hover:bg-white/[0.05] transition-all">
-            <div className="w-14 h-14 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6 border border-amber-400/25">
+          <Card className="bg-[#1F1F1F] backdrop-blur-xl border-white/10 p-8 rounded-3xl relative overflow-hidden group hover:border-[#26C090]/40 hover:bg-[#242424] transition-all">
+            <div className="w-14 h-14 bg-[#26C090]/10 text-[#26C090] rounded-2xl flex items-center justify-center mb-6 border border-[#26C090]/25">
               <Star className="w-7 h-7" />
             </div>
             <h3 className="text-2xl font-bold text-white mb-3">Premium Direct Marketplace</h3>
@@ -453,7 +453,7 @@ export default function HomePage() {
               Sell your car outright to verified buyers nationwide. Includes instant financing calculators, integrated lender pre-approvals, and verified dealer listings.
             </p>
             <Link to="/MarketplaceBrowse">
-              <Button className="bg-amber-400 hover:bg-amber-300 text-black font-bold rounded-xl text-xs">
+              <Button className="bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold rounded-xl text-xs">
                 Browse Marketplace <ArrowRight className="w-4 h-4 ml-1.5" />
               </Button>
             </Link>
@@ -471,7 +471,7 @@ export default function HomePage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {howItWorks.map((item, idx) => (
-              <div key={idx} className="p-6 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl hover:border-amber-400/30 transition-all">
+              <div key={idx} className="p-6 bg-[#1F1F1F] backdrop-blur-xl border border-white/10 rounded-2xl hover:border-[#26C090]/30 transition-all">
                 <span className="text-3xl font-black text-white/10 block mb-3">{item.step}</span>
                 <h4 className="font-bold text-white text-base mb-2">{item.title}</h4>
                 <p className="text-xs text-neutral-500 leading-relaxed">{item.description}</p>
@@ -493,8 +493,8 @@ export default function HomePage() {
           {features.map((feat, idx) => {
             const Icon = feat.icon;
             return (
-              <div key={idx} className="p-6 bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl hover:border-amber-400/30 hover:bg-white/[0.05] transition-all">
-                <div className="w-12 h-12 bg-amber-400/10 text-amber-400 rounded-xl flex items-center justify-center mb-4">
+              <div key={idx} className="p-6 bg-[#1F1F1F] backdrop-blur-xl border border-white/10 rounded-2xl hover:border-[#26C090]/30 hover:bg-[#242424] transition-all">
+                <div className="w-12 h-12 bg-[#26C090]/10 text-[#26C090] rounded-xl flex items-center justify-center mb-4">
                   <Icon className="w-6 h-6" />
                 </div>
                 <h4 className="font-bold text-white text-base mb-2">{feat.title}</h4>
@@ -509,18 +509,18 @@ export default function HomePage() {
       <section className="py-20 px-6 border-t border-white/10 bg-white/[0.02]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <Badge className="bg-amber-400/10 text-amber-300 border-amber-400/25 mb-3">Real Trades, Real Traders</Badge>
+            <Badge className="bg-[#26C090]/10 text-[#34D6A0] border-[#26C090]/25 mb-3">Real Trades, Real Traders</Badge>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">Loved By Collectors & Everyday Sellers</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {testimonials.map((t, idx) => (
-              <Card key={idx} className="bg-white/[0.03] backdrop-blur-xl border-white/10 p-8 rounded-3xl relative">
-                <Quote className="w-8 h-8 text-amber-400/30 mb-4" />
+              <Card key={idx} className="bg-[#1F1F1F] backdrop-blur-xl border-white/10 p-8 rounded-3xl relative">
+                <Quote className="w-8 h-8 text-[#26C090]/30 mb-4" />
                 <p className="text-neutral-200 text-base leading-relaxed mb-6">"{t.quote}"</p>
                 <div className="flex items-center gap-3">
                   <Avatar className="w-10 h-10">
-                    <AvatarFallback className="bg-amber-400/10 text-amber-400 font-bold">
+                    <AvatarFallback className="bg-[#26C090]/10 text-[#26C090] font-bold">
                       {t.name.split(" ").map(n => n[0]).join("")}
                     </AvatarFallback>
                   </Avatar>
@@ -537,7 +537,7 @@ export default function HomePage() {
 
       {/* CTA Section */}
       <section className="relative py-24 px-6 text-center overflow-hidden border-t border-white/10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_50%_50%,rgba(251,191,36,0.12),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_80%_at_50%_50%,rgba(38,192,144,0.12),transparent)]" />
         <div className="max-w-4xl mx-auto space-y-6 relative z-10">
           <h2 className="text-3xl sm:text-5xl font-black text-white">Ready to Swap or Sell Your Vehicle?</h2>
           <p className="text-base sm:text-lg font-medium text-neutral-400 max-w-2xl mx-auto">
@@ -545,13 +545,13 @@ export default function HomePage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link to="/FreeTrial">
-              <Button size="lg" className="bg-amber-400 hover:bg-amber-300 text-black font-extrabold px-8 py-6 rounded-xl text-base shadow-2xl shadow-amber-500/30">
+              <Button size="lg" className="bg-[#26C090] hover:bg-[#34D6A0] text-black font-extrabold px-8 py-6 rounded-xl text-base shadow-2xl shadow-[#26C090]/30">
                 Start 14-Day Free Trial
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
             <Link to="/Pricing">
-              <Button size="lg" variant="outline" className="border-white/15 bg-white/5 text-white hover:bg-white/10 font-bold px-8 py-6 rounded-xl text-base backdrop-blur-sm">
+              <Button size="lg" variant="outline" className="border-white/10 bg-white/5 text-white hover:bg-white/10 font-bold px-8 py-6 rounded-xl text-base backdrop-blur-sm">
                 View Pricing Plans
               </Button>
             </Link>
@@ -575,21 +575,21 @@ export default function HomePage() {
           <div>
             <h4 className="font-bold text-white text-sm mb-3">Platform Navigation</h4>
             <div className="space-y-2 text-xs">
-              <div><Link to="/About" className="hover:text-amber-400">About Us</Link></div>
-              <div><Link to="/Browse" className="hover:text-amber-400">Exchange Cars</Link></div>
-              <div><Link to="/MarketplaceBrowse" className="hover:text-amber-400">Marketplace</Link></div>
-              <div><Link to="/FinancingTools" className="hover:text-amber-400">Financing Calculator</Link></div>
-              <div><Link to="/CompareVehicles" className="hover:text-amber-400">Compare Vehicles</Link></div>
+              <div><Link to="/About" className="hover:text-[#26C090]">About Us</Link></div>
+              <div><Link to="/Browse" className="hover:text-[#26C090]">Exchange Cars</Link></div>
+              <div><Link to="/MarketplaceBrowse" className="hover:text-[#26C090]">Marketplace</Link></div>
+              <div><Link to="/FinancingTools" className="hover:text-[#26C090]">Financing Calculator</Link></div>
+              <div><Link to="/CompareVehicles" className="hover:text-[#26C090]">Compare Vehicles</Link></div>
             </div>
           </div>
 
           <div>
             <h4 className="font-bold text-white text-sm mb-3">Legal & Security</h4>
             <div className="space-y-2 text-xs">
-              <div><Link to="/TermsOfService" className="hover:text-amber-400">Terms of Service</Link></div>
-              <div><Link to="/Pricing" className="hover:text-amber-400">Membership Tiers</Link></div>
-              <div><Link to="/About" className="hover:text-amber-400">Trust & Safety</Link></div>
-              <div><Link to="/Login" className="hover:text-amber-400">Member Sign In</Link></div>
+              <div><Link to="/TermsOfService" className="hover:text-[#26C090]">Terms of Service</Link></div>
+              <div><Link to="/Pricing" className="hover:text-[#26C090]">Membership Tiers</Link></div>
+              <div><Link to="/About" className="hover:text-[#26C090]">Trust & Safety</Link></div>
+              <div><Link to="/Login" className="hover:text-[#26C090]">Member Sign In</Link></div>
             </div>
           </div>
         </div>
@@ -603,10 +603,10 @@ export default function HomePage() {
       {!user && (
         <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-black/90 backdrop-blur-xl border-t border-white/10 px-4 py-3 flex items-center gap-3">
           <Link to="/Login" className="flex-1">
-            <Button variant="outline" className="w-full border-white/15 bg-transparent text-white text-xs font-bold">Sign In</Button>
+            <Button variant="outline" className="w-full border-white/10 bg-transparent text-white text-xs font-bold">Sign In</Button>
           </Link>
           <Link to="/FreeTrial" className="flex-1">
-            <Button className="w-full bg-amber-400 hover:bg-amber-300 text-black text-xs font-bold">Start Free Trial</Button>
+            <Button className="w-full bg-[#26C090] hover:bg-[#34D6A0] text-black text-xs font-bold">Start Free Trial</Button>
           </Link>
         </div>
       )}

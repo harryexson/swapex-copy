@@ -44,7 +44,7 @@ export default function DreamSearchPill({
   };
 
   return (
-    <div className="w-full bg-white/[0.04] rounded-3xl p-6 sm:p-8 border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.04)] space-y-6">
+    <div className="w-full bg-[#1F1F1F] rounded-3xl p-6 sm:p-8 border border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.04)] space-y-6">
       
       {/* Tagline & Marketplace Channel Badges */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -58,7 +58,7 @@ export default function DreamSearchPill({
         </div>
 
         {/* Channel Selector Pills */}
-        <div className="flex items-center gap-1.5 p-1 bg-white/[0.06]/80 rounded-2xl self-start sm:self-auto overflow-x-auto max-w-full">
+        <div className="flex items-center gap-1.5 p-1 bg-[#242424]/80 rounded-2xl self-start sm:self-auto overflow-x-auto max-w-full">
           {[
             { id: "all", label: "All Channels" },
             { id: "swap", label: "🔄 Swap Exchange" },
@@ -70,7 +70,7 @@ export default function DreamSearchPill({
               onClick={() => onMarketplaceChange && onMarketplaceChange(ch.id)}
               className={`text-xs font-bold px-3.5 py-1.5 rounded-xl whitespace-nowrap transition-all ${
                 activeMarketplace === ch.id
-                  ? "bg-amber-400 text-black shadow-sm"
+                  ? "bg-[#26C090] text-black shadow-sm"
                   : "text-neutral-400 hover:text-white"
               }`}
             >
@@ -82,10 +82,10 @@ export default function DreamSearchPill({
 
       {/* Multi-Segment Pill Search Bar (Exact Inspiration layout!) */}
       <form onSubmit={handleSearchSubmit}>
-        <div className="bg-white/[0.03] border border-white/10/90 rounded-2xl sm:rounded-full p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
+        <div className="bg-[#1F1F1F] border border-white/10/90 rounded-2xl sm:rounded-full p-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2 items-center">
           
           {/* 1. CAR BRAND Segment */}
-          <div className="lg:col-span-3 px-4 py-2 hover:bg-white/[0.04] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
+          <div className="lg:col-span-3 px-4 py-2 hover:bg-[#1F1F1F] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
             <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 block">
               CAR BRAND
             </span>
@@ -110,7 +110,7 @@ export default function DreamSearchPill({
           <div className="hidden lg:block w-[1px] h-8 bg-white/10" />
 
           {/* 2. CAR MODEL Segment */}
-          <div className="lg:col-span-2 px-4 py-2 hover:bg-white/[0.04] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
+          <div className="lg:col-span-2 px-4 py-2 hover:bg-[#1F1F1F] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
             <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 block">
               CAR MODEL
             </span>
@@ -132,7 +132,7 @@ export default function DreamSearchPill({
           <div className="hidden lg:block w-[1px] h-8 bg-white/10" />
 
           {/* 3. LOCATION Segment */}
-          <div className="lg:col-span-3 px-4 py-2 hover:bg-white/[0.04] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
+          <div className="lg:col-span-3 px-4 py-2 hover:bg-[#1F1F1F] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
             <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 block">
               EXCHANGE / PICKUP LOCATION
             </span>
@@ -151,7 +151,7 @@ export default function DreamSearchPill({
           <div className="hidden lg:block w-[1px] h-8 bg-white/10" />
 
           {/* 4. TIMEFRAME / DATE Segment */}
-          <div className="lg:col-span-2 px-4 py-2 hover:bg-white/[0.04] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
+          <div className="lg:col-span-2 px-4 py-2 hover:bg-[#1F1F1F] rounded-xl sm:rounded-full transition-all border border-transparent hover:border-white/10">
             <span className="text-[10px] uppercase font-extrabold tracking-wider text-neutral-500 block">
               TIMEFRAME / DATES
             </span>

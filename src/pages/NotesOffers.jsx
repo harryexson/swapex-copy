@@ -102,22 +102,22 @@ export default function NotesOffersPage() {
     switch (status) {
       case 'accepted': return <Badge className="bg-emerald-500 text-white">Accepted</Badge>;
       case 'negotiating': return <Badge className="bg-blue-500 text-white">Negotiation Active</Badge>;
-      case 'counter_offered': return <Badge className="bg-amber-500 text-slate-950 font-bold">Counter Offer</Badge>;
+      case 'counter_offered': return <Badge className="bg-[#26C090] text-slate-950 font-bold">Counter Offer</Badge>;
       case 'rejected': return <Badge className="bg-red-500/80 text-white">Rejected</Badge>;
-      case 'expired': return <Badge className="bg-white/[0.08] text-neutral-300">Expired</Badge>;
-      default: return <Badge className="bg-white/[0.05] text-neutral-300">Pending</Badge>;
+      case 'expired': return <Badge className="bg-[#242424] text-neutral-400">Expired</Badge>;
+      default: return <Badge className="bg-[#242424] text-neutral-400">Pending</Badge>;
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] text-white p-6 md:p-10">
+    <div className="min-h-screen bg-[#161616] text-white p-6 md:p-10">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center border border-amber-500/20">
+              <div className="w-10 h-10 bg-[#26C090]/10 text-[#26C090] rounded-xl flex items-center justify-center border border-[#26C090]/20">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
@@ -130,37 +130,37 @@ export default function NotesOffersPage() {
           <div className="flex gap-3">
             <Dialog open={showNoteDialog} onOpenChange={setShowNoteDialog}>
               <DialogTrigger asChild>
-                <Button className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold">
+                <Button className="bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold">
                   <Plus className="w-4 h-4 mr-1.5" /> Add Private Note
                 </Button>
               </DialogTrigger>
-              <DialogContent className="bg-[#0b0c10] border-white/10 text-white">
+              <DialogContent className="bg-[#070707] border-white/10 text-white">
                 <DialogHeader>
                   <DialogTitle>Add Private Deal Note</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleAddNote} className="space-y-4 pt-2">
                   <div>
-                    <Label className="text-xs text-neutral-300">Vehicle / Deal Reference</Label>
+                    <Label className="text-xs text-neutral-400">Vehicle / Deal Reference</Label>
                     <input
                       required
                       placeholder="e.g. 2024 Porsche 911 GT3 Trade"
                       value={newNote.title}
                       onChange={(e) => setNewNote({ ...newNote, title: e.target.value })}
-                      className="w-full bg-[#08090c] border border-white/10 rounded-xl p-3 text-white text-sm mt-1"
+                      className="w-full bg-[#161616] border border-white/10 rounded-xl p-3 text-white text-sm mt-1"
                     />
                   </div>
                   <div>
-                    <Label className="text-xs text-neutral-300">Notes & Inspection Checkpoints</Label>
+                    <Label className="text-xs text-neutral-400">Notes & Inspection Checkpoints</Label>
                     <Textarea
                       required
                       rows={4}
                       placeholder="Enter private notes, parity terms, inspection conditions..."
                       value={newNote.content}
                       onChange={(e) => setNewNote({ ...newNote, content: e.target.value })}
-                      className="bg-[#08090c] border-white/10 text-white text-sm mt-1"
+                      className="bg-[#161616] border-white/10 text-white text-sm mt-1"
                     />
                   </div>
-                  <Button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+                  <Button type="submit" className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
                     Save Note to Vault
                   </Button>
                 </form>
@@ -171,20 +171,20 @@ export default function NotesOffersPage() {
 
         {/* Tabs Hub */}
         <Tabs defaultValue="all_offers" className="space-y-6">
-          <TabsList className="bg-[#0b0c10] border border-white/10 p-1 rounded-xl flex-wrap">
-            <TabsTrigger value="all_offers" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+          <TabsList className="bg-[#070707] border border-white/10 p-1 rounded-xl flex-wrap">
+            <TabsTrigger value="all_offers" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               All Offers ({offers.length})
             </TabsTrigger>
-            <TabsTrigger value="negotiating" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+            <TabsTrigger value="negotiating" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               Active Negotiations ({offers.filter(o => o.status === 'negotiating' || o.status === 'counter_offered').length})
             </TabsTrigger>
-            <TabsTrigger value="accepted" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+            <TabsTrigger value="accepted" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               Accepted ({offers.filter(o => o.status === 'accepted').length})
             </TabsTrigger>
-            <TabsTrigger value="closed" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+            <TabsTrigger value="closed" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               Rejected / Expired ({offers.filter(o => o.status === 'rejected' || o.status === 'expired').length})
             </TabsTrigger>
-            <TabsTrigger value="notes" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
+            <TabsTrigger value="notes" className="data-[state=active]:bg-[#26C090] data-[state=active]:text-slate-950 font-semibold rounded-lg">
               Private Notes ({privateNotes.length})
             </TabsTrigger>
           </TabsList>
@@ -193,11 +193,11 @@ export default function NotesOffersPage() {
           <TabsContent value="all_offers" className="space-y-4">
             <div className="grid gap-4">
               {offers.map((offer) => (
-                <Card key={offer.id} className="bg-black/60 backdrop-blur-xl border-white/10 rounded-2xl p-5 hover:border-white/10 transition-all">
+                <Card key={offer.id} className="bg-[#070707]/85 backdrop-blur-xl border-white/10 rounded-2xl p-5 hover:border-white/10 transition-all">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-2">
                       <div className="flex items-center gap-3">
-                        <Badge className="bg-[#08090c] border border-white/10 text-white font-mono text-xs">
+                        <Badge className="bg-[#161616] border border-white/10 text-white font-mono text-xs">
                           {offer.type === 'swap' ? '🔄 Swap Offer' : '💎 Marketplace Offer'}
                         </Badge>
                         {getStatusBadge(offer.status)}
@@ -208,10 +208,10 @@ export default function NotesOffersPage() {
 
                       <div className="flex flex-wrap gap-4 text-xs text-neutral-400">
                         {offer.cash_difference !== undefined && (
-                          <span>Cash Difference: <strong className="text-amber-400 font-mono">${offer.cash_difference.toLocaleString()} ({offer.cash_direction})</strong></span>
+                          <span>Cash Difference: <strong className="text-[#26C090] font-mono">${offer.cash_difference.toLocaleString()} ({offer.cash_direction})</strong></span>
                         )}
                         {offer.offer_amount && (
-                          <span>Offer Amount: <strong className="text-amber-400 font-mono">${offer.offer_amount.toLocaleString()}</strong></span>
+                          <span>Offer Amount: <strong className="text-[#26C090] font-mono">${offer.offer_amount.toLocaleString()}</strong></span>
                         )}
                         {offer.counter_amount && (
                           <span>Counter Amount: <strong className="text-emerald-400 font-mono">${offer.counter_amount.toLocaleString()}</strong></span>
@@ -231,7 +231,7 @@ export default function NotesOffersPage() {
                         </Button>
                       )}
                       <Link to="/Messages">
-                        <Button size="sm" variant="outline" className="border-white/10 text-neutral-300 hover:text-white text-xs">
+                        <Button size="sm" variant="outline" className="border-white/10 text-neutral-400 hover:text-white text-xs">
                           <MessageSquare className="w-3.5 h-3.5 mr-1" /> Chat
                         </Button>
                       </Link>
@@ -245,7 +245,7 @@ export default function NotesOffersPage() {
           {/* TAB 2: NEGOTIATING */}
           <TabsContent value="negotiating" className="space-y-4">
             {offers.filter(o => o.status === 'negotiating' || o.status === 'counter_offered').map((offer) => (
-              <Card key={offer.id} className="bg-black/60 backdrop-blur-xl border-white/10 rounded-2xl p-5">
+              <Card key={offer.id} className="bg-[#070707]/85 backdrop-blur-xl border-white/10 rounded-2xl p-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
@@ -255,7 +255,7 @@ export default function NotesOffersPage() {
                     <p className="text-sm text-white font-medium">{offer.notes}</p>
                   </div>
                   <Link to="/Messages">
-                    <Button size="sm" className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs">
+                    <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold text-xs">
                       Open Negotiation Chat <ArrowRight className="w-3.5 h-3.5 ml-1" />
                     </Button>
                   </Link>
@@ -289,7 +289,7 @@ export default function NotesOffersPage() {
           {/* TAB 4: CLOSED */}
           <TabsContent value="closed" className="space-y-4">
             {offers.filter(o => o.status === 'rejected' || o.status === 'expired').map((offer) => (
-              <Card key={offer.id} className="bg-[#0b0c10]/40 border-white/10/60 rounded-2xl p-5">
+              <Card key={offer.id} className="bg-[#070707]/40 border-white/10/60 rounded-2xl p-5">
                 <div className="flex items-center justify-between">
                   <div>
                     {getStatusBadge(offer.status)}
@@ -305,18 +305,18 @@ export default function NotesOffersPage() {
           <TabsContent value="notes">
             <div className="grid md:grid-cols-2 gap-6">
               {privateNotes.map((note) => (
-                <Card key={note.id} className="bg-black/60 backdrop-blur-xl border-white/10 p-6 rounded-2xl flex flex-col justify-between">
+                <Card key={note.id} className="bg-[#070707]/85 backdrop-blur-xl border-white/10 p-6 rounded-2xl flex flex-col justify-between">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <StickyNote className="w-4 h-4 text-amber-400" />
+                        <StickyNote className="w-4 h-4 text-[#26C090]" />
                         <h3 className="font-bold text-white text-base">{note.vehicle_title}</h3>
                       </div>
                       <Button variant="ghost" size="icon" onClick={() => handleDeleteNote(note.id)} className="text-neutral-500 hover:text-red-400 h-8 w-8">
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </div>
-                    <p className="text-xs text-neutral-300 leading-relaxed bg-[#08090c] p-3.5 rounded-xl border border-white/10">
+                    <p className="text-xs text-neutral-400 leading-relaxed bg-[#161616] p-3.5 rounded-xl border border-white/10">
                       {note.content}
                     </p>
                   </div>

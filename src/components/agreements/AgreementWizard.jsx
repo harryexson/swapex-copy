@@ -207,7 +207,7 @@ export default function AgreementWizard({ offer, vehicle1, vehicle2, currentUser
                 >
                   <div className={`w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center ${
                     isCompleted ? 'bg-emerald-500' :
-                    isCurrent ? 'bg-amber-500' :
+                    isCurrent ? 'bg-[#26C090]' :
                     'bg-slate-200'
                   }`}>
                     {isCompleted ? (
@@ -231,7 +231,7 @@ export default function AgreementWizard({ offer, vehicle1, vehicle2, currentUser
       <Card className="border-none shadow-lg">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            {React.createElement(steps[currentStep - 1].icon, { className: "w-6 h-6 text-amber-500" })}
+            {React.createElement(steps[currentStep - 1].icon, { className: "w-6 h-6 text-[#26C090]" })}
             {steps[currentStep - 1].title}
           </CardTitle>
         </CardHeader>
@@ -482,7 +482,7 @@ export default function AgreementWizard({ offer, vehicle1, vehicle2, currentUser
                       onClick={() => updateField('cash_payer', 'offerer')}
                       className={`p-4 border-2 rounded-lg transition-all ${
                         formData.cash_payer === 'offerer'
-                          ? 'border-amber-500 bg-amber-50'
+                          ? 'border-[#26C090] bg-[#26C090]/10'
                           : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
@@ -494,7 +494,7 @@ export default function AgreementWizard({ offer, vehicle1, vehicle2, currentUser
                       onClick={() => updateField('cash_payer', 'receiver')}
                       className={`p-4 border-2 rounded-lg transition-all ${
                         formData.cash_payer === 'receiver'
-                          ? 'border-amber-500 bg-amber-50'
+                          ? 'border-[#26C090] bg-[#26C090]/10'
                           : 'border-slate-200 hover:border-slate-300'
                       }`}
                     >
@@ -575,12 +575,12 @@ export default function AgreementWizard({ offer, vehicle1, vehicle2, currentUser
                   <div>
                     <p className="text-slate-600 mb-1">Your Vehicle</p>
                     <p className="font-medium">{vehicle1.year} {vehicle1.make} {vehicle1.model}</p>
-                    <p className="text-amber-600 font-bold">${formData.vehicle_1_value.toLocaleString()}</p>
+                    <p className="text-[#1FA87C] font-bold">${formData.vehicle_1_value.toLocaleString()}</p>
                   </div>
                   <div>
                     <p className="text-slate-600 mb-1">Their Vehicle</p>
                     <p className="font-medium">{vehicle2.year} {vehicle2.make} {vehicle2.model}</p>
-                    <p className="text-amber-600 font-bold">${formData.vehicle_2_value.toLocaleString()}</p>
+                    <p className="text-[#1FA87C] font-bold">${formData.vehicle_2_value.toLocaleString()}</p>
                   </div>
                   <div>
                     <p className="text-slate-600 mb-1">Swap Location</p>
@@ -723,7 +723,7 @@ export default function AgreementWizard({ offer, vehicle1, vehicle2, currentUser
             {currentStep < steps.length ? (
               <Button
                 onClick={handleNext}
-                className="flex-1 bg-amber-500 hover:bg-amber-600"
+                className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]"
               >
                 Next Step
                 <ArrowRight className="w-4 h-4 ml-2" />

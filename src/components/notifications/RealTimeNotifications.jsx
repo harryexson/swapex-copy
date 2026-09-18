@@ -67,7 +67,7 @@ export default function RealTimeNotifications({ userEmail }) {
     const icons = {
       'new_offer': <FileText className="w-5 h-5 text-blue-600" />,
       'new_message': <MessageSquare className="w-5 h-5 text-emerald-600" />,
-      'subscription_expiring': <Clock className="w-5 h-5 text-amber-600" />,
+      'subscription_expiring': <Clock className="w-5 h-5 text-[#1FA87C]" />,
       'subscription_expired': <Clock className="w-5 h-5 text-red-600" />,
       'wishlist_match': <Heart className="w-5 h-5 text-pink-600" />,
       'offer_status': <RefreshCw className="w-5 h-5 text-purple-600" />,

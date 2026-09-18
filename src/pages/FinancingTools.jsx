@@ -204,8 +204,8 @@ export default function FinancingToolsPage() {
 
   if (!user) {
     return (
-      <div className="fixed inset-0 flex items-center justify-center bg-[#08090c]">
-        <div className="w-8 h-8 border-4 border-white/10 border-t-amber-500 rounded-full animate-spin"></div>
+      <div className="fixed inset-0 flex items-center justify-center bg-[#161616]">
+        <div className="w-8 h-8 border-4 border-white/10 border-t-[#26C090] rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -213,7 +213,7 @@ export default function FinancingToolsPage() {
   const savedEstimates = user.saved_financing_estimates || [];
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-6 lg:p-10">
+    <div className="min-h-screen bg-[#161616] p-6 lg:p-10">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Page Header */}
@@ -228,7 +228,7 @@ export default function FinancingToolsPage() {
         </div>
 
         {/* Financial Navigation Tabs */}
-        <div className="flex items-center gap-1.5 p-1.5 bg-white/[0.05] rounded-2xl w-full md:w-auto overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1.5 p-1.5 bg-[#242424] rounded-2xl w-full md:w-auto overflow-x-auto scrollbar-none">
           {[
             { id: "calculator", label: "Auto Loan Calculator", icon: Calculator },
             { id: "affordability", label: "Affordability Estimator", icon: TrendingUp },
@@ -243,8 +243,8 @@ export default function FinancingToolsPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2 text-xs md:text-sm font-bold px-5 py-2.5 rounded-xl whitespace-nowrap transition-all duration-200 ${
                   activeTab === tab.id
-                    ? "bg-amber-400 text-black shadow-md scale-[1.02]"
-                    : "text-neutral-400 hover:text-white hover:bg-white/[0.06]"
+                    ? "bg-[#26C090] text-black shadow-md scale-[1.02]"
+                    : "text-neutral-400 hover:text-white hover:bg-[#242424]"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -260,15 +260,15 @@ export default function FinancingToolsPage() {
             
             {/* Tab 1: Loan Calculator */}
             {activeTab === "calculator" && (
-              <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-white/[0.04]">
-                <CardHeader className="bg-gradient-to-r from-amber-500/10 to-orange-500/10">
+              <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-[#1F1F1F]">
+                <CardHeader className="bg-gradient-to-r from-[#26C090]/10 to-[#1FA87C]/10">
                   <CardTitle className="text-xl font-extrabold text-white">Auto Loan Payment Calculator</CardTitle>
                   <CardDescription>Determine your exact monthly auto payments based on price, interest, and terms.</CardDescription>
                 </CardHeader>
                 <CardContent className="p-6 md:p-8 space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <DollarSign className="w-4 h-4 text-neutral-500" />
                         Vehicle Value / Price
                       </Label>
@@ -276,11 +276,11 @@ export default function FinancingToolsPage() {
                         type="number"
                         value={loanPrice}
                         onChange={(e) => setLoanPrice(Math.max(0, parseInt(e.target.value) || 0))}
-                        className="rounded-xl border-white/10 focus:ring-amber-500 font-bold"
+                        className="rounded-xl border-white/10 focus:ring-[#26C090] font-bold"
                       />
                     </div>
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <DollarSign className="w-4 h-4 text-neutral-500" />
                         Down Payment
                       </Label>
@@ -288,11 +288,11 @@ export default function FinancingToolsPage() {
                         type="number"
                         value={loanDownPayment}
                         onChange={(e) => setLoanDownPayment(Math.max(0, parseInt(e.target.value) || 0))}
-                        className="rounded-xl border-white/10 focus:ring-amber-500 font-bold"
+                        className="rounded-xl border-white/10 focus:ring-[#26C090] font-bold"
                       />
                     </div>
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <Calendar className="w-4 h-4 text-neutral-500" />
                         Loan Term (Months)
                       </Label>
@@ -311,7 +311,7 @@ export default function FinancingToolsPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <Percent className="w-4 h-4 text-neutral-500" />
                         Annual Interest Rate (APR %)
                       </Label>
@@ -320,28 +320,28 @@ export default function FinancingToolsPage() {
                         step="0.1"
                         value={loanApr}
                         onChange={(e) => setLoanApr(Math.max(0, parseFloat(e.target.value) || 0))}
-                        className="rounded-xl border-white/10 focus:ring-amber-500 font-bold"
+                        className="rounded-xl border-white/10 focus:ring-[#26C090] font-bold"
                       />
                     </div>
                   </div>
 
                   {loanResult && (
                     <div className="space-y-6 pt-6 border-t border-white/10">
-                      <div className="bg-gradient-to-br from-amber-500 to-orange-600 text-white p-6 rounded-2xl shadow-lg shadow-orange-500/10">
+                      <div className="bg-gradient-to-br from-[#26C090] to-[#1FA87C] text-white p-6 rounded-2xl shadow-lg shadow-[#26C090]/10">
                         <p className="text-sm font-semibold opacity-95">Estimated Monthly Payment</p>
                         <p className="text-4xl font-extrabold mt-1">${loanResult.monthlyPayment.toLocaleString()}</p>
                       </div>
 
                       <div className="grid grid-cols-3 gap-4 text-center">
-                        <div className="bg-[#08090c] p-4 rounded-xl border border-white/10">
+                        <div className="bg-[#161616] p-4 rounded-xl border border-white/10">
                           <p className="text-xs text-neutral-500 font-semibold mb-1">Principal</p>
                           <p className="text-lg font-bold text-white">${loanResult.principal.toLocaleString()}</p>
                         </div>
-                        <div className="bg-[#08090c] p-4 rounded-xl border border-white/10">
+                        <div className="bg-[#161616] p-4 rounded-xl border border-white/10">
                           <p className="text-xs text-neutral-500 font-semibold mb-1">Interest</p>
                           <p className="text-lg font-bold text-orange-600">${loanResult.totalInterest.toLocaleString()}</p>
                         </div>
-                        <div className="bg-[#08090c] p-4 rounded-xl border border-white/10">
+                        <div className="bg-[#161616] p-4 rounded-xl border border-white/10">
                           <p className="text-xs text-neutral-500 font-semibold mb-1">Total Cost</p>
                           <p className="text-lg font-bold text-white">${loanResult.totalCost.toLocaleString()}</p>
                         </div>
@@ -350,7 +350,7 @@ export default function FinancingToolsPage() {
                       <Button
                         onClick={() => saveEstimateMutation.mutate()}
                         disabled={saveEstimateMutation.isPending}
-                        className="w-full bg-amber-400 hover:bg-amber-300 text-black rounded-xl py-5 font-bold shadow-md hover:shadow-lg transition-all"
+                        className="w-full bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-xl py-5 font-bold shadow-md hover:shadow-lg transition-all"
                       >
                         <Save className="w-4 h-4 mr-2" />
                         {saveEstimateMutation.isPending ? "Saving..." : "Save This Estimate to Profile"}
@@ -363,7 +363,7 @@ export default function FinancingToolsPage() {
 
             {/* Tab 2: Affordability Estimator */}
             {activeTab === "affordability" && (
-              <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-white/[0.04]">
+              <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-[#1F1F1F]">
                 <CardHeader className="bg-gradient-to-r from-blue-500/10 to-indigo-500/10">
                   <CardTitle className="text-xl font-extrabold text-white">Affordability Estimator</CardTitle>
                   <CardDescription>Determine the maximum vehicle value you can afford based on a target monthly budget.</CardDescription>
@@ -371,7 +371,7 @@ export default function FinancingToolsPage() {
                 <CardContent className="p-6 md:p-8 space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <DollarSign className="w-4 h-4 text-neutral-500" />
                         Target Monthly Budget
                       </Label>
@@ -383,7 +383,7 @@ export default function FinancingToolsPage() {
                       />
                     </div>
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <DollarSign className="w-4 h-4 text-neutral-500" />
                         Available Down Payment
                       </Label>
@@ -395,7 +395,7 @@ export default function FinancingToolsPage() {
                       />
                     </div>
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <Calendar className="w-4 h-4 text-neutral-500" />
                         Desired Term
                       </Label>
@@ -413,7 +413,7 @@ export default function FinancingToolsPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <Percent className="w-4 h-4 text-neutral-500" />
                         Estimated APR %
                       </Label>
@@ -435,11 +435,11 @@ export default function FinancingToolsPage() {
                       </div>
 
                       <div className="grid grid-cols-2 gap-4 text-center">
-                        <div className="bg-[#08090c] p-4 rounded-xl border border-white/10">
+                        <div className="bg-[#161616] p-4 rounded-xl border border-white/10">
                           <p className="text-xs text-neutral-500 font-semibold mb-1">Max Loan Amount</p>
                           <p className="text-lg font-bold text-white">${affordResult.maxPrincipal.toLocaleString()}</p>
                         </div>
-                        <div className="bg-[#08090c] p-4 rounded-xl border border-white/10">
+                        <div className="bg-[#161616] p-4 rounded-xl border border-white/10">
                           <p className="text-xs text-neutral-500 font-semibold mb-1">Total Loan Interest</p>
                           <p className="text-lg font-bold text-orange-600">${affordResult.totalInterest.toLocaleString()}</p>
                         </div>
@@ -452,7 +452,7 @@ export default function FinancingToolsPage() {
 
             {/* Tab 3: Trade Parity */}
             {activeTab === "parity" && (
-              <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-white/[0.04]">
+              <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-[#1F1F1F]">
                 <CardHeader className="bg-gradient-to-r from-emerald-500/10 to-teal-500/10">
                   <CardTitle className="text-xl font-extrabold text-white">Trade Parity & Escrow Calculator</CardTitle>
                   <CardDescription>Determine transaction balance, Stripe escrow fees, and logistics matching between swap cars.</CardDescription>
@@ -460,7 +460,7 @@ export default function FinancingToolsPage() {
                 <CardContent className="p-6 md:p-8 space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <DollarSign className="w-4 h-4 text-neutral-500" />
                         Your Vehicle Value
                       </Label>
@@ -472,7 +472,7 @@ export default function FinancingToolsPage() {
                       />
                     </div>
                     <div>
-                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-300">
+                      <Label className="flex items-center gap-1.5 font-bold mb-2 text-neutral-400">
                         <DollarSign className="w-4 h-4 text-neutral-500" />
                         Target Vehicle Value
                       </Label>
@@ -485,7 +485,7 @@ export default function FinancingToolsPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between p-4 bg-[#08090c] border rounded-xl">
+                  <div className="flex items-center justify-between p-4 bg-[#161616] border rounded-xl">
                     <div>
                       <p className="text-sm font-bold text-white">Include Safe Delivery logistics?</p>
                       <p className="text-xs text-neutral-500">Auto-calculate secure flatbed delivery to client address.</p>
@@ -529,7 +529,7 @@ export default function FinancingToolsPage() {
 
             {/* Tab 4: Pre-Qualification */}
             {activeTab === "prequal" && (
-              <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-white/[0.04]">
+              <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-[#1F1F1F]">
                 <CardHeader className="bg-gradient-to-r from-purple-500/10 to-fuchsia-500/10">
                   <CardTitle className="text-xl font-extrabold text-white">Instant Pre-Qualification Checker</CardTitle>
                   <CardDescription>Enter basic details to check pre-qualified rates instantly. No impact on credit score.</CardDescription>
@@ -544,19 +544,19 @@ export default function FinancingToolsPage() {
                         <h3 className="text-2xl font-extrabold text-white">Congratulations! You're Pre-Qualified!</h3>
                         <p className="text-neutral-500">Your mock profile is pre-approved for tier-1 automotive lending.</p>
                       </div>
-                      <div className="bg-[#08090c] p-6 rounded-2xl inline-block border border-white/10">
+                      <div className="bg-[#161616] p-6 rounded-2xl inline-block border border-white/10">
                         <p className="text-xs text-neutral-500 font-semibold uppercase">Pre-Approved Interest Rate (APR)</p>
                         <p className="text-5xl font-black text-slate-950 mt-1">{preQualRate}%</p>
                       </div>
                       <div className="grid md:grid-cols-3 gap-4 text-xs font-bold text-neutral-400">
-                        <div className="bg-white/[0.04] p-3 border rounded-xl">Chase Auto (5.2% APR)</div>
-                        <div className="bg-white/[0.04] p-3 border rounded-xl">Capital One Auto (6.1% APR)</div>
-                        <div className="bg-white/[0.04] p-3 border rounded-xl">SwapEx Direct Finance (5.9% APR)</div>
+                        <div className="bg-[#1F1F1F] p-3 border rounded-xl">Chase Auto (5.2% APR)</div>
+                        <div className="bg-[#1F1F1F] p-3 border rounded-xl">Capital One Auto (6.1% APR)</div>
+                        <div className="bg-[#1F1F1F] p-3 border rounded-xl">SwapEx Direct Finance (5.9% APR)</div>
                       </div>
                       <Button 
                         variant="ghost" 
                         onClick={() => setPreQualApproved(false)}
-                        className="text-amber-600"
+                        className="text-[#1FA87C]"
                       >
                         Reset Check
                       </Button>
@@ -624,7 +624,7 @@ export default function FinancingToolsPage() {
             {/* Tab 5: Linked Accounts & Stripe */}
             {activeTab === "accounts" && (
               <div className="space-y-6">
-                <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-white/[0.04]">
+                <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-[#1F1F1F]">
                   <CardHeader className="bg-gradient-to-r from-indigo-500/10 to-blue-500/10">
                     <CardTitle className="text-xl font-extrabold text-white">Connected Accounts & Stripe Status</CardTitle>
                     <CardDescription>Manage your direct bank accounts, Stripe billing integrations, and payout credentials.</CardDescription>
@@ -643,9 +643,9 @@ export default function FinancingToolsPage() {
                       <Badge className="bg-emerald-500 text-white border-none">Active</Badge>
                     </div>
 
-                    <div className="flex items-center justify-between p-4 bg-[#08090c] border border-white/10 rounded-2xl">
+                    <div className="flex items-center justify-between p-4 bg-[#161616] border border-white/10 rounded-2xl">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-amber-400 text-black rounded-xl flex items-center justify-center text-xs font-black">
+                        <div className="w-10 h-10 bg-[#26C090] text-black rounded-xl flex items-center justify-center text-xs font-black">
                           PLAID
                         </div>
                         <div>
@@ -661,9 +661,9 @@ export default function FinancingToolsPage() {
                 {/* Visual Direct Navigation Links Section */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <Link to="/SaleTransactions" className="block group">
-                    <Card className="border border-white/10 rounded-2xl hover:border-amber-500 transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-white/[0.04]">
+                    <Card className="border border-white/10 rounded-2xl hover:border-[#26C090] transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-[#1F1F1F]">
                       <div className="flex items-center gap-3.5">
-                        <div className="w-10 h-10 bg-amber-400/10 rounded-xl flex items-center justify-center text-amber-600 group-hover:bg-amber-400 group-hover:text-black transition-all">
+                        <div className="w-10 h-10 bg-[#26C090]/10 rounded-xl flex items-center justify-center text-[#1FA87C] group-hover:bg-[#26C090] group-hover:text-black transition-all">
                           💸
                         </div>
                         <div>
@@ -671,12 +671,12 @@ export default function FinancingToolsPage() {
                           <p className="text-xs text-neutral-500">Track pending or past sales</p>
                         </div>
                       </div>
-                      <ArrowUpRight className="w-4 h-4 text-neutral-500 group-hover:text-amber-600 transition-colors" />
+                      <ArrowUpRight className="w-4 h-4 text-neutral-500 group-hover:text-[#1FA87C] transition-colors" />
                     </Card>
                   </Link>
 
                   <Link to="/Agreements" className="block group">
-                    <Card className="border border-white/10 rounded-2xl hover:border-amber-500 transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-white/[0.04]">
+                    <Card className="border border-white/10 rounded-2xl hover:border-[#26C090] transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-[#1F1F1F]">
                       <div className="flex items-center gap-3.5">
                         <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-500 group-hover:text-white transition-all">
                           📄
@@ -691,7 +691,7 @@ export default function FinancingToolsPage() {
                   </Link>
 
                   <Link to="/SaleAgreements" className="block group">
-                    <Card className="border border-white/10 rounded-2xl hover:border-amber-500 transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-white/[0.04]">
+                    <Card className="border border-white/10 rounded-2xl hover:border-[#26C090] transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-[#1F1F1F]">
                       <div className="flex items-center gap-3.5">
                         <div className="w-10 h-10 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 group-hover:bg-purple-500 group-hover:text-white transition-all">
                           ✍️
@@ -706,7 +706,7 @@ export default function FinancingToolsPage() {
                   </Link>
 
                   <Link to="/ManageSubscription" className="block group">
-                    <Card className="border border-white/10 rounded-2xl hover:border-amber-500 transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-white/[0.04]">
+                    <Card className="border border-white/10 rounded-2xl hover:border-[#26C090] transition-all p-5 flex items-center justify-between shadow-sm hover:shadow-md bg-[#1F1F1F]">
                       <div className="flex items-center gap-3.5">
                         <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 group-hover:bg-emerald-500 group-hover:text-white transition-all">
                           ⚙️
@@ -727,7 +727,7 @@ export default function FinancingToolsPage() {
 
           {/* Right Column: Saved Estimates */}
           <div>
-            <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-white/[0.04] sticky top-28">
+            <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-[#1F1F1F] sticky top-28">
               <CardHeader className="border-b border-white/10">
                 <CardTitle className="text-lg font-extrabold text-white">Saved Estimates ({savedEstimates.length})</CardTitle>
               </CardHeader>

@@ -261,8 +261,8 @@ export default function Layout({ children, currentPageName }) {
     <CompareProvider>
       {user && <RealTimeNotifications userEmail={user.email} />}
       <SidebarProvider>
-        <div className="min-h-screen flex w-full bg-[#08090c] text-white">
-          <Sidebar className="border-r border-white/10 bg-[#0b0c10] text-white">
+        <div className="min-h-screen flex w-full bg-[#161616] text-white">
+          <Sidebar className="border-r border-white/10 bg-[#070707] text-white">
             <SidebarHeader className="border-b border-white/10 p-4">
               <Link to="/Dashboard" className="flex items-center gap-3">
                 <img
@@ -300,7 +300,7 @@ export default function Layout({ children, currentPageName }) {
                                   asChild
                                   className={`rounded-xl mb-1 transition-all ${
                                     isActive
-                                      ? 'bg-amber-400 text-gray-900 font-bold shadow-sm'
+                                      ? 'bg-[#26C090] text-gray-900 font-bold shadow-sm'
                                       : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                                   }`}
                                 >
@@ -322,7 +322,7 @@ export default function Layout({ children, currentPageName }) {
                                 asChild
                                 className={`rounded-xl mb-1 transition-all ${
                                   isActive
-                                    ? 'bg-amber-400 text-gray-900 font-bold shadow-sm'
+                                    ? 'bg-[#26C090] text-gray-900 font-bold shadow-sm'
                                     : 'text-neutral-400 hover:bg-white/10 hover:text-white'
                                 }`}
                               >
@@ -330,7 +330,7 @@ export default function Layout({ children, currentPageName }) {
                                   <item.icon className={`w-4 h-4 ${isActive ? 'text-black' : 'text-neutral-500'}`} />
                                   <span className="text-sm">{item.title}</span>
                                   {item.title === "Messages" && unreadCount > 0 && (
-                                    <Badge className={`ml-auto text-[10px] ${isActive ? 'bg-gray-900 text-white' : 'bg-amber-400 text-gray-900 font-bold'}`}>
+                                    <Badge className={`ml-auto text-[10px] ${isActive ? 'bg-gray-900 text-white' : 'bg-[#26C090] text-gray-900 font-bold'}`}>
                                       {unreadCount}
                                     </Badge>
                                   )}
@@ -354,7 +354,7 @@ export default function Layout({ children, currentPageName }) {
                     <SidebarMenuItem>
                       <SidebarMenuButton asChild className="rounded-xl text-neutral-400 hover:bg-white/10">
                         <Link to={isAdminPage ? "/Dashboard" : "/AdminDashboard"} className="flex items-center gap-3 px-3 py-2">
-                          <Shield className="w-4 h-4 text-amber-500" />
+                          <Shield className="w-4 h-4 text-[#26C090]" />
                           <span className="text-sm font-semibold">{isAdminPage ? 'Switch to Trader View' : 'Switch to Admin View'}</span>
                         </Link>
                       </SidebarMenuButton>
@@ -371,10 +371,10 @@ export default function Layout({ children, currentPageName }) {
                     <img
                       src={user.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400'}
                       alt={user.full_name}
-                      className="w-10 h-10 rounded-xl object-cover border border-white/10 group-hover:border-amber-400 transition-colors"
+                      className="w-10 h-10 rounded-xl object-cover border border-white/10 group-hover:border-[#26C090] transition-colors"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-white text-sm truncate group-hover:text-amber-600 transition-colors">{user.full_name}</p>
+                      <p className="font-bold text-white text-sm truncate group-hover:text-[#1FA87C] transition-colors">{user.full_name}</p>
                       <p className="text-xs text-neutral-500 truncate">{user.email}</p>
                     </div>
                   </Link>
@@ -389,12 +389,12 @@ export default function Layout({ children, currentPageName }) {
               ) : (
                 <div className="flex flex-col gap-2">
                   <Link to="/Login">
-                    <Button size="sm" variant="outline" className="w-full border-white/15 text-neutral-300 hover:text-white">
+                    <Button size="sm" variant="outline" className="w-full border-white/10 text-neutral-400 hover:text-white">
                       Sign In
                     </Button>
                   </Link>
                   <Link to="/FreeTrial">
-                    <Button size="sm" className="w-full bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold">
+                    <Button size="sm" className="w-full bg-[#26C090] hover:bg-[#26C090] text-gray-900 font-bold">
                       14-Day Free Trial
                     </Button>
                   </Link>
@@ -403,8 +403,8 @@ export default function Layout({ children, currentPageName }) {
             </SidebarFooter>
           </Sidebar>
 
-          <main className="flex-1 flex flex-col overflow-hidden bg-[#08090c]">
-            <header className="bg-black/60 backdrop-blur-xl border-b border-white/10 px-6 py-4 sticky top-0 z-40">
+          <main className="flex-1 flex flex-col overflow-hidden bg-[#161616]">
+            <header className="bg-[#070707]/85 backdrop-blur-xl border-b border-white/10 px-6 py-4 sticky top-0 z-40">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <SidebarTrigger className="text-neutral-400 hover:text-white hover:bg-white/10 p-2 rounded-lg" />
@@ -443,7 +443,7 @@ export default function Layout({ children, currentPageName }) {
 
                   {user ? (
                     <Link to="/Profile" title="My Profile">
-                      <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 hover:border-amber-400 transition-colors">
+                      <div className="w-9 h-9 rounded-xl overflow-hidden border border-white/10 hover:border-[#26C090] transition-colors">
                         <img
                           src={user.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400'}
                           alt={user.full_name}
@@ -453,7 +453,7 @@ export default function Layout({ children, currentPageName }) {
                     </Link>
                   ) : (
                     <Link to="/Login">
-                      <Button size="sm" className="bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold">
+                      <Button size="sm" className="bg-[#26C090] hover:bg-[#26C090] text-gray-900 font-bold">
                         Sign In
                       </Button>
                     </Link>

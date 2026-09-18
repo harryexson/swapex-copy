@@ -106,7 +106,7 @@ export default function AdminVehicleVerification() {
             </div>
 
             {vehicle.disclosures && (
-              <div className="bg-[#08090c] rounded-lg p-4 mb-4">
+              <div className="bg-[#161616] rounded-lg p-4 mb-4">
                 <p className="font-medium text-white mb-2">Owner Disclosures:</p>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="flex items-center gap-2">
@@ -235,7 +235,7 @@ export default function AdminVehicleVerification() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Vehicle Verification</h1>
@@ -247,13 +247,13 @@ export default function AdminVehicleVerification() {
             <TabsTrigger value="exchange">
               Exchange Platform
               {exchangeVehicles.length > 0 && (
-                <Badge className="ml-2 bg-amber-500">{exchangeVehicles.length}</Badge>
+                <Badge className="ml-2 bg-[#26C090]">{exchangeVehicles.length}</Badge>
               )}
             </TabsTrigger>
             <TabsTrigger value="marketplace">
               Premium Marketplace
               {marketplaceVehicles.length > 0 && (
-                <Badge className="ml-2 bg-amber-500">{marketplaceVehicles.length}</Badge>
+                <Badge className="ml-2 bg-[#26C090]">{marketplaceVehicles.length}</Badge>
               )}
             </TabsTrigger>
           </TabsList>

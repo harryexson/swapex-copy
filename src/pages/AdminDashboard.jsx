@@ -91,7 +91,7 @@ export default function AdminDashboard() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#08090c] p-8">
+      <div className="min-h-screen bg-[#161616] p-8">
         <div className="max-w-7xl mx-auto">
           <Skeleton className="h-12 w-64 mb-8" />
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -103,7 +103,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Admin Dashboard</h1>
@@ -127,7 +127,7 @@ export default function AdminDashboard() {
           <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-sm font-medium text-neutral-400">Total Vehicles</CardTitle>
-              <Car className="w-5 h-5 text-amber-600" />
+              <Car className="w-5 h-5 text-[#1FA87C]" />
             </CardHeader>
             <CardContent>
               <div className="text-3xl font-bold text-white">{stats?.totalVehicles}</div>
@@ -222,31 +222,31 @@ export default function AdminDashboard() {
             </CardHeader>
             <CardContent className="space-y-3">
               <Link to={createPageUrl("AdminUsers")}>
-                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                <button className="w-full text-left px-4 py-3 bg-[#161616] hover:bg-[#242424] rounded-lg transition-colors">
                   <p className="font-medium text-white">Manage Users</p>
                   <p className="text-sm text-neutral-400">View, suspend, or manage user accounts</p>
                 </button>
               </Link>
               <Link to={createPageUrl("AdminVehicleManagement")}>
-                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                <button className="w-full text-left px-4 py-3 bg-[#161616] hover:bg-[#242424] rounded-lg transition-colors">
                   <p className="font-medium text-white">Vehicle Management</p>
                   <p className="text-sm text-neutral-400">Manage all vehicle listings</p>
                 </button>
               </Link>
               <Link to={createPageUrl("AdminVehicleVerification")}>
-                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                <button className="w-full text-left px-4 py-3 bg-[#161616] hover:bg-[#242424] rounded-lg transition-colors">
                   <p className="font-medium text-white">Vehicle Verification</p>
                   <p className="text-sm text-neutral-400">Review pending vehicle listings</p>
                 </button>
               </Link>
               <Link to={createPageUrl("AdminSettings")}>
-                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                <button className="w-full text-left px-4 py-3 bg-[#161616] hover:bg-[#242424] rounded-lg transition-colors">
                   <p className="font-medium text-white">Platform Settings</p>
                   <p className="text-sm text-neutral-400">Update pricing, terms, and features</p>
                 </button>
               </Link>
               <Link to={createPageUrl("AdminSupport")}>
-                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                <button className="w-full text-left px-4 py-3 bg-[#161616] hover:bg-[#242424] rounded-lg transition-colors">
                   <p className="font-medium text-white">Support Tickets</p>
                   <p className="text-sm text-neutral-400">Manage customer support requests</p>
                 </button>
@@ -261,7 +261,7 @@ export default function AdminDashboard() {
             <CardContent>
               <div className="space-y-3">
                 {stats?.recentActivity?.slice(0, 5).map((activity) => (
-                  <div key={activity.id} className="flex items-start gap-3 p-3 bg-[#08090c] rounded-lg">
+                  <div key={activity.id} className="flex items-start gap-3 p-3 bg-[#161616] rounded-lg">
                     <div className="w-2 h-2 bg-blue-500 rounded-full mt-2" />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-white truncate">

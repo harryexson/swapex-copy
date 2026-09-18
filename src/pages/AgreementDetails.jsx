@@ -294,19 +294,19 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
     : agreement?.party_1_name;
 
   if (isLoading) {
-    return <div className="min-h-screen bg-[#08090c] p-8">Loading...</div>;
+    return <div className="min-h-screen bg-[#161616] p-8">Loading...</div>;
   }
 
   if (!agreement) {
     return (
-      <div className="min-h-screen bg-[#08090c] p-8 flex items-center justify-center">
+      <div className="min-h-screen bg-[#161616] p-8 flex items-center justify-center">
         <p className="text-neutral-500">Agreement not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-4xl mx-auto">
         <Link to={createPageUrl("Agreements")}>
           <Button variant="ghost" className="mb-6">
@@ -329,7 +329,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
 
             {vehicles && (
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-[#08090c] p-6 rounded-xl">
+                <div className="bg-[#161616] p-6 rounded-xl">
                   <h3 className="font-semibold text-lg mb-4">Vehicle 1</h3>
                   <div className="space-y-2">
                     <p className="font-medium text-white">
@@ -342,7 +342,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                     </p>
                   </div>
                   <div className="mt-4 pt-4 border-t">
-                    <p className="text-sm font-medium text-neutral-300">Owner: {agreement.party_1_name}</p>
+                    <p className="text-sm font-medium text-neutral-400">Owner: {agreement.party_1_name}</p>
                     {agreement.party_1_signed && (
                       <div className="flex items-center gap-2 mt-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -352,7 +352,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                   </div>
                 </div>
 
-                <div className="bg-[#08090c] p-6 rounded-xl">
+                <div className="bg-[#161616] p-6 rounded-xl">
                   <h3 className="font-semibold text-lg mb-4">Vehicle 2</h3>
                   <div className="space-y-2">
                     <p className="font-medium text-white">
@@ -365,7 +365,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                     </p>
                   </div>
                   <div className="mt-4 pt-4 border-t">
-                    <p className="text-sm font-medium text-neutral-300">Owner: {agreement.party_2_name}</p>
+                    <p className="text-sm font-medium text-neutral-400">Owner: {agreement.party_2_name}</p>
                     {agreement.party_2_signed && (
                       <div className="flex items-center gap-2 mt-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -378,8 +378,8 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
             )}
 
             {agreement.terms?.cash_adjustment && agreement.terms.cash_adjustment > 0 && (
-              <Alert className="border-amber-400/20 bg-amber-400/10">
-                <AlertCircle className="w-4 h-4 text-amber-600" />
+              <Alert className="border-[#26C090]/20 bg-[#26C090]/10">
+                <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
                 <AlertDescription className="text-amber-800">
                   <strong>Cash Adjustment:</strong> ${agreement.terms.cash_adjustment.toLocaleString()} 
                   to be paid by {agreement.terms.cash_payer === 'offerer' ? agreement.party_1_name : agreement.party_2_name}
@@ -406,7 +406,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
             {canSign && (
               <Dialog open={showSignDialog} onOpenChange={setShowSignDialog}>
                 <DialogTrigger asChild>
-                  <Button className="w-full bg-amber-500 hover:bg-amber-600 py-6">
+                  <Button className="w-full bg-[#26C090] hover:bg-[#1FA87C] py-6">
                     <FileSignature className="w-5 h-5 mr-2" />
                     Sign Agreement Digitally
                   </Button>
@@ -428,7 +428,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                     <div className="space-y-3">
                       <h3 className="font-semibold text-white">Required Acknowledgments</h3>
                       
-                      <label htmlFor="acknowledgment-as-is" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#08090c]">
+                      <label htmlFor="acknowledgment-as-is" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#161616]">
                         <Checkbox
                           id="acknowledgment-as-is"
                           checked={acknowledgments.as_is}
@@ -442,7 +442,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                         </div>
                       </label>
 
-                      <label htmlFor="acknowledgment-title-transfer" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#08090c]">
+                      <label htmlFor="acknowledgment-title-transfer" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#161616]">
                         <Checkbox
                           id="acknowledgment-title-transfer"
                           checked={acknowledgments.title_transfer}
@@ -456,7 +456,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                         </div>
                       </label>
 
-                      <label htmlFor="acknowledgment-liability" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#08090c]">
+                      <label htmlFor="acknowledgment-liability" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#161616]">
                         <Checkbox
                           id="acknowledgment-liability"
                           checked={acknowledgments.liability}
@@ -470,7 +470,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                         </div>
                       </label>
 
-                      <label htmlFor="acknowledgment-inspection" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#08090c]">
+                      <label htmlFor="acknowledgment-inspection" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#161616]">
                         <Checkbox
                           id="acknowledgment-inspection"
                           checked={acknowledgments.inspection}
@@ -557,7 +557,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
           <Card className="border-none shadow-xl mb-6">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Star className="w-5 h-5 text-amber-500" />
+                <Star className="w-5 h-5 text-[#26C090]" />
                 Transaction Review
               </CardTitle>
             </CardHeader>
@@ -576,7 +576,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                   </p>
                   <Dialog open={showReviewDialog} onOpenChange={setShowReviewDialog}>
                     <DialogTrigger asChild>
-                      <Button className="bg-amber-500 hover:bg-amber-600">
+                      <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
                         <Star className="w-4 h-4 mr-2" />
                         Write a Review
                       </Button>

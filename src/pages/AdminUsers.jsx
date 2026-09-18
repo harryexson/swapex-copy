@@ -112,7 +112,7 @@ You now have full access to your account.`,
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">User Management</h1>
@@ -157,7 +157,7 @@ You now have full access to your account.`,
                       <Badge className={
                         targetUser.account_status === 'active' ? 'bg-emerald-100 text-emerald-800' :
                         targetUser.account_status === 'suspended' ? 'bg-red-100 text-red-800' :
-                        'bg-white/[0.05] text-neutral-200'
+                        'bg-[#242424] text-neutral-200'
                       }>
                         {targetUser.account_status || 'active'}
                       </Badge>

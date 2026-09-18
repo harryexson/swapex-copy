@@ -138,7 +138,7 @@ export default function VehicleDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#08090c] p-8">
+      <div className="min-h-screen bg-[#161616] p-8">
         <div className="max-w-6xl mx-auto">
           <Skeleton className="h-96 w-full mb-8 rounded-2xl" />
           <div className="grid md:grid-cols-3 gap-8">
@@ -152,14 +152,14 @@ export default function VehicleDetailsPage() {
 
   if (!vehicle) {
     return (
-      <div className="min-h-screen bg-[#08090c] p-8 flex items-center justify-center">
+      <div className="min-h-screen bg-[#161616] p-8 flex items-center justify-center">
         <p className="text-neutral-500">Vehicle not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-6xl mx-auto">
         <Link to={createPageUrl("Browse")}>
           <Button variant="ghost" className="mb-6">
@@ -193,7 +193,7 @@ export default function VehicleDetailsPage() {
             <TabsTrigger value="inspections">
               Inspection Reports
               {inspectionReports.length > 0 && (
-                <Badge className="ml-2 bg-amber-400 text-black">{inspectionReports.length}</Badge>
+                <Badge className="ml-2 bg-[#26C090] text-black">{inspectionReports.length}</Badge>
               )}
             </TabsTrigger>
           </TabsList>
@@ -263,7 +263,7 @@ export default function VehicleDetailsPage() {
                     <div className="space-y-6">
                       <div>
                         <h3 className="text-xl font-bold text-white mb-3">Description</h3>
-                        <p className="text-neutral-300 leading-relaxed">
+                        <p className="text-neutral-400 leading-relaxed">
                           {vehicle.description || 'No description provided.'}
                         </p>
                       </div>
@@ -272,19 +272,19 @@ export default function VehicleDetailsPage() {
                         <h3 className="text-xl font-bold text-white mb-3">Details</h3>
                         <div className="grid grid-cols-2 gap-4">
                           <div className="flex justify-between py-2 border-b border-white/10">
-                            <span className="text-neutral-300">VIN</span>
+                            <span className="text-neutral-400">VIN</span>
                             <span className="font-medium text-white">{vehicle.vin}</span>
                           </div>
                           <div className="flex justify-between py-2 border-b border-white/10">
-                            <span className="text-neutral-300">Color</span>
+                            <span className="text-neutral-400">Color</span>
                             <span className="font-medium text-white capitalize">{vehicle.color}</span>
                           </div>
                           <div className="flex justify-between py-2 border-b border-white/10">
-                            <span className="text-neutral-300">Body Type</span>
+                            <span className="text-neutral-400">Body Type</span>
                             <span className="font-medium text-white capitalize">{vehicle.body_type}</span>
                           </div>
                           <div className="flex justify-between py-2 border-b border-white/10">
-                            <span className="text-neutral-300">Condition</span>
+                            <span className="text-neutral-400">Condition</span>
                             <span className="font-medium text-white capitalize">{vehicle.condition}</span>
                           </div>
                         </div>
@@ -293,17 +293,17 @@ export default function VehicleDetailsPage() {
                       {vehicle.warranty_info?.has_warranty && (
                         <div>
                           <h3 className="text-xl font-bold text-white mb-3 mt-6">Warranty Coverage</h3>
-                          <div className="grid grid-cols-2 gap-4 bg-white/[0.04] p-4 rounded-xl">
+                          <div className="grid grid-cols-2 gap-4 bg-[#1F1F1F] p-4 rounded-xl">
                             <div className="flex justify-between py-2 border-b border-white/10">
-                              <span className="text-neutral-300">Type</span>
+                              <span className="text-neutral-400">Type</span>
                               <span className="font-medium text-white capitalize">{vehicle.warranty_info.warranty_type?.replace('-', ' ')}</span>
                             </div>
                             <div className="flex justify-between py-2 border-b border-white/10">
-                              <span className="text-neutral-300">Provider</span>
+                              <span className="text-neutral-400">Provider</span>
                               <span className="font-medium text-white">{vehicle.warranty_info.provider || 'N/A'}</span>
                             </div>
                             <div className="flex justify-between py-2 border-b border-white/10 col-span-2">
-                              <span className="text-neutral-300">Remaining Details</span>
+                              <span className="text-neutral-400">Remaining Details</span>
                               <span className="font-medium text-white">
                                 {vehicle.warranty_info.years_remaining ? `${vehicle.warranty_info.years_remaining} years` : ''}
                                 {vehicle.warranty_info.years_remaining && vehicle.warranty_info.mileage_remaining ? ' / ' : ''}
@@ -312,7 +312,7 @@ export default function VehicleDetailsPage() {
                               </span>
                             </div>
                             <div className="flex justify-between py-2 border-b border-white/10 col-span-2">
-                              <span className="text-neutral-300">Transferable</span>
+                              <span className="text-neutral-400">Transferable</span>
                               <span className="font-medium text-white">{vehicle.warranty_info.is_transferable ? 'Yes' : 'No'}</span>
                             </div>
                           </div>
@@ -344,14 +344,14 @@ export default function VehicleDetailsPage() {
                   <Card className="border-none shadow-lg sticky top-8">
                     <CardContent className="p-6">
                       <h3 className="text-xl font-bold text-white mb-4">Interested in a Swap?</h3>
-                      <p className="text-neutral-300 mb-6">
+                      <p className="text-neutral-400 mb-6">
                         Make an offer to the owner by selecting one of your listed vehicles.
                       </p>
                       <div className="space-y-3">
                         <Button
                           onClick={() => setShowOfferForm(true)}
                           disabled={myVehicles.length === 0}
-                          className="w-full bg-amber-400 hover:bg-amber-300 text-black rounded-xl py-6"
+                          className="w-full bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-xl py-6"
                         >
                           <Send className="w-5 h-5 mr-2" />
                           Make an Offer
@@ -377,7 +377,7 @@ export default function VehicleDetailsPage() {
                   <Card className="border-none shadow-lg sticky top-8">
                     <CardContent className="p-6">
                       <h3 className="text-xl font-bold text-white mb-4">Your Vehicle</h3>
-                      <p className="text-neutral-300 mb-6">
+                      <p className="text-neutral-400 mb-6">
                         This is your vehicle listing. You can add an inspection report to increase buyer confidence.
                       </p>
                       <Dialog open={showInspectionForm} onOpenChange={setShowInspectionForm}>
@@ -448,7 +448,7 @@ export default function VehicleDetailsPage() {
                         <Button
                           onClick={handleSubmitOffer}
                           disabled={createOfferMutation.isPending}
-                          className="flex-1 bg-amber-400 hover:bg-amber-300 text-black"
+                          className="flex-1 bg-[#26C090] hover:bg-[#34D6A0] text-black"
                         >
                           {createOfferMutation.isPending ? 'Sending...' : 'Send Offer'}
                         </Button>
@@ -465,7 +465,7 @@ export default function VehicleDetailsPage() {
                         href={vehicle.carfax_report_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-amber-300 hover:text-amber-700 underline"
+                        className="text-[#34D6A0] hover:text-[#1FA87C] underline"
                       >
                         View Carfax Report
                       </a>
@@ -549,7 +549,7 @@ export default function VehicleDetailsPage() {
                 <CardContent className="p-16 text-center">
                   <FileText className="w-16 h-16 text-neutral-400 mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-white mb-2">No Inspection Reports</h3>
-                  <p className="text-neutral-300 mb-6">
+                  <p className="text-neutral-400 mb-6">
                     {isOwner 
                       ? 'Add an inspection report to build trust with potential swap partners.'
                       : 'No inspection reports have been added for this vehicle yet.'}
@@ -590,7 +590,7 @@ export default function VehicleDetailsPage() {
                               <h3 className="text-lg font-bold text-white mb-2">
                                 Inspection Report #{report.report_number}
                               </h3>
-                              <p className="text-sm text-neutral-300">
+                              <p className="text-sm text-neutral-400">
                                 Conducted by {report.inspector_name || report.created_by}
                               </p>
                               <p className="text-sm text-neutral-500">

@@ -101,7 +101,7 @@ export default function AdminModeration() {
       pending: "bg-blue-100 text-blue-800",
       investigating: "bg-amber-100 text-amber-800",
       confirmed: "bg-red-100 text-red-800",
-      dismissed: "bg-white/[0.05] text-neutral-200",
+      dismissed: "bg-[#242424] text-neutral-200",
       actioned: "bg-emerald-100 text-emerald-800",
     };
     return <Badge className={styles[status] || styles.pending}>{status}</Badge>;
@@ -160,19 +160,19 @@ export default function AdminModeration() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-              <Shield className="w-8 h-8 text-amber-600" />
+              <Shield className="w-8 h-8 text-[#1FA87C]" />
               User Moderation
             </h1>
             <p className="text-neutral-400 mt-1">Flag and moderate user accounts for community safety</p>
           </div>
           <Dialog open={showFlagDialog} onOpenChange={setShowFlagDialog}>
             <DialogTrigger asChild>
-              <Button className="bg-amber-500 hover:bg-amber-600">
+              <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Flag
               </Button>
@@ -203,14 +203,14 @@ export default function AdminModeration() {
               </div>
             </CardContent>
           </Card>
-          <Card className="border-none shadow-lg bg-amber-400/10">
+          <Card className="border-none shadow-lg bg-[#26C090]/10">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-amber-600 font-medium">Investigating</p>
+                  <p className="text-sm text-[#1FA87C] font-medium">Investigating</p>
                   <p className="text-3xl font-bold text-amber-900">{stats.investigating}</p>
                 </div>
-                <Eye className="w-10 h-10 text-amber-500" />
+                <Eye className="w-10 h-10 text-[#26C090]" />
               </div>
             </CardContent>
           </Card>
@@ -318,8 +318,8 @@ export default function AdminModeration() {
                               onClick={() => setSelectedFlag(flag)}
                               className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                                 selectedFlag?.id === flag.id 
-                                  ? 'border-amber-500 bg-amber-400/10' 
-                                  : 'border-white/10 hover:border-white/15 bg-white/[0.04]'
+                                  ? 'border-[#26C090] bg-[#26C090]/10' 
+                                  : 'border-white/10 hover:border-white/10 bg-[#1F1F1F]'
                               }`}
                             >
                               <div className="flex items-start justify-between mb-2">
@@ -357,7 +357,7 @@ export default function AdminModeration() {
                       </div>
                     </CardHeader>
                     <CardContent className="p-6 space-y-4">
-                      <div className="p-4 bg-[#08090c] rounded-lg">
+                      <div className="p-4 bg-[#161616] rounded-lg">
                         <div className="flex items-center gap-2 mb-2">
                           <User className="w-4 h-4 text-neutral-500" />
                           <span className="font-medium">{selectedFlag.flagged_user_email}</span>
@@ -370,7 +370,7 @@ export default function AdminModeration() {
 
                       <div>
                         <p className="text-xs text-neutral-500 mb-1">Reason</p>
-                        <p className="text-sm text-neutral-300 bg-[#08090c] p-3 rounded-lg">{selectedFlag.reason}</p>
+                        <p className="text-sm text-neutral-400 bg-[#161616] p-3 rounded-lg">{selectedFlag.reason}</p>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4 text-sm">
@@ -445,7 +445,7 @@ export default function AdminModeration() {
                 ) : (
                   <div className="space-y-3">
                     {flaggedUsers.map(u => (
-                      <div key={u.email} className="p-4 bg-white/[0.04] rounded-xl border border-white/10">
+                      <div key={u.email} className="p-4 bg-[#1F1F1F] rounded-xl border border-white/10">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
@@ -560,7 +560,7 @@ function CreateFlagForm({ users, adminEmail, onSubmit }) {
       <Button 
         onClick={() => onSubmit(form)} 
         disabled={!form.flagged_user_email || !form.flag_type || !form.reason}
-        className="w-full bg-amber-500 hover:bg-amber-600"
+        className="w-full bg-[#26C090] hover:bg-[#1FA87C]"
       >
         Create Flag
       </Button>

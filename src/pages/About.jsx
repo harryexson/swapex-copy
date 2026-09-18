@@ -131,10 +131,10 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#08090c] text-white selection:bg-amber-500 selection:text-white">
+    <div className="min-h-screen bg-[#161616] text-white selection:bg-[#26C090] selection:text-black">
       {/* Hero Section */}
       <section className="relative pt-24 pb-20 px-6 overflow-hidden bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#26C090]/10 via-transparent to-transparent pointer-events-none" />
         
         <div className="max-w-7xl mx-auto relative z-10 text-center">
           <motion.div
@@ -142,14 +142,14 @@ export default function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30 px-4 py-1.5 text-sm font-semibold mb-6 rounded-full">
+            <Badge className="bg-[#26C090]/20 text-[#26C090] border-[#26C090]/30 px-4 py-1.5 text-sm font-semibold mb-6 rounded-full">
               <Sparkles className="w-4 h-4 mr-2" />
               The Next Evolution of Automotive Commerce
             </Badge>
 
             <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-tight max-w-4xl mx-auto mb-6">
               Pioneering the Future of{" "}
-              <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#26C090] via-[#2DD9A3] to-[#1FA87C] bg-clip-text text-transparent">
                 Vehicle Swapping & Sales
               </span>
             </h1>
@@ -160,13 +160,13 @@ export default function AboutPage() {
 
             <div className="flex flex-wrap justify-center gap-4">
               <Link to={createPageUrl("Browse")}>
-                <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-8 py-6 rounded-xl shadow-lg shadow-amber-500/20">
+                <Button size="lg" className="bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold px-8 py-6 rounded-xl shadow-lg shadow-[#26C090]/20">
                   <Repeat className="w-5 h-5 mr-2" />
                   Explore Exchange Cars
                 </Button>
               </Link>
               <Link to={createPageUrl("FreeTrial")}>
-                <Button size="lg" variant="outline" className="border-white/10 bg-[#0b0c10]/80 hover:bg-white/[0.05] text-white font-semibold px-8 py-6 rounded-xl">
+                <Button size="lg" variant="outline" className="border-white/10 bg-[#070707]/80 hover:bg-[#242424] text-white font-semibold px-8 py-6 rounded-xl">
                   Start 14-Day Free Trial
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
@@ -180,7 +180,7 @@ export default function AboutPage() {
       <section className="py-20 px-6 max-w-7xl mx-auto border-t border-white/10/60">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-lg text-amber-400 text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#26C090]/10 border border-[#26C090]/20 rounded-lg text-[#26C090] text-xs font-bold uppercase tracking-wider">
               <Award className="w-4 h-4" />
               Our Mission
             </div>
@@ -192,11 +192,11 @@ export default function AboutPage() {
             </p>
             
             <div className="grid sm:grid-cols-2 gap-4 pt-4">
-              <div className="p-4 bg-[#0b0c10]/80 border border-white/10 rounded-2xl">
+              <div className="p-4 bg-[#070707]/80 border border-white/10 rounded-2xl">
                 <h4 className="font-bold text-white text-lg mb-1">$0 Dealership Tax</h4>
                 <p className="text-xs text-neutral-400">Save up to $4,500 per trade in retail markup and dealer fees.</p>
               </div>
-              <div className="p-4 bg-[#0b0c10]/80 border border-white/10 rounded-2xl">
+              <div className="p-4 bg-[#070707]/80 border border-white/10 rounded-2xl">
                 <h4 className="font-bold text-white text-lg mb-1">100% Escrow Backed</h4>
                 <p className="text-xs text-neutral-400">Every cash difference and purchase is secured until transfer complete.</p>
               </div>
@@ -205,24 +205,24 @@ export default function AboutPage() {
 
           <div className="relative">
             <div className="p-8 bg-gradient-to-br from-slate-900 to-slate-900/50 border border-white/10 rounded-3xl shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -mr-20 -mt-20" />
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#26C090]/10 rounded-full blur-3xl -mr-20 -mt-20" />
               <h3 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
-                <Globe2 className="w-6 h-6 text-amber-400" />
+                <Globe2 className="w-6 h-6 text-[#26C090]" />
                 Our Vision
               </h3>
-              <p className="text-neutral-300 leading-relaxed mb-6">
+              <p className="text-neutral-400 leading-relaxed mb-6">
                 "To create a frictionless, borderless vehicle exchange ecosystem where driving your dream car is as dynamic and continuous as changing your mind."
               </p>
               <div className="space-y-3">
-                <div className="flex items-center gap-3 text-sm text-neutral-300">
+                <div className="flex items-center gap-3 text-sm text-neutral-400">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                   <span>Nationwide verified swap network across all 50 states</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm text-neutral-300">
+                <div className="flex items-center gap-3 text-sm text-neutral-400">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                   <span>Real-time parity valuation using live market analytics</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm text-neutral-300">
+                <div className="flex items-center gap-3 text-sm text-neutral-400">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
                   <span>Seamless digital bill of sale and title transfer coordination</span>
                 </div>
@@ -233,7 +233,7 @@ export default function AboutPage() {
       </section>
 
       {/* How It Works */}
-      <section className="py-20 px-6 bg-[#0b0c10]/40 border-t border-white/10/60">
+      <section className="py-20 px-6 bg-[#070707]/40 border-t border-white/10/60">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">How SwapeX Works</h2>
@@ -244,11 +244,11 @@ export default function AboutPage() {
             {howItWorksSteps.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div key={idx} className="p-6 bg-black/60 backdrop-blur-xl border border-white/10 hover:border-amber-500/50 rounded-2xl transition-all group relative">
-                  <div className="text-3xl font-extrabold text-slate-700 group-hover:text-amber-400 transition-colors mb-4">
+                <div key={idx} className="p-6 bg-[#070707]/85 backdrop-blur-xl border border-white/10 hover:border-[#26C090]/50 rounded-2xl transition-all group relative">
+                  <div className="text-3xl font-extrabold text-slate-700 group-hover:text-[#26C090] transition-colors mb-4">
                     {item.step}
                   </div>
-                  <div className="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 bg-[#26C090]/10 text-[#26C090] rounded-xl flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6" />
                   </div>
                   <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
@@ -275,7 +275,7 @@ export default function AboutPage() {
           {safetyFeatures.map((feat, idx) => {
             const Icon = feat.icon;
             return (
-              <Card key={idx} className="bg-[#0b0c10]/80 border-white/10 text-white rounded-2xl">
+              <Card key={idx} className="bg-[#070707]/80 border-white/10 text-white rounded-2xl">
                 <CardHeader>
                   <div className="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mb-3">
                     <Icon className="w-6 h-6" />
@@ -292,11 +292,11 @@ export default function AboutPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-20 px-6 bg-[#0b0c10]/30 border-t border-white/10/60">
+      <section className="py-20 px-6 bg-[#070707]/30 border-t border-white/10/60">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 flex items-center justify-center gap-3">
-              <HelpCircle className="w-8 h-8 text-amber-400" />
+              <HelpCircle className="w-8 h-8 text-[#26C090]" />
               Frequently Asked Questions
             </h2>
             <p className="text-neutral-400 text-sm">Everything you need to know about trading, selling, and escrow protection on SwapeX.</p>
@@ -304,8 +304,8 @@ export default function AboutPage() {
 
           <Accordion type="single" collapsible className="space-y-4">
             {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border border-white/10 bg-[#0b0c10]/80 rounded-xl px-6">
-                <AccordionTrigger className="text-white hover:text-amber-400 text-left font-semibold py-4">
+              <AccordionItem key={index} value={`item-${index}`} className="border border-white/10 bg-[#070707]/80 rounded-xl px-6">
+                <AccordionTrigger className="text-white hover:text-[#26C090] text-left font-semibold py-4">
                   {faq.q}
                 </AccordionTrigger>
                 <AccordionContent className="text-neutral-400 text-sm leading-relaxed pb-4">
@@ -321,15 +321,15 @@ export default function AboutPage() {
       <section className="py-20 px-6 max-w-7xl mx-auto border-t border-white/10/60">
         <div className="grid lg:grid-cols-2 gap-12">
           <div>
-            <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 mb-4">Concierge Support</Badge>
+            <Badge className="bg-[#26C090]/10 text-[#26C090] border-[#26C090]/20 mb-4">Concierge Support</Badge>
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Get in Touch with Our Team</h2>
             <p className="text-neutral-400 text-sm leading-relaxed mb-8">
               Whether you have questions about parity valuation, listing your collection, or escrow settlement, our specialists are available 24/7.
             </p>
 
             <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 bg-[#0b0c10]/80 border border-white/10 rounded-xl">
-                <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-lg flex items-center justify-center">
+              <div className="flex items-center gap-4 p-4 bg-[#070707]/80 border border-white/10 rounded-xl">
+                <div className="w-10 h-10 bg-[#26C090]/10 text-[#26C090] rounded-lg flex items-center justify-center">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
@@ -338,8 +338,8 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 bg-[#0b0c10]/80 border border-white/10 rounded-xl">
-                <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-lg flex items-center justify-center">
+              <div className="flex items-center gap-4 p-4 bg-[#070707]/80 border border-white/10 rounded-xl">
+                <div className="w-10 h-10 bg-[#26C090]/10 text-[#26C090] rounded-lg flex items-center justify-center">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
@@ -348,8 +348,8 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 bg-[#0b0c10]/80 border border-white/10 rounded-xl">
-                <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-lg flex items-center justify-center">
+              <div className="flex items-center gap-4 p-4 bg-[#070707]/80 border border-white/10 rounded-xl">
+                <div className="w-10 h-10 bg-[#26C090]/10 text-[#26C090] rounded-lg flex items-center justify-center">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -360,7 +360,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <Card className="bg-black/60 backdrop-blur-xl border-white/10 text-white rounded-2xl p-6 shadow-2xl">
+          <Card className="bg-[#070707]/85 backdrop-blur-xl border-white/10 text-white rounded-2xl p-6 shadow-2xl">
             <CardHeader className="px-0 pt-0">
               <CardTitle className="text-xl text-white font-bold">Send a Message</CardTitle>
               <CardDescription className="text-neutral-400 text-xs">Our concierge desk typically responds within 15 minutes.</CardDescription>
@@ -370,7 +370,7 @@ export default function AboutPage() {
                 <div className="p-8 text-center bg-emerald-500/10 border border-emerald-500/30 rounded-xl">
                   <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
                   <h3 className="text-lg font-bold text-white mb-1">Message Received!</h3>
-                  <p className="text-xs text-neutral-300">An automotive concierge agent will follow up with your inquiry shortly.</p>
+                  <p className="text-xs text-neutral-400">An automotive concierge agent will follow up with your inquiry shortly.</p>
                   <Button onClick={() => setSubmitted(false)} variant="outline" className="mt-4 border-white/10 text-xs">
                     Send Another Message
                   </Button>
@@ -378,51 +378,51 @@ export default function AboutPage() {
               ) : (
                 <form onSubmit={handleContactSubmit} className="space-y-4">
                   <div>
-                    <Label className="text-xs font-semibold text-neutral-300">Your Full Name *</Label>
+                    <Label className="text-xs font-semibold text-neutral-400">Your Full Name *</Label>
                     <Input
                       required
                       placeholder="e.g. Donna Freeman"
                       value={contactForm.name}
                       onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                      className="bg-[#08090c] border-white/10 text-white mt-1"
+                      className="bg-[#161616] border-white/10 text-white mt-1"
                     />
                   </div>
 
                   <div>
-                    <Label className="text-xs font-semibold text-neutral-300">Email Address *</Label>
+                    <Label className="text-xs font-semibold text-neutral-400">Email Address *</Label>
                     <Input
                       type="email"
                       required
                       placeholder="you@email.com"
                       value={contactForm.email}
                       onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                      className="bg-[#08090c] border-white/10 text-white mt-1"
+                      className="bg-[#161616] border-white/10 text-white mt-1"
                     />
                   </div>
 
                   <div>
-                    <Label className="text-xs font-semibold text-neutral-300">Subject</Label>
+                    <Label className="text-xs font-semibold text-neutral-400">Subject</Label>
                     <Input
                       placeholder="e.g. Escrow Inquiry / Vehicle Swap Question"
                       value={contactForm.subject}
                       onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
-                      className="bg-[#08090c] border-white/10 text-white mt-1"
+                      className="bg-[#161616] border-white/10 text-white mt-1"
                     />
                   </div>
 
                   <div>
-                    <Label className="text-xs font-semibold text-neutral-300">Your Message *</Label>
+                    <Label className="text-xs font-semibold text-neutral-400">Your Message *</Label>
                     <Textarea
                       required
                       rows={4}
                       placeholder="How can our automotive team assist you today?"
                       value={contactForm.message}
                       onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                      className="bg-[#08090c] border-white/10 text-white mt-1"
+                      className="bg-[#161616] border-white/10 text-white mt-1"
                     />
                   </div>
 
-                  <Button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+                  <Button type="submit" className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
                     Submit Message
                   </Button>
                 </form>

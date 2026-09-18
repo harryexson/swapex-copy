@@ -27,7 +27,7 @@ export default function ElevatedHeroCarCard({
       transition={{ duration: 0.25 }}
       className="w-full"
     >
-      <div className="bg-white/[0.04] rounded-[32px] p-6 sm:p-7 border border-white/10/80 shadow-[0_10px_35px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group">
+      <div className="bg-[#1F1F1F] rounded-[32px] p-6 sm:p-7 border border-white/10/80 shadow-[0_10px_35px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group">
         
         {/* Card Header: Category + Rating & Specs Stack */}
         <div className="flex items-start justify-between gap-3">
@@ -41,7 +41,7 @@ export default function ElevatedHeroCarCard({
               </span>
             </div>
             <div className="flex items-center gap-1 text-xs font-semibold text-neutral-500">
-              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              <Star className="w-3.5 h-3.5 text-[#26C090] fill-[#26C090]" />
               <span className="font-bold text-white">{rating}</span>
               <span className="text-neutral-500">({trips} Trips)</span>
             </div>
@@ -88,7 +88,7 @@ export default function ElevatedHeroCarCard({
           </div>
 
           <Link to={`${createPageUrl(vehicle.type === 'marketplace' ? "MarketplaceVehicleDetails" : "VehicleDetails")}?id=${vehicle.id}`}>
-            <Button className="bg-amber-400 hover:bg-amber-300 text-black rounded-full px-6 py-6 font-bold text-xs shadow-md flex items-center gap-2 transition-colors">
+            <Button className="bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-full px-6 py-6 font-bold text-xs shadow-md flex items-center gap-2 transition-colors">
               <span>Make an Offer</span>
               <span>🏎️</span>
             </Button>

@@ -224,7 +224,7 @@ export default function OffersPage() {
         accepted: { className: 'bg-emerald-100 text-emerald-800', icon: CheckCircle2 },
         declined: { className: 'bg-red-100 text-red-800', icon: XCircle },
         countered: { className: 'bg-blue-100 text-blue-800', icon: RefreshCw },
-        withdrawn: { className: 'bg-white/[0.05] text-neutral-200', icon: Ban },
+        withdrawn: { className: 'bg-[#242424] text-neutral-200', icon: Ban },
         completed: { className: 'bg-emerald-100 text-emerald-800', icon: CheckCircle2 },
       };
       return statusConfig[offer.status] || statusConfig.pending;
@@ -246,7 +246,7 @@ export default function OffersPage() {
               </p>
             </div>
             <StatusIcon className={`w-5 h-5 ${
-              offer.status === 'pending' ? 'text-amber-500' :
+              offer.status === 'pending' ? 'text-[#26C090]' :
               offer.status === 'accepted' ? 'text-emerald-500' :
               offer.status === 'countered' ? 'text-blue-500' :
               offer.status === 'declined' ? 'text-red-500' :
@@ -308,13 +308,13 @@ export default function OffersPage() {
 
             <div className="border-t border-white/10 pt-4">
               <p className="text-sm font-medium text-neutral-400 mb-2">Message:</p>
-              <p className="text-neutral-300">{offer.message}</p>
+              <p className="text-neutral-400">{offer.message}</p>
             </div>
 
             {offer.response_message && (
               <div className="border-t border-white/10 pt-4">
                 <p className="text-sm font-medium text-neutral-400 mb-2">Response:</p>
-                <p className="text-neutral-300">{offer.response_message}</p>
+                <p className="text-neutral-400">{offer.response_message}</p>
               </div>
             )}
 
@@ -368,7 +368,7 @@ export default function OffersPage() {
                     setShowCancelDialog(true);
                   }}
                   disabled={respondToOfferMutation.isPending}
-                  className="w-full border-white/15 text-neutral-400 hover:bg-[#08090c]"
+                  className="w-full border-white/10 text-neutral-400 hover:bg-[#161616]"
                 >
                   <Ban className="w-4 h-4 mr-2" />
                   Cancel Offer
@@ -394,7 +394,7 @@ export default function OffersPage() {
                     setShowCancelDialog(true);
                   }}
                   disabled={respondToOfferMutation.isPending}
-                  className="w-full border-white/15 text-neutral-400 hover:bg-[#08090c]"
+                  className="w-full border-white/10 text-neutral-400 hover:bg-[#161616]"
                 >
                   <Ban className="w-4 h-4 mr-2" />
                   Withdraw Offer
@@ -416,7 +416,7 @@ export default function OffersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Swap Offers</h1>
@@ -558,7 +558,7 @@ export default function OffersPage() {
         </Dialog>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-8 bg-white/[0.04] shadow-md">
+          <TabsList className="mb-8 bg-[#1F1F1F] shadow-md">
             <TabsTrigger value="received" className="px-8">
               Received ({receivedOffers.length})
             </TabsTrigger>

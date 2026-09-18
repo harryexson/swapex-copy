@@ -120,7 +120,7 @@ export default function ForgotPasswordPage() {
                   </div>
                 </div>
 
-                <Button type="submit" disabled={loading} className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+                <Button type="submit" disabled={loading} className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
                   {loading ? "Sending..." : "Send Verification Code"}
                 </Button>
 
@@ -136,7 +136,7 @@ export default function ForgotPasswordPage() {
             {step === 2 && (
               <form onSubmit={handleVerifyCode} className="space-y-4">
                 <div className="text-center mb-4">
-                  <KeyRound className="w-10 h-10 text-amber-400 mx-auto mb-2" />
+                  <KeyRound className="w-10 h-10 text-[#26C090] mx-auto mb-2" />
                   <p className="text-xs text-slate-400">Enter the 6-digit code sent to <span className="text-white font-medium">{email}</span></p>
                 </div>
 
@@ -149,15 +149,15 @@ export default function ForgotPasswordPage() {
                     placeholder="739102"
                     value={verificationCode}
                     onChange={(e) => setVerificationCode(e.target.value)}
-                    className="bg-slate-950 border-slate-800 text-center tracking-[0.5em] text-xl font-mono text-amber-400 py-5 rounded-xl"
+                    className="bg-slate-950 border-slate-800 text-center tracking-[0.5em] text-xl font-mono text-[#26C090] py-5 rounded-xl"
                   />
                 </div>
 
                 <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-center">
-                  <p className="text-[11px] text-slate-400">💡 Demo bypass code: <span className="font-mono text-amber-400 font-bold">739102</span></p>
+                  <p className="text-[11px] text-slate-400">💡 Demo bypass code: <span className="font-mono text-[#26C090] font-bold">739102</span></p>
                 </div>
 
-                <Button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+                <Button type="submit" className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
                   Verify Code
                 </Button>
 
@@ -202,7 +202,7 @@ export default function ForgotPasswordPage() {
                   </div>
                 </div>
 
-                <Button type="submit" disabled={loading} className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+                <Button type="submit" disabled={loading} className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
                   {loading ? "Updating Password..." : "Update Password & Login"}
                 </Button>
               </form>

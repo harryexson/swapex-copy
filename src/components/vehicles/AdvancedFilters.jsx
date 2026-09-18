@@ -124,14 +124,14 @@ export default function AdvancedFilters({
   ];
 
   return (
-    <Card className="bg-white/[0.03] backdrop-blur-xl border-white/10 text-white rounded-2xl shadow-xl overflow-hidden">
-      <CardHeader className="p-4 cursor-pointer hover:bg-white/[0.05] transition-colors" onClick={() => setIsExpanded(!isExpanded)}>
+    <Card className="bg-[#1F1F1F] backdrop-blur-xl border-white/10 text-white rounded-2xl shadow-xl overflow-hidden">
+      <CardHeader className="p-4 cursor-pointer hover:bg-[#242424] transition-colors" onClick={() => setIsExpanded(!isExpanded)}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Filter className="w-4 h-4 text-amber-400" />
+            <Filter className="w-4 h-4 text-[#26C090]" />
             <CardTitle className="text-sm font-bold text-white uppercase tracking-wider">Advanced Filters</CardTitle>
             {activeFiltersCount > 0 && (
-              <Badge className="bg-amber-400 text-black font-bold text-[10px] px-2 py-0.5">
+              <Badge className="bg-[#26C090] text-black font-bold text-[10px] px-2 py-0.5">
                 {activeFiltersCount} active
               </Badge>
             )}
@@ -144,7 +144,7 @@ export default function AdvancedFilters({
                 e.stopPropagation();
                 onReset();
               }}
-              className="text-xs text-neutral-500 hover:text-amber-400 h-7 px-2"
+              className="text-xs text-neutral-500 hover:text-[#26C090] h-7 px-2"
             >
               <RotateCcw className="w-3 h-3 mr-1" /> Reset
             </Button>
@@ -156,12 +156,12 @@ export default function AdvancedFilters({
       {isExpanded && (
         <CardContent className="p-4 pt-0 space-y-5">
           {/* Sub-Tabs Selector */}
-          <div className="grid grid-cols-3 gap-1 bg-white/[0.05] p-1 rounded-xl border border-white/10">
+          <div className="grid grid-cols-3 gap-1 bg-[#242424] p-1 rounded-xl border border-white/10">
             <button
               type="button"
               onClick={() => setActiveTab("vehicle")}
               className={`py-1.5 text-xs font-bold rounded-lg transition-all ${
-                activeTab === "vehicle" ? 'bg-amber-400 text-black shadow-sm' : 'text-neutral-500 hover:text-white'
+                activeTab === "vehicle" ? 'bg-[#26C090] text-black shadow-sm' : 'text-neutral-500 hover:text-white'
               }`}
             >
               Vehicle Specs
@@ -171,7 +171,7 @@ export default function AdvancedFilters({
                 type="button"
                 onClick={() => setActiveTab("swap")}
                 className={`py-1.5 text-xs font-bold rounded-lg transition-all ${
-                  activeTab === "swap" ? 'bg-amber-400 text-black shadow-sm' : 'text-neutral-500 hover:text-white'
+                  activeTab === "swap" ? 'bg-[#26C090] text-black shadow-sm' : 'text-neutral-500 hover:text-white'
                 }`}
               >
                 Swap Targets
@@ -181,7 +181,7 @@ export default function AdvancedFilters({
               type="button"
               onClick={() => setActiveTab("location")}
               className={`py-1.5 text-xs font-bold rounded-lg transition-all ${
-                activeTab === "location" ? 'bg-amber-400 text-black shadow-sm' : 'text-neutral-500 hover:text-white'
+                activeTab === "location" ? 'bg-[#26C090] text-black shadow-sm' : 'text-neutral-500 hover:text-white'
               }`}
             >
               Location & Trust
@@ -199,7 +199,7 @@ export default function AdvancedFilters({
                     placeholder="e.g. Porsche, BMW"
                     value={filters.make || ''}
                     onChange={(e) => handleFilterChange('make', e.target.value || null)}
-                    className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                    className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                   />
                 </div>
                 <div>
@@ -208,7 +208,7 @@ export default function AdvancedFilters({
                     placeholder="e.g. 911, M4, Turbo"
                     value={filters.model || ''}
                     onChange={(e) => handleFilterChange('model', e.target.value || null)}
-                    className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                    className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                   />
                 </div>
               </div>
@@ -218,10 +218,10 @@ export default function AdvancedFilters({
                 <div>
                   <Label className="text-[11px] text-neutral-500 block mb-1">Body Style</Label>
                   <Select value={filters.bodyType || 'all'} onValueChange={(v) => handleFilterChange('bodyType', v)}>
-                    <SelectTrigger className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg">
+                    <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg">
                       <SelectValue placeholder="Body Style" />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
+                    <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
                       {bodyStyles.map(s => <SelectItem key={s.value} value={s.value}>{s.label}</SelectItem>)}
                     </SelectContent>
                   </Select>
@@ -229,10 +229,10 @@ export default function AdvancedFilters({
                 <div>
                   <Label className="text-[11px] text-neutral-500 block mb-1">Fuel Type</Label>
                   <Select value={filters.fuelType || 'all'} onValueChange={(v) => handleFilterChange('fuelType', v)}>
-                    <SelectTrigger className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg">
+                    <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg">
                       <SelectValue placeholder="Fuel Type" />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
+                    <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
                       {fuelTypes.map(f => <SelectItem key={f.value} value={f.value}>{f.label}</SelectItem>)}
                     </SelectContent>
                   </Select>
@@ -244,10 +244,10 @@ export default function AdvancedFilters({
                 <div>
                   <Label className="text-[11px] text-neutral-500 block mb-1">Transmission</Label>
                   <Select value={filters.transmission || 'all'} onValueChange={(v) => handleFilterChange('transmission', v)}>
-                    <SelectTrigger className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg">
+                    <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg">
                       <SelectValue placeholder="Transmission" />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
+                    <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
                       {transmissionTypes.map(t => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
                     </SelectContent>
                   </Select>
@@ -255,10 +255,10 @@ export default function AdvancedFilters({
                 <div>
                   <Label className="text-[11px] text-neutral-500 block mb-1">Drivetrain</Label>
                   <Select value={filters.drivetrain || 'all'} onValueChange={(v) => handleFilterChange('drivetrain', v)}>
-                    <SelectTrigger className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg">
+                    <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg">
                       <SelectValue placeholder="Drivetrain" />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
+                    <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
                       {drivetrains.map(d => <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>)}
                     </SelectContent>
                   </Select>
@@ -274,14 +274,14 @@ export default function AdvancedFilters({
                     placeholder="Min Year (e.g. 2020)"
                     value={filters.minYear || ''}
                     onChange={(e) => handleFilterChange('minYear', e.target.value ? parseInt(e.target.value) : null)}
-                    className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                    className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                   />
                   <Input
                     type="number"
                     placeholder="Max Year (e.g. 2026)"
                     value={filters.maxYear || ''}
                     onChange={(e) => handleFilterChange('maxYear', e.target.value ? parseInt(e.target.value) : null)}
-                    className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                    className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                   />
                 </div>
               </div>
@@ -296,14 +296,14 @@ export default function AdvancedFilters({
                       placeholder="Min Price"
                       value={filters.minPrice || ''}
                       onChange={(e) => handleFilterChange('minPrice', e.target.value ? parseInt(e.target.value) : null)}
-                      className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                      className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                     />
                     <Input
                       type="number"
                       placeholder="Max Price"
                       value={filters.maxPrice || ''}
                       onChange={(e) => handleFilterChange('maxPrice', e.target.value ? parseInt(e.target.value) : null)}
-                      className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                      className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                     />
                   </div>
                 </div>
@@ -317,7 +317,7 @@ export default function AdvancedFilters({
                   placeholder="e.g. 30000"
                   value={filters.maxMileage || ''}
                   onChange={(e) => handleFilterChange('maxMileage', e.target.value ? parseInt(e.target.value) : null)}
-                  className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                  className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                 />
               </div>
 
@@ -328,11 +328,11 @@ export default function AdvancedFilters({
                   {['brand_new', 'excellent', 'very_good', 'good'].map((cond) => {
                     const checked = (filters.condition || []).includes(cond);
                     return (
-                      <label key={cond} className="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer">
+                      <label key={cond} className="flex items-center gap-2 text-xs text-neutral-400 cursor-pointer">
                         <Checkbox
                           checked={checked}
                           onCheckedChange={() => toggleCondition(cond)}
-                          className="border-white/20 data-[state=checked]:bg-amber-400 data-[state=checked]:text-white"
+                          className="border-white/10 data-[state=checked]:bg-[#26C090] data-[state=checked]:text-black"
                         />
                         <span className="capitalize">{cond.replace('_', ' ')}</span>
                       </label>
@@ -352,17 +352,17 @@ export default function AdvancedFilters({
                   placeholder="e.g. Ferrari, 911, Corvette"
                   value={filters.targetMake || ''}
                   onChange={(e) => handleFilterChange('targetMake', e.target.value || null)}
-                  className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                  className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                 />
               </div>
 
               <div>
                 <Label className="text-[11px] text-neutral-500 block mb-1">Swap Transaction Type</Label>
                 <Select value={filters.swapType || 'all'} onValueChange={(v) => handleFilterChange('swapType', v)}>
-                  <SelectTrigger className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg">
+                  <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg">
                     <SelectValue placeholder="Swap Type" />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
+                  <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
                     {swapTypes.map(st => <SelectItem key={st.value} value={st.value}>{st.label}</SelectItem>)}
                   </SelectContent>
                 </Select>
@@ -371,29 +371,29 @@ export default function AdvancedFilters({
               <div>
                 <Label className="text-[11px] text-neutral-500 block mb-1">Swap Window / Urgency</Label>
                 <Select value={filters.swapWindow || 'all'} onValueChange={(v) => handleFilterChange('swapWindow', v)}>
-                  <SelectTrigger className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg">
+                  <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg">
                     <SelectValue placeholder="Swap Window" />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
+                  <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
                     {swapWindows.map(sw => <SelectItem key={sw.value} value={sw.value}>{sw.label}</SelectItem>)}
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2 pt-2 border-t border-white/10">
-                <label className="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-neutral-400 cursor-pointer">
                   <Checkbox
                     checked={Boolean(filters.deliveryRequired)}
                     onCheckedChange={(checked) => handleFilterChange('deliveryRequired', checked)}
-                    className="border-white/20 data-[state=checked]:bg-amber-400 data-[state=checked]:text-white"
+                    className="border-white/10 data-[state=checked]:bg-[#26C090] data-[state=checked]:text-black"
                   />
                   <span>Enclosed Delivery Transport Required</span>
                 </label>
-                <label className="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-neutral-400 cursor-pointer">
                   <Checkbox
                     checked={Boolean(filters.collectionRequired)}
                     onCheckedChange={(checked) => handleFilterChange('collectionRequired', checked)}
-                    className="border-white/20 data-[state=checked]:bg-amber-400 data-[state=checked]:text-white"
+                    className="border-white/10 data-[state=checked]:bg-[#26C090] data-[state=checked]:text-black"
                   />
                   <span>Direct Local In-Person Collection Only</span>
                 </label>
@@ -410,7 +410,7 @@ export default function AdvancedFilters({
                   placeholder="e.g. Chicago, Detroit, Miami, New York"
                   value={filters.city || ''}
                   onChange={(e) => handleFilterChange('city', e.target.value || null)}
-                  className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                  className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                 />
               </div>
 
@@ -421,16 +421,16 @@ export default function AdvancedFilters({
                     placeholder="e.g. IL, MI, FL, NY"
                     value={filters.state || ''}
                     onChange={(e) => handleFilterChange('state', e.target.value || null)}
-                    className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg"
+                    className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg"
                   />
                 </div>
                 <div>
                   <Label className="text-[11px] text-neutral-500 block mb-1">Search Radius</Label>
                   <Select value={String(filters.distanceRadius || 'all')} onValueChange={(v) => handleFilterChange('distanceRadius', v)}>
-                    <SelectTrigger className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg">
+                    <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg">
                       <SelectValue placeholder="Radius" />
                     </SelectTrigger>
-                    <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
+                    <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
                       <SelectItem value="all">Nationwide (All)</SelectItem>
                       <SelectItem value="25">Within 25 Miles</SelectItem>
                       <SelectItem value="50">Within 50 Miles</SelectItem>
@@ -445,10 +445,10 @@ export default function AdvancedFilters({
               <div>
                 <Label className="text-[11px] text-neutral-500 block mb-1">Seller Type</Label>
                 <Select value={filters.sellerType || 'all'} onValueChange={(v) => handleFilterChange('sellerType', v)}>
-                  <SelectTrigger className="bg-white/[0.04] border-white/10 text-white text-xs h-8 rounded-lg">
+                  <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white text-xs h-8 rounded-lg">
                     <SelectValue placeholder="Seller Type" />
                   </SelectTrigger>
-                  <SelectContent className="bg-[#0d0e12] border-white/10 text-white">
+                  <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
                     <SelectItem value="all">All Sellers (Dealers & Private)</SelectItem>
                     <SelectItem value="dealer">Certified Dealers Only</SelectItem>
                     <SelectItem value="private">Private Collectors Only</SelectItem>
@@ -457,11 +457,11 @@ export default function AdvancedFilters({
               </div>
 
               <div className="space-y-2 pt-2 border-t border-white/10">
-                <label className="flex items-center gap-2 text-xs text-neutral-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-neutral-400 cursor-pointer">
                   <Checkbox
                     checked={Boolean(filters.carfaxVerified)}
                     onCheckedChange={(checked) => handleFilterChange('carfaxVerified', checked)}
-                    className="border-white/20 data-[state=checked]:bg-emerald-500 data-[state=checked]:text-white"
+                    className="border-white/10 data-[state=checked]:bg-emerald-500 data-[state=checked]:text-white"
                   />
                   <span>VinAudit Verified Vehicles Only</span>
                 </label>
@@ -474,7 +474,7 @@ export default function AdvancedFilters({
             variant="outline"
             size="sm"
             onClick={onReset}
-            className="w-full border-white/10 text-neutral-300 hover:text-white text-xs mt-2"
+            className="w-full border-white/10 text-neutral-400 hover:text-white text-xs mt-2"
           >
             Clear All Filters
           </Button>

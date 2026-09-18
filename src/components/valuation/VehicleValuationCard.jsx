@@ -53,7 +53,7 @@ export default function VehicleValuationCard({ vehicle, onValueSelect, compact =
     switch (demand) {
       case 'high': return <TrendingUp className="w-4 h-4 text-emerald-500" />;
       case 'low': return <TrendingDown className="w-4 h-4 text-red-500" />;
-      default: return <Minus className="w-4 h-4 text-amber-500" />;
+      default: return <Minus className="w-4 h-4 text-[#26C090]" />;
     }
   };
 
@@ -79,7 +79,7 @@ export default function VehicleValuationCard({ vehicle, onValueSelect, compact =
         <CardContent className={compact ? "p-4" : "p-6"}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-orange-500 rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-[#26C090] to-[#1FA87C] rounded-xl flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -90,7 +90,7 @@ export default function VehicleValuationCard({ vehicle, onValueSelect, compact =
             <Button
               onClick={getValuation}
               disabled={loading}
-              className="bg-amber-500 hover:bg-amber-600"
+              className="bg-[#26C090] hover:bg-[#1FA87C]"
             >
               {loading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -115,7 +115,7 @@ export default function VehicleValuationCard({ vehicle, onValueSelect, compact =
       <Card>
         <CardContent className="p-6">
           <div className="flex flex-col items-center justify-center py-8">
-            <Loader2 className="w-8 h-8 animate-spin text-amber-500 mb-3" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#26C090] mb-3" />
             <p className="text-slate-600">Analyzing vehicle data...</p>
             <p className="text-sm text-slate-400">This may take a few seconds</p>
           </div>
@@ -131,7 +131,7 @@ export default function VehicleValuationCard({ vehicle, onValueSelect, compact =
         animate={{ opacity: 1, y: 0 }}
       >
         <Card className="overflow-hidden">
-          <CardHeader className="bg-gradient-to-r from-amber-500 to-orange-500 text-white pb-4">
+          <CardHeader className="bg-gradient-to-r from-[#26C090] to-[#1FA87C] text-white pb-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5" />
@@ -206,7 +206,7 @@ export default function VehicleValuationCard({ vehicle, onValueSelect, compact =
                 <p className="text-xl font-bold text-amber-900">
                   {formatCurrency(valuation.swapExchangeValue?.recommended)}
                 </p>
-                <p className="text-xs text-amber-400">
+                <p className="text-xs text-amber-500">
                   {formatCurrency(valuation.swapExchangeValue?.low)} - {formatCurrency(valuation.swapExchangeValue?.high)}
                 </p>
                 {onValueSelect && (

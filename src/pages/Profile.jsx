@@ -274,14 +274,14 @@ export default function ProfilePage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#08090c] p-8">
+      <div className="min-h-screen bg-[#161616] p-8">
         <Skeleton className="h-64 w-full mb-8" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         {/* Profile Header */}
         <Card className="border-none shadow-xl mb-8">
@@ -289,7 +289,7 @@ export default function ProfilePage() {
             <div className="flex flex-col md:flex-row items-start gap-6">
               <Avatar className="w-28 h-28">
                 <AvatarImage src={user.profile_photo} />
-                <AvatarFallback className="bg-gradient-to-br from-amber-400 to-amber-600 text-white text-4xl font-bold">
+                <AvatarFallback className="bg-gradient-to-br from-[#26C090] to-[#1FA87C] text-white text-4xl font-bold">
                   {user.full_name?.[0]?.toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
@@ -327,7 +327,7 @@ export default function ProfilePage() {
                 </div>
 
                 {user.bio && (
-                  <p className="text-neutral-300 mb-4 max-w-2xl">{user.bio}</p>
+                  <p className="text-neutral-400 mb-4 max-w-2xl">{user.bio}</p>
                 )}
 
                 <div className="flex flex-wrap gap-3 mb-4">
@@ -353,7 +353,7 @@ export default function ProfilePage() {
                     <p className="text-sm text-neutral-400">Purchases</p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
+                    <Star className="w-5 h-5 text-[#26C090] fill-[#26C090]" />
                     <p className="text-2xl font-bold text-white">
                       {averageRatings?.overall || '5.0'}
                     </p>
@@ -387,7 +387,7 @@ export default function ProfilePage() {
         </Dialog>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-8 bg-white/[0.04] shadow-md w-full justify-start overflow-x-auto overflow-y-hidden whitespace-nowrap scrollbar-none py-1 h-auto flex-nowrap">
+          <TabsList className="mb-8 bg-[#1F1F1F] shadow-md w-full justify-start overflow-x-auto overflow-y-hidden whitespace-nowrap scrollbar-none py-1 h-auto flex-nowrap">
             <TabsTrigger value="overview" className="px-8">
               <User className="w-4 h-4 mr-2" />
               Overview
@@ -470,7 +470,7 @@ export default function ProfilePage() {
 
                 <div className="pt-6 border-t mt-6">
                   <h3 className="text-lg font-semibold text-white mb-4">Security Settings</h3>
-                  <form onSubmit={handlePasswordChange} className="space-y-4 max-w-md bg-[#08090c] p-6 rounded-xl border border-white/10">
+                  <form onSubmit={handlePasswordChange} className="space-y-4 max-w-md bg-[#161616] p-6 rounded-xl border border-white/10">
                     <div>
                       <Label htmlFor="new-password">New Password</Label>
                       <Input
@@ -479,7 +479,7 @@ export default function ProfilePage() {
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="mt-1 bg-white/[0.04]"
+                        className="mt-1 bg-[#1F1F1F]"
                         required
                       />
                     </div>
@@ -491,7 +491,7 @@ export default function ProfilePage() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="mt-1 bg-white/[0.04]"
+                        className="mt-1 bg-[#1F1F1F]"
                         required
                       />
                     </div>
@@ -501,7 +501,7 @@ export default function ProfilePage() {
                     {passwordSuccess && (
                       <p className="text-sm text-emerald-700 bg-emerald-50 p-2 rounded">Password updated successfully!</p>
                     )}
-                    <Button type="submit" disabled={passwordUpdating} className="bg-amber-400 hover:bg-amber-300 text-black">
+                    <Button type="submit" disabled={passwordUpdating} className="bg-[#26C090] hover:bg-[#34D6A0] text-black">
                       {passwordUpdating ? 'Updating...' : 'Update Password'}
                     </Button>
                   </form>
@@ -532,7 +532,7 @@ export default function ProfilePage() {
                             key={star}
                             className={`w-5 h-5 ${
                               star <= Math.round(parseFloat(averageRatings.overall))
-                                ? 'fill-amber-400 text-amber-400'
+                                ? 'fill-[#26C090] text-[#26C090]'
                                 : 'text-slate-300'
                             }`}
                           />
@@ -566,7 +566,7 @@ export default function ProfilePage() {
               <h2 className="text-2xl font-bold text-white">My Garage</h2>
               <Dialog open={showGarageDialog} onOpenChange={setShowGarageDialog}>
                 <DialogTrigger asChild>
-                  <Button className="bg-amber-500 hover:bg-amber-600">
+                  <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
                     <Plus className="w-4 h-4 mr-2" />
                     Add Vehicle
                   </Button>
@@ -744,7 +744,7 @@ export default function ProfilePage() {
                       <Button variant="outline" onClick={() => setShowGarageDialog(false)} className="flex-1">
                         Cancel
                       </Button>
-                      <Button onClick={handleAddGarageVehicle} className="flex-1 bg-amber-500 hover:bg-amber-600">
+                      <Button onClick={handleAddGarageVehicle} className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]">
                         Add to Garage
                       </Button>
                     </div>
@@ -761,7 +761,7 @@ export default function ProfilePage() {
                   <p className="text-neutral-400 mb-6">
                     Add vehicles you own to keep track of your collection
                   </p>
-                  <Button onClick={() => setShowGarageDialog(true)} className="bg-amber-500 hover:bg-amber-600">
+                  <Button onClick={() => setShowGarageDialog(true)} className="bg-[#26C090] hover:bg-[#1FA87C]">
                     <Plus className="w-4 h-4 mr-2" />
                     Add First Vehicle
                   </Button>
@@ -805,13 +805,13 @@ export default function ProfilePage() {
                         {vehicle.estimated_value && (
                           <div className="flex justify-between text-sm">
                             <span className="text-neutral-400">Estimated Value:</span>
-                            <span className="font-bold text-amber-600">${vehicle.estimated_value.toLocaleString()}</span>
+                            <span className="font-bold text-[#1FA87C]">${vehicle.estimated_value.toLocaleString()}</span>
                           </div>
                         )}
                       </div>
 
                       {vehicle.notes && (
-                        <p className="text-sm text-neutral-400 mb-4 p-3 bg-[#08090c] rounded-lg">
+                        <p className="text-sm text-neutral-400 mb-4 p-3 bg-[#161616] rounded-lg">
                           {vehicle.notes}
                         </p>
                       )}
@@ -837,7 +837,7 @@ export default function ProfilePage() {
               <h2 className="text-2xl font-bold text-white">My Wishlist</h2>
               <Dialog open={showWishlistDialog} onOpenChange={setShowWishlistDialog}>
                 <DialogTrigger asChild>
-                  <Button className="bg-amber-500 hover:bg-amber-600">
+                  <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
                     <Plus className="w-4 h-4 mr-2" />
                     Add to Wishlist
                   </Button>
@@ -940,7 +940,7 @@ export default function ProfilePage() {
                       <Button variant="outline" onClick={() => setShowWishlistDialog(false)} className="flex-1">
                         Cancel
                       </Button>
-                      <Button onClick={handleAddWishlistItem} className="flex-1 bg-amber-500 hover:bg-amber-600">
+                      <Button onClick={handleAddWishlistItem} className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]">
                         Add to Wishlist
                       </Button>
                     </div>
@@ -957,7 +957,7 @@ export default function ProfilePage() {
                   <p className="text-neutral-400 mb-6">
                     Add vehicles you're looking for to get matched with potential swaps or sales
                   </p>
-                  <Button onClick={() => setShowWishlistDialog(true)} className="bg-amber-500 hover:bg-amber-600">
+                  <Button onClick={() => setShowWishlistDialog(true)} className="bg-[#26C090] hover:bg-[#1FA87C]">
                     <Plus className="w-4 h-4 mr-2" />
                     Add First Item
                   </Button>
@@ -1009,7 +1009,7 @@ export default function ProfilePage() {
                         {item.max_budget && (
                           <div className="flex justify-between text-sm">
                             <span className="text-neutral-400">Max Budget:</span>
-                            <span className="font-bold text-amber-600">${item.max_budget.toLocaleString()}</span>
+                            <span className="font-bold text-[#1FA87C]">${item.max_budget.toLocaleString()}</span>
                           </div>
                         )}
                         {item.transmission !== 'any' && (
@@ -1021,7 +1021,7 @@ export default function ProfilePage() {
                       </div>
 
                       {item.notes && (
-                        <p className="text-sm text-neutral-400 p-3 bg-[#08090c] rounded-lg">
+                        <p className="text-sm text-neutral-400 p-3 bg-[#161616] rounded-lg">
                           {item.notes}
                         </p>
                       )}
@@ -1070,7 +1070,7 @@ function SubscriptionManagement({ user }) {
       trialing: 'bg-blue-100 text-blue-800',
       unpaid: 'bg-red-100 text-red-800'
     };
-    return colors[status] || 'bg-white/[0.05] text-neutral-200';
+    return colors[status] || 'bg-[#242424] text-neutral-200';
   };
 
   const getPlatformLabel = (platform) => {
@@ -1106,7 +1106,7 @@ function SubscriptionManagement({ user }) {
               Subscribe to unlock full access to SWAPEX features
             </p>
             <Link to={createPageUrl("Pricing")}>
-              <Button className="bg-amber-500 hover:bg-amber-600">
+              <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
                 View Plans
               </Button>
             </Link>
@@ -1160,7 +1160,7 @@ function SubscriptionManagement({ user }) {
                       <p className="text-sm text-neutral-400 mb-2">Plan Features:</p>
                       <ul className="space-y-1">
                         {plan.features?.slice(0, 3).map((feature, idx) => (
-                          <li key={idx} className="text-sm text-neutral-300 flex items-center gap-2">
+                          <li key={idx} className="text-sm text-neutral-400 flex items-center gap-2">
                             <span className="text-emerald-500">✓</span>
                             {feature}
                           </li>

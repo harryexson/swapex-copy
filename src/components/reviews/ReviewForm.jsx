@@ -33,7 +33,7 @@ export default function ReviewForm({ onSubmit, reviewedUserName, transactionType
             <Star
               className={`w-8 h-8 transition-colors ${
                 star <= (hovered || value)
-                  ? 'fill-amber-400 text-amber-400'
+                  ? 'fill-[#26C090] text-[#26C090]'
                   : 'text-slate-300'
               }`}
             />
@@ -143,7 +143,7 @@ export default function ReviewForm({ onSubmit, reviewedUserName, transactionType
           </label>
 
           <div className="flex gap-3 pt-4">
-            <Button type="submit" className="flex-1 bg-amber-500 hover:bg-amber-600">
+            <Button type="submit" className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]">
               Submit Review
             </Button>
           </div>

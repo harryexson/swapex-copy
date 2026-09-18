@@ -111,12 +111,12 @@ export default function DashboardFilterSidebar({
   ];
 
   return (
-    <div className={`w-full bg-white/[0.04] rounded-3xl p-5 border border-white/10 shadow-[0_4px_25px_rgba(0,0,0,0.03)] space-y-4 ${className}`}>
+    <div className={`w-full bg-[#1F1F1F] rounded-3xl p-5 border border-white/10 shadow-[0_4px_25px_rgba(0,0,0,0.03)] space-y-4 ${className}`}>
       
       {/* Sidebar Header */}
       <div className="flex items-center justify-between pb-3 border-b border-white/10">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
+          <div className="w-8 h-8 rounded-xl bg-[#26C090]/10 flex items-center justify-center text-[#26C090]">
             <Filter className="w-4 h-4" />
           </div>
           <div>
@@ -139,7 +139,7 @@ export default function DashboardFilterSidebar({
       <div className="border-b border-white/10 pb-3">
         <button
           onClick={() => toggleSection("distance")}
-          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-amber-600 transition-colors"
+          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-[#1FA87C] transition-colors"
         >
           <span>Distance</span>
           {openSections.distance ? (
@@ -172,8 +172,8 @@ export default function DashboardFilterSidebar({
                   onClick={() => onFilterChange("distanceRadius", r)}
                   className={`text-[11px] py-1 px-2 rounded-lg font-medium transition-all ${
                     (filters.distanceRadius || 50) === r
-                      ? "bg-amber-400 text-black"
-                      : "bg-white/[0.03] text-neutral-400 hover:bg-white/[0.06]"
+                      ? "bg-[#26C090] text-black"
+                      : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424]"
                   }`}
                 >
                   {r === 500 ? "All" : `${r}mi`}
@@ -188,7 +188,7 @@ export default function DashboardFilterSidebar({
       <div className="border-b border-white/10 pb-3">
         <button
           onClick={() => toggleSection("condition")}
-          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-amber-600 transition-colors"
+          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-[#1FA87C] transition-colors"
         >
           <span>Car Condition</span>
           {openSections.condition ? (
@@ -210,7 +210,7 @@ export default function DashboardFilterSidebar({
               return (
                 <label
                   key={item.id}
-                  className="flex items-center gap-2.5 text-xs text-neutral-300 hover:text-white cursor-pointer select-none"
+                  className="flex items-center gap-2.5 text-xs text-neutral-400 hover:text-white cursor-pointer select-none"
                 >
                   <Checkbox
                     checked={checked}
@@ -229,7 +229,7 @@ export default function DashboardFilterSidebar({
       <div className="border-b border-white/10 pb-3">
         <button
           onClick={() => toggleSection("brand")}
-          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-amber-600 transition-colors"
+          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-[#1FA87C] transition-colors"
         >
           <span>Brand & Model</span>
           {openSections.brand ? (
@@ -247,7 +247,7 @@ export default function DashboardFilterSidebar({
                 placeholder="Search make or model..."
                 value={filters.modelSearch || ""}
                 onChange={(e) => onFilterChange("modelSearch", e.target.value)}
-                className="h-8 pl-8 text-xs rounded-xl bg-white/[0.03] border-white/10"
+                className="h-8 pl-8 text-xs rounded-xl bg-[#1F1F1F] border-white/10"
               />
             </div>
             
@@ -260,8 +260,8 @@ export default function DashboardFilterSidebar({
                     onClick={() => handleBrandSelect(brand)}
                     className={`text-[11px] px-2.5 py-1 rounded-full font-medium transition-all ${
                       active
-                        ? "bg-amber-400 text-black shadow-sm"
-                        : "bg-white/[0.06] text-neutral-400 hover:bg-white/10"
+                        ? "bg-[#26C090] text-black shadow-sm"
+                        : "bg-[#242424] text-neutral-400 hover:bg-white/10"
                     }`}
                   >
                     {brand}
@@ -277,7 +277,7 @@ export default function DashboardFilterSidebar({
       <div className="border-b border-white/10 pb-3">
         <button
           onClick={() => toggleSection("bodyStyle")}
-          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-amber-600 transition-colors"
+          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-[#1FA87C] transition-colors"
         >
           <span>Body Style</span>
           {openSections.bodyStyle ? (
@@ -297,12 +297,12 @@ export default function DashboardFilterSidebar({
                   onClick={() => handleBodyStyleSelect(style.toLowerCase())}
                   className={`text-xs py-1.5 px-2 rounded-xl text-left font-medium transition-all flex items-center justify-between ${
                     active
-                      ? "bg-amber-50 text-amber-900 border border-amber-200 font-semibold"
-                      : "bg-white/[0.03] text-neutral-400 hover:bg-white/[0.06] border border-transparent"
+                      ? "bg-[#26C090]/10 text-[#26C090] border border-[#26C090]/20 font-semibold"
+                      : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-transparent"
                   }`}
                 >
                   <span>{style}</span>
-                  {active && <Check className="w-3 h-3 text-amber-600" />}
+                  {active && <Check className="w-3 h-3 text-[#26C090]" />}
                 </button>
               );
             })}
@@ -314,7 +314,7 @@ export default function DashboardFilterSidebar({
       <div className="border-b border-white/10 pb-3">
         <button
           onClick={() => toggleSection("pricePayment")}
-          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-amber-600 transition-colors"
+          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-[#1FA87C] transition-colors"
         >
           <span>Price & Payment</span>
           {openSections.pricePayment ? (
@@ -327,7 +327,7 @@ export default function DashboardFilterSidebar({
         {openSections.pricePayment && (
           <div className="pt-2 space-y-3.5">
             {/* Toggle: Finance vs Cash */}
-            <div className="grid grid-cols-2 p-1 bg-white/[0.06] rounded-full">
+            <div className="grid grid-cols-2 p-1 bg-[#242424] rounded-full">
               <button
                 onClick={() => {
                   setPaymentMode("finance");
@@ -359,7 +359,7 @@ export default function DashboardFilterSidebar({
             {paymentMode === "finance" ? (
               <>
                 {/* Down Payment Selector */}
-                <div className="bg-white/[0.03] p-2.5 rounded-2xl border border-white/10">
+                <div className="bg-[#1F1F1F] p-2.5 rounded-2xl border border-white/10">
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <span className="text-neutral-500 font-medium">Down Payment</span>
                     <span className="font-bold text-white">${downPayment.toLocaleString()}</span>
@@ -383,7 +383,7 @@ export default function DashboardFilterSidebar({
                 </div>
 
                 {/* Monthly Payment Selector */}
-                <div className="bg-white/[0.03] p-2.5 rounded-2xl border border-white/10">
+                <div className="bg-[#1F1F1F] p-2.5 rounded-2xl border border-white/10">
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <span className="text-neutral-500 font-medium">Monthly Payment</span>
                     <span className="font-bold text-white">${monthlyPayment}/mo</span>
@@ -415,7 +415,7 @@ export default function DashboardFilterSidebar({
                       setCreditScore(e.target.value);
                       onFilterChange("creditScore", e.target.value);
                     }}
-                    className="w-full h-8 text-xs rounded-xl bg-white/[0.03] border border-white/10 px-2.5 text-white font-medium outline-none focus:ring-1 focus:ring-amber-500"
+                    className="w-full h-8 text-xs rounded-xl bg-[#1F1F1F] border border-white/10 px-2.5 text-white font-medium outline-none focus:ring-1 focus:ring-[#26C090]"
                   >
                     <option value="excellent">Excellent (800+)</option>
                     <option value="very_good">Very Good (740 - 799)</option>
@@ -433,7 +433,7 @@ export default function DashboardFilterSidebar({
                       setTermLength(Number(e.target.value));
                       onFilterChange("termLength", Number(e.target.value));
                     }}
-                    className="w-full h-8 text-xs rounded-xl bg-white/[0.03] border border-white/10 px-2.5 text-white font-medium outline-none focus:ring-1 focus:ring-amber-500"
+                    className="w-full h-8 text-xs rounded-xl bg-[#1F1F1F] border border-white/10 px-2.5 text-white font-medium outline-none focus:ring-1 focus:ring-[#26C090]"
                   >
                     <option value={36}>36 Months</option>
                     <option value={48}>48 Months</option>
@@ -490,7 +490,7 @@ export default function DashboardFilterSidebar({
       <div className="border-b border-white/10 pb-3">
         <button
           onClick={() => toggleSection("vehicleCondition")}
-          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-amber-600 transition-colors"
+          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-[#1FA87C] transition-colors"
         >
           <span>Vehicle Verification</span>
           {openSections.vehicleCondition ? (
@@ -502,7 +502,7 @@ export default function DashboardFilterSidebar({
 
         {openSections.vehicleCondition && (
           <div className="pt-2 space-y-2">
-            <label className="flex items-center gap-2.5 text-xs text-neutral-300 hover:text-white cursor-pointer select-none">
+            <label className="flex items-center gap-2.5 text-xs text-neutral-400 hover:text-white cursor-pointer select-none">
               <Checkbox
                 checked={filters.carfaxVerified || false}
                 onCheckedChange={(c) => onFilterChange("carfaxVerified", !!c)}
@@ -513,7 +513,7 @@ export default function DashboardFilterSidebar({
                 Carfax & VinAudit Verified
               </span>
             </label>
-            <label className="flex items-center gap-2.5 text-xs text-neutral-300 hover:text-white cursor-pointer select-none">
+            <label className="flex items-center gap-2.5 text-xs text-neutral-400 hover:text-white cursor-pointer select-none">
               <Checkbox
                 checked={filters.cleanTitleOnly || false}
                 onCheckedChange={(c) => onFilterChange("cleanTitleOnly", !!c)}
@@ -521,7 +521,7 @@ export default function DashboardFilterSidebar({
               />
               <span>Clean Title Only</span>
             </label>
-            <label className="flex items-center gap-2.5 text-xs text-neutral-300 hover:text-white cursor-pointer select-none">
+            <label className="flex items-center gap-2.5 text-xs text-neutral-400 hover:text-white cursor-pointer select-none">
               <Checkbox
                 checked={filters.singleOwner || false}
                 onCheckedChange={(c) => onFilterChange("singleOwner", !!c)}
@@ -537,7 +537,7 @@ export default function DashboardFilterSidebar({
       <div className="pb-1">
         <button
           onClick={() => toggleSection("mileageYear")}
-          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-amber-600 transition-colors"
+          className="w-full flex items-center justify-between py-2 text-sm font-semibold text-white hover:text-[#1FA87C] transition-colors"
         >
           <span>Mileage & Year</span>
           {openSections.mileageYear ? (

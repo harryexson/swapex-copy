@@ -44,7 +44,7 @@ export default function SaleTransactionsPage() {
     const isComplete = transaction.seller_signed && transaction.buyer_signed;
 
     return (
-      <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
+      <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
         <CardHeader>
           <div className="flex items-start justify-between">
             <div>
@@ -55,7 +55,7 @@ export default function SaleTransactionsPage() {
                 {isSeller ? 'Selling to' : 'Buying from'} {isSeller ? transaction.buyer_name || transaction.buyer_email : transaction.seller_name || transaction.seller_email}
               </p>
             </div>
-            <Badge className={isComplete ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-black'}>
+            <Badge className={isComplete ? 'bg-emerald-500 text-white' : 'bg-[#26C090] text-black'}>
               {isComplete ? (
                 <>
                   <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -71,9 +71,9 @@ export default function SaleTransactionsPage() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="bg-white/[0.03] rounded-lg p-4">
+          <div className="bg-[#1F1F1F] rounded-lg p-4">
             <p className="text-neutral-400 text-sm mb-1">Sale Price</p>
-            <p className="text-3xl font-bold text-amber-400">
+            <p className="text-3xl font-bold text-[#26C090]">
               ${transaction.sale_price?.toLocaleString()}
             </p>
           </div>
@@ -86,7 +86,7 @@ export default function SaleTransactionsPage() {
                   ✓ Signed
                 </Badge>
               ) : (
-                <Badge variant="outline" className="text-amber-400 border-amber-400">
+                <Badge variant="outline" className="text-[#26C090] border-[#26C090]">
                   Pending
                 </Badge>
               )}
@@ -98,7 +98,7 @@ export default function SaleTransactionsPage() {
                   ✓ Signed
                 </Badge>
               ) : (
-                <Badge variant="outline" className="text-amber-400 border-amber-400">
+                <Badge variant="outline" className="text-[#26C090] border-[#26C090]">
                   Pending
                 </Badge>
               )}
@@ -120,7 +120,7 @@ export default function SaleTransactionsPage() {
           )}
 
           <Link to={`${createPageUrl("SaleAgreementDetails")}?id=${transaction.id}`}>
-            <Button variant="outline" className="w-full border-white/10 text-white hover:bg-white/[0.08]">
+            <Button variant="outline" className="w-full border-white/10 text-white hover:bg-[#242424]">
               <FileText className="w-4 h-4 mr-2" />
               View Agreement Details
             </Button>
@@ -131,11 +131,11 @@ export default function SaleTransactionsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Sale Transactions</h1>
-          <p className="text-neutral-300 text-lg">Track your ongoing vehicle sales</p>
+          <p className="text-neutral-400 text-lg">Track your ongoing vehicle sales</p>
         </div>
 
         {isLoading ? (
@@ -143,7 +143,7 @@ export default function SaleTransactionsPage() {
             <p className="text-neutral-400">Loading transactions...</p>
           </div>
         ) : transactions.length === 0 ? (
-          <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
+          <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
             <CardContent className="p-16 text-center">
               <FileText className="w-16 h-16 text-slate-600 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">No Transactions Yet</h3>

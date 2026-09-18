@@ -374,15 +374,15 @@ export default function Dashboard() {
   const fullName = user?.full_name || "Donna Freeman";
 
   return (
-    <div className="min-h-screen bg-[#08090c] text-white pb-28">
+    <div className="min-h-screen bg-[#161616] text-white pb-28">
       
       {/* ─── 1. TOP PROFILE & QUICK HUB HEADER (Matching Screen 1 Inspiration) ─── */}
-      <div className="bg-black/60 backdrop-blur-xl border-b border-white/10 sticky top-0 z-40 shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
+      <div className="bg-[#070707]/85 backdrop-blur-xl border-b border-white/10 sticky top-0 z-40 shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
           
           {/* User Avatar + Location */}
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-white/10 shadow-sm bg-amber-400 text-black flex items-center justify-center font-bold">
+            <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-white/10 shadow-sm bg-[#26C090] text-black flex items-center justify-center font-bold">
               <img 
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" 
                 alt={fullName}
@@ -410,7 +410,7 @@ export default function Dashboard() {
               className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all ${
                 activeCategoryTab === "saved"
                   ? "bg-rose-50 border-rose-200 text-rose-600"
-                  : "bg-white/[0.03] border-white/10 text-neutral-300 hover:bg-white/[0.06]"
+                  : "bg-[#1F1F1F] border-white/10 text-neutral-400 hover:bg-[#242424]"
               }`}
               aria-label="Wishlist"
             >
@@ -419,7 +419,7 @@ export default function Dashboard() {
 
             <Link to={createPageUrl("NotificationSettings")}>
               <button
-                className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/10 flex items-center justify-center text-neutral-300 hover:bg-white/[0.06] transition-all relative"
+                className="w-10 h-10 rounded-full bg-[#1F1F1F] border border-white/10 flex items-center justify-center text-neutral-400 hover:bg-[#242424] transition-all relative"
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4" />
@@ -430,7 +430,7 @@ export default function Dashboard() {
             </Link>
 
             <Link to={createPageUrl("MyVehicles")} className="hidden sm:block">
-              <Button size="sm" className="bg-amber-400 hover:bg-amber-300 text-black rounded-full text-xs font-bold px-4 h-10 shadow-sm">
+              <Button size="sm" className="bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-full text-xs font-bold px-4 h-10 shadow-sm">
                 <Plus className="w-3.5 h-3.5 mr-1" />
                 List Vehicle
               </Button>
@@ -451,13 +451,13 @@ export default function Dashboard() {
               placeholder="Search make, model, category, or features..."
               value={searchKeyword}
               onChange={(e) => setSearchKeyword(e.target.value)}
-              className="h-12 pl-11 pr-4 rounded-full bg-white/[0.04] border-white/10 shadow-sm text-sm font-medium text-white focus:ring-amber-400"
+              className="h-12 pl-11 pr-4 rounded-full bg-[#1F1F1F] border-white/10 shadow-sm text-sm font-medium text-white focus:ring-[#26C090]"
             />
           </div>
 
           <button
             onClick={() => setShowSortFilterDrawer(true)}
-            className="h-12 px-4 rounded-full bg-white/[0.04] border border-white/10 shadow-sm hover:bg-white/[0.08] flex items-center justify-center text-neutral-300 transition-all gap-2"
+            className="h-12 px-4 rounded-full bg-[#1F1F1F] border border-white/10 shadow-sm hover:bg-[#242424] flex items-center justify-center text-neutral-400 transition-all gap-2"
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span className="text-xs font-bold hidden sm:inline">Filter</span>
@@ -492,7 +492,7 @@ export default function Dashboard() {
                 className={`flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
                   active
                     ? "bg-blue-600 text-white shadow-md border-blue-600"
-                    : "bg-white/[0.04] text-neutral-300 hover:bg-white/[0.08] border border-white/10 shadow-sm"
+                    : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-white/10 shadow-sm"
                 }`}
               >
                 <span>{type.name}</span>
@@ -511,8 +511,8 @@ export default function Dashboard() {
                 onClick={() => setSelectedBrandChip(chip.name)}
                 className={`flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
                   active
-                    ? "bg-amber-400 text-black shadow-md"
-                    : "bg-white/[0.04] text-neutral-300 hover:bg-white/[0.08] border border-white/10 shadow-sm"
+                    ? "bg-[#26C090] text-black shadow-md"
+                    : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-white/10 shadow-sm"
                 }`}
               >
                 {chip.logo && (
@@ -564,7 +564,7 @@ export default function Dashboard() {
         {/* ─── QUICK ESCROW APPOINTMENT & TEST SEED BAR ─── */}
         <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[28px] p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold text-lg">
+            <div className="w-11 h-11 rounded-2xl bg-[#26C090]/20 border border-[#26C090]/30 flex items-center justify-center text-[#26C090] font-bold text-lg">
               🛡️
             </div>
             <div>
@@ -586,13 +586,13 @@ export default function Dashboard() {
                 alert(`Test data seeded successfully! Created ${res.vehiclesCreated} vehicles.`);
                 window.location.reload();
               }}
-              className="rounded-full bg-white/[0.05] text-neutral-300 border-white/10 hover:bg-white/[0.1] text-xs font-bold px-4 py-5"
+              className="rounded-full bg-[#242424] text-neutral-400 border-white/10 hover:bg-[#242424] text-xs font-bold px-4 py-5"
             >
               ⚡ Seed Test Data
             </Button>
 
             <Link to={createPageUrl("AppointmentBooking")}>
-              <Button className="rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs px-5 py-5 shadow-md">
+              <Button className="rounded-full bg-[#26C090] hover:bg-[#26C090] text-slate-950 font-black text-xs px-5 py-5 shadow-md">
                 <span>Book Appointment</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
               </Button>

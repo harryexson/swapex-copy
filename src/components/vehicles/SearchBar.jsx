@@ -115,7 +115,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onFocus={() => setShowSuggestions(true)}
-          className="bg-white/[0.04] border-white/10 text-white pl-10 pr-24 py-5 rounded-2xl text-sm focus:border-amber-500/50 shadow-inner"
+          className="bg-[#1F1F1F] border-white/10 text-white pl-10 pr-24 py-5 rounded-2xl text-sm focus:border-[#26C090]/50 shadow-inner"
         />
         <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
           {value && (
@@ -133,7 +133,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
               size="sm"
               variant="ghost"
               onClick={handleSaveCurrent}
-              className="text-xs text-amber-400 hover:text-amber-300 h-7 px-2"
+              className="text-xs text-[#26C090] hover:text-[#34D6A0] h-7 px-2"
               title="Save this search"
             >
               <Bookmark className="w-3.5 h-3.5 mr-1" /> Save
@@ -150,7 +150,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="absolute z-50 w-full mt-2 bg-[#0d0e12]/95 border border-white/10 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl"
+            className="absolute z-50 w-full mt-2 bg-[#0F0F0F]/95 border border-white/10 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-xl"
           >
             {/* Live suggestions */}
             {suggestions.length > 0 && (
@@ -163,11 +163,11 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
                     onClick={() => handleSelectQuery(s.text)}
                     className="w-full px-3 py-2 text-left hover:bg-white/10 rounded-xl transition-colors flex items-center justify-between group"
                   >
-                    <span className="text-xs font-semibold text-neutral-200 group-hover:text-amber-400 flex items-center gap-2">
+                    <span className="text-xs font-semibold text-neutral-200 group-hover:text-[#26C090] flex items-center gap-2">
                       <Search className="w-3.5 h-3.5 text-neutral-500" />
                       {s.text}
                     </span>
-                    <Badge className="bg-white/[0.06] text-[10px] text-neutral-500 capitalize">{s.type}</Badge>
+                    <Badge className="bg-[#242424] text-[10px] text-neutral-500 capitalize">{s.type}</Badge>
                   </button>
                 ))}
               </div>
@@ -185,7 +185,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
                       key={idx}
                       type="button"
                       onClick={() => handleSelectQuery(q)}
-                      className="px-2.5 py-1 bg-white/[0.04] hover:bg-amber-500/20 border border-white/10 text-[11px] font-medium text-neutral-300 hover:text-amber-400 rounded-lg transition-all"
+                      className="px-2.5 py-1 bg-[#1F1F1F] hover:bg-[#26C090]/20 border border-white/10 text-[11px] font-medium text-neutral-400 hover:text-[#26C090] rounded-lg transition-all"
                     >
                       {q}
                     </button>
@@ -195,7 +195,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
 
               <div>
                 <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                  <TrendingUp className="w-3 h-3 text-amber-400" /> Popular Swaps
+                  <TrendingUp className="w-3 h-3 text-[#26C090]" /> Popular Swaps
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {popularSearches.map((p, idx) => (
@@ -203,7 +203,7 @@ export default function SearchBar({ value, onChange, vehicles = [], placeholder,
                       key={idx}
                       type="button"
                       onClick={() => handleSelectQuery(p)}
-                      className="px-2.5 py-1 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-[11px] font-medium text-neutral-300 hover:text-white rounded-lg transition-all"
+                      className="px-2.5 py-1 bg-[#1F1F1F] hover:bg-[#242424] border border-white/10 text-[11px] font-medium text-neutral-400 hover:text-white rounded-lg transition-all"
                     >
                       {p}
                     </button>

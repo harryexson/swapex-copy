@@ -145,11 +145,11 @@ export default function AdminVehicleManagement() {
       pending_verification: 'bg-amber-100 text-amber-800',
       rejected: 'bg-red-100 text-red-800',
       flagged: 'bg-orange-100 text-orange-800',
-      inactive: 'bg-white/[0.05] text-neutral-200',
+      inactive: 'bg-[#242424] text-neutral-200',
       sold: 'bg-blue-100 text-blue-800',
-      draft: 'bg-white/[0.05] text-neutral-200',
+      draft: 'bg-[#242424] text-neutral-200',
     };
-    return colors[status] || 'bg-white/[0.05] text-neutral-200';
+    return colors[status] || 'bg-[#242424] text-neutral-200';
   };
 
   const VehicleCard = ({ vehicle }) => (
@@ -251,7 +251,7 @@ export default function AdminVehicleManagement() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Vehicle Management</h1>
@@ -341,13 +341,13 @@ export default function AdminVehicleManagement() {
           <DialogContent className="max-w-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Edit className="w-5 h-5 text-amber-500" />
+                <Edit className="w-5 h-5 text-[#26C090]" />
                 Edit Core Vehicle Information
               </DialogTitle>
             </DialogHeader>
             
-            <Alert className="border-amber-400/20 bg-amber-400/10">
-              <AlertCircle className="w-4 h-4 text-amber-600" />
+            <Alert className="border-[#26C090]/20 bg-[#26C090]/10">
+              <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
               <AlertDescription className="text-amber-800">
                 <strong>Admin Override:</strong> You are editing locked vehicle information. This should only be done with proper verification documents.
               </AlertDescription>
@@ -413,7 +413,7 @@ export default function AdminVehicleManagement() {
                 <Button
                   onClick={handleEditCoreInfo}
                   disabled={updateVehicleMutation.isPending}
-                  className="flex-1 bg-amber-500 hover:bg-amber-600"
+                  className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]"
                 >
                   <Save className="w-4 h-4 mr-2" />
                   Save Changes

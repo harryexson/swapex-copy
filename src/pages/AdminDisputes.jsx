@@ -72,14 +72,14 @@ export default function AdminDisputes() {
       mediation: "bg-indigo-100 text-indigo-800",
       resolved: "bg-emerald-100 text-emerald-800",
       escalated: "bg-red-100 text-red-800",
-      closed: "bg-white/[0.05] text-neutral-200",
+      closed: "bg-[#242424] text-neutral-200",
     };
     return <Badge className={styles[status] || styles.open}>{status?.replace(/_/g, ' ')}</Badge>;
   };
 
   const getSeverityBadge = (severity) => {
     const styles = {
-      low: "bg-white/[0.05] text-neutral-300",
+      low: "bg-[#242424] text-neutral-400",
       medium: "bg-amber-100 text-amber-700",
       high: "bg-orange-100 text-orange-700",
       critical: "bg-red-100 text-red-700",
@@ -127,12 +127,12 @@ export default function AdminDisputes() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-              <Scale className="w-8 h-8 text-amber-600" />
+              <Scale className="w-8 h-8 text-[#1FA87C]" />
               Dispute Resolution Center
             </h1>
             <p className="text-neutral-400 mt-1">Manage and resolve user conflicts</p>
@@ -152,14 +152,14 @@ export default function AdminDisputes() {
               </div>
             </CardContent>
           </Card>
-          <Card className="border-none shadow-lg bg-amber-400/10">
+          <Card className="border-none shadow-lg bg-[#26C090]/10">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-amber-600 font-medium">Under Review</p>
+                  <p className="text-sm text-[#1FA87C] font-medium">Under Review</p>
                   <p className="text-3xl font-bold text-amber-900">{stats.underReview}</p>
                 </div>
-                <Clock className="w-10 h-10 text-amber-500" />
+                <Clock className="w-10 h-10 text-[#26C090]" />
               </div>
             </CardContent>
           </Card>
@@ -245,8 +245,8 @@ export default function AdminDisputes() {
                           onClick={() => setSelectedDispute(dispute)}
                           className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                             selectedDispute?.id === dispute.id 
-                              ? 'border-amber-500 bg-amber-400/10' 
-                              : 'border-white/10 hover:border-white/15 bg-white/[0.04]'
+                              ? 'border-[#26C090] bg-[#26C090]/10' 
+                              : 'border-white/10 hover:border-white/10 bg-[#1F1F1F]'
                           }`}
                         >
                           <div className="flex items-start justify-between mb-2">
@@ -302,7 +302,7 @@ export default function AdminDisputes() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4 p-4 bg-[#08090c] rounded-lg">
+                    <div className="grid grid-cols-2 gap-4 p-4 bg-[#161616] rounded-lg">
                       <div>
                         <p className="text-xs text-neutral-500">Reporter</p>
                         <p className="font-medium text-sm">{selectedDispute.reporter_email}</p>
@@ -315,7 +315,7 @@ export default function AdminDisputes() {
 
                     <div>
                       <p className="text-xs text-neutral-500 mb-1">Description</p>
-                      <p className="text-sm text-neutral-300 bg-[#08090c] p-3 rounded-lg">
+                      <p className="text-sm text-neutral-400 bg-[#161616] p-3 rounded-lg">
                         {selectedDispute.description}
                       </p>
                     </div>
@@ -338,7 +338,7 @@ export default function AdminDisputes() {
                         <p className="text-xs text-neutral-500 mb-2">Timeline</p>
                         <div className="space-y-2 max-h-40 overflow-y-auto">
                           {selectedDispute.timeline.map((t, i) => (
-                            <div key={i} className="text-xs p-2 bg-[#08090c] rounded">
+                            <div key={i} className="text-xs p-2 bg-[#161616] rounded">
                               <p className="font-medium">{t.action}</p>
                               <p className="text-neutral-500">{new Date(t.timestamp).toLocaleString()}</p>
                             </div>

@@ -30,7 +30,7 @@ export default function AgreementsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Swap Agreements</h1>
@@ -46,7 +46,7 @@ export default function AgreementsPage() {
                 Once you accept a swap offer, legal agreements will be generated here
               </p>
               <Link to={createPageUrl("Browse")}>
-                <Button className="bg-amber-500 hover:bg-amber-600">
+                <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
                   Browse Vehicles
                 </Button>
               </Link>
@@ -81,7 +81,7 @@ export default function AgreementsPage() {
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
                       <h4 className="font-semibold text-white mb-2">Party 1</h4>
-                      <p className="text-neutral-300">{agreement.party_1_name}</p>
+                      <p className="text-neutral-400">{agreement.party_1_name}</p>
                       <p className="text-sm text-neutral-500">{agreement.party_1_email}</p>
                       {agreement.party_1_signed && (
                         <Badge variant="outline" className="mt-2 text-emerald-700 border-emerald-200">
@@ -91,7 +91,7 @@ export default function AgreementsPage() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-white mb-2">Party 2</h4>
-                      <p className="text-neutral-300">{agreement.party_2_name}</p>
+                      <p className="text-neutral-400">{agreement.party_2_name}</p>
                       <p className="text-sm text-neutral-500">{agreement.party_2_email}</p>
                       {agreement.party_2_signed && (
                         <Badge variant="outline" className="mt-2 text-emerald-700 border-emerald-200">

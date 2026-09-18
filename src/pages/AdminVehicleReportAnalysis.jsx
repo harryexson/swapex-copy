@@ -31,7 +31,7 @@ export default function AdminVehicleReportAnalysis() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <style>{`
         @media print {
           .no-print { display: none !important; }
@@ -68,7 +68,7 @@ export default function AdminVehicleReportAnalysis() {
                 <CheckCircle2 className="w-6 h-6 text-emerald-600 flex-shrink-0 mt-1" />
                 <div>
                   <p className="font-bold text-lg text-white">Recommended Provider: VinAudit</p>
-                  <p className="text-neutral-300">
+                  <p className="text-neutral-400">
                     VinAudit offers the best value at $2.49-$9.99 per report with NMVTIS certification, 
                     providing 87% cost savings compared to Carfax while maintaining comprehensive data quality.
                   </p>
@@ -76,10 +76,10 @@ export default function AdminVehicleReportAnalysis() {
               </div>
               
               <div className="flex items-start gap-3">
-                <DollarSign className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
+                <DollarSign className="w-6 h-6 text-[#1FA87C] flex-shrink-0 mt-1" />
                 <div>
                   <p className="font-bold text-lg text-white">Annual Cost Projection</p>
-                  <p className="text-neutral-300">
+                  <p className="text-neutral-400">
                     For 500 vehicles/year: VinAudit costs <strong>$1,245</strong> vs Carfax's <strong>$22,495</strong> 
                     — saving <strong>$21,250 annually</strong>.
                   </p>
@@ -90,7 +90,7 @@ export default function AdminVehicleReportAnalysis() {
                 <TrendingUp className="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" />
                 <div>
                   <p className="font-bold text-lg text-white">Implementation Status</p>
-                  <p className="text-neutral-300">
+                  <p className="text-neutral-400">
                     VinAudit is already integrated into the CarSwap codebase for the Premium Marketplace. 
                     No code changes required for Exchange platform implementation.
                   </p>
@@ -114,10 +114,10 @@ export default function AdminVehicleReportAnalysis() {
           <CardContent className="p-8">
             <div className="space-y-6">
               {/* Provider 1 */}
-              <div className="p-6 bg-amber-400/10 border-2 border-amber-400 rounded-xl">
+              <div className="p-6 bg-[#26C090]/10 border-2 border-[#26C090] rounded-xl">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-amber-400 text-black rounded-full flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 bg-[#26C090] text-black rounded-full flex items-center justify-center font-bold">
                       1
                     </div>
                     <div>
@@ -132,7 +132,7 @@ export default function AdminVehicleReportAnalysis() {
                 </div>
                 <div className="grid md:grid-cols-2 gap-4 mt-4">
                   <div>
-                    <p className="text-sm font-semibold text-neutral-300 mb-2">✅ Pros:</p>
+                    <p className="text-sm font-semibold text-neutral-400 mb-2">✅ Pros:</p>
                     <ul className="text-sm text-neutral-400 space-y-1">
                       <li>• Completely free, no credit card needed</li>
                       <li>• Legitimate NMVTIS government data</li>
@@ -141,7 +141,7 @@ export default function AdminVehicleReportAnalysis() {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-neutral-300 mb-2">❌ Cons:</p>
+                    <p className="text-sm font-semibold text-neutral-400 mb-2">❌ Cons:</p>
                     <ul className="text-sm text-neutral-400 space-y-1">
                       <li>• Less comprehensive than paid reports</li>
                       <li>• Basic data only</li>
@@ -151,7 +151,7 @@ export default function AdminVehicleReportAnalysis() {
                 </div>
                 <div className="mt-4 pt-4 border-t border-amber-300">
                   <p className="text-sm font-semibold text-white">Website: <span className="text-blue-600">https://vincheck.info</span></p>
-                  <p className="text-sm text-neutral-300 mt-1"><strong>Best For:</strong> Free screening tier, multiple vehicle checks, budget-conscious users</p>
+                  <p className="text-sm text-neutral-400 mt-1"><strong>Best For:</strong> Free screening tier, multiple vehicle checks, budget-conscious users</p>
                 </div>
               </div>
 
@@ -172,15 +172,15 @@ export default function AdminVehicleReportAnalysis() {
                     <Badge className="bg-blue-600 text-white mt-1">Recommended</Badge>
                   </div>
                 </div>
-                <div className="bg-white/[0.04] p-4 rounded-lg mb-4">
+                <div className="bg-[#1F1F1F] p-4 rounded-lg mb-4">
                   <p className="font-semibold text-white mb-2">Pricing Tiers:</p>
                   <div className="grid md:grid-cols-3 gap-3 text-sm">
-                    <div className="text-center p-3 bg-[#08090c] rounded">
+                    <div className="text-center p-3 bg-[#161616] rounded">
                       <p className="font-bold text-white">Single Report</p>
                       <p className="text-2xl font-bold text-blue-600">$9.99</p>
                       <p className="text-xs text-neutral-400">$4.99 with coupon</p>
                     </div>
-                    <div className="text-center p-3 bg-[#08090c] rounded">
+                    <div className="text-center p-3 bg-[#161616] rounded">
                       <p className="font-bold text-white">5 Reports</p>
                       <p className="text-2xl font-bold text-blue-600">$19.99</p>
                       <p className="text-xs text-neutral-400">$4.00 per report</p>
@@ -199,7 +199,7 @@ export default function AdminVehicleReportAnalysis() {
                 </div>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm font-semibold text-neutral-300 mb-2">✅ Pros:</p>
+                    <p className="text-sm font-semibold text-neutral-400 mb-2">✅ Pros:</p>
                     <ul className="text-sm text-neutral-400 space-y-1">
                       <li>• Already integrated in CarSwap code</li>
                       <li>• NMVTIS-approved government certified</li>
@@ -211,7 +211,7 @@ export default function AdminVehicleReportAnalysis() {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-neutral-300 mb-2">Coverage Includes:</p>
+                    <p className="text-sm font-semibold text-neutral-400 mb-2">Coverage Includes:</p>
                     <ul className="text-sm text-neutral-400 space-y-1">
                       <li>• Accident history</li>
                       <li>• Title problems & brands</li>
@@ -225,12 +225,12 @@ export default function AdminVehicleReportAnalysis() {
                 </div>
                 <div className="mt-4 pt-4 border-t border-blue-300">
                   <p className="text-sm font-semibold text-white">Website: <span className="text-blue-600">https://www.vinaudit.com</span></p>
-                  <p className="text-sm text-neutral-300 mt-1"><strong>Best For:</strong> Primary platform solution, bulk purchases, comprehensive reports</p>
+                  <p className="text-sm text-neutral-400 mt-1"><strong>Best For:</strong> Primary platform solution, bulk purchases, comprehensive reports</p>
                 </div>
               </div>
 
               {/* Provider 3 */}
-              <div className="p-6 bg-[#08090c] border-2 border-white/15 rounded-xl">
+              <div className="p-6 bg-[#161616] border-2 border-white/10 rounded-xl">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-slate-500 text-white rounded-full flex items-center justify-center font-bold">
@@ -248,7 +248,7 @@ export default function AdminVehicleReportAnalysis() {
                 </div>
                 <div className="grid md:grid-cols-2 gap-4 mt-4">
                   <div>
-                    <p className="text-sm font-semibold text-neutral-300 mb-2">✅ Pros:</p>
+                    <p className="text-sm font-semibold text-neutral-400 mb-2">✅ Pros:</p>
                     <ul className="text-sm text-neutral-400 space-y-1">
                       <li>• Cheapest comprehensive paid option</li>
                       <li>• NMVTIS-approved</li>
@@ -257,7 +257,7 @@ export default function AdminVehicleReportAnalysis() {
                     </ul>
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-neutral-300 mb-2">Coverage:</p>
+                    <p className="text-sm font-semibold text-neutral-400 mb-2">Coverage:</p>
                     <ul className="text-sm text-neutral-400 space-y-1">
                       <li>• Full title & history</li>
                       <li>• Lien checks</li>
@@ -266,14 +266,14 @@ export default function AdminVehicleReportAnalysis() {
                     </ul>
                   </div>
                 </div>
-                <div className="mt-4 pt-4 border-t border-white/15">
+                <div className="mt-4 pt-4 border-t border-white/10">
                   <p className="text-sm font-semibold text-white">Website: <span className="text-blue-600">https://www.vindata.com</span></p>
-                  <p className="text-sm text-neutral-300 mt-1"><strong>Best For:</strong> Extremely high-volume needs, absolute lowest cost</p>
+                  <p className="text-sm text-neutral-400 mt-1"><strong>Best For:</strong> Extremely high-volume needs, absolute lowest cost</p>
                 </div>
               </div>
 
               {/* Provider 4 */}
-              <div className="p-6 bg-[#08090c] border border-white/15 rounded-xl">
+              <div className="p-6 bg-[#161616] border border-white/10 rounded-xl">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-slate-400 text-white rounded-full flex items-center justify-center font-bold">
@@ -293,7 +293,7 @@ export default function AdminVehicleReportAnalysis() {
               </div>
 
               {/* Provider 5 */}
-              <div className="p-6 bg-[#08090c] border border-white/15 rounded-xl">
+              <div className="p-6 bg-[#161616] border border-white/10 rounded-xl">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-slate-400 text-white rounded-full flex items-center justify-center font-bold">
@@ -323,79 +323,79 @@ export default function AdminVehicleReportAnalysis() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="bg-white/[0.05]">
-                    <th className="border border-white/15 p-3 text-left font-semibold">Provider</th>
-                    <th className="border border-white/15 p-3 text-center font-semibold">Single Report</th>
-                    <th className="border border-white/15 p-3 text-center font-semibold">5 Reports</th>
-                    <th className="border border-white/15 p-3 text-center font-semibold">10 Reports</th>
-                    <th className="border border-white/15 p-3 text-center font-semibold">Type</th>
-                    <th className="border border-white/15 p-3 text-center font-semibold">NMVTIS</th>
+                  <tr className="bg-[#242424]">
+                    <th className="border border-white/10 p-3 text-left font-semibold">Provider</th>
+                    <th className="border border-white/10 p-3 text-center font-semibold">Single Report</th>
+                    <th className="border border-white/10 p-3 text-center font-semibold">5 Reports</th>
+                    <th className="border border-white/10 p-3 text-center font-semibold">10 Reports</th>
+                    <th className="border border-white/10 p-3 text-center font-semibold">Type</th>
+                    <th className="border border-white/10 p-3 text-center font-semibold">NMVTIS</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="bg-amber-400/10">
-                    <td className="border border-white/15 p-3 font-semibold">VINCheck.info</td>
-                    <td className="border border-white/15 p-3 text-center text-emerald-600 font-bold">FREE</td>
-                    <td className="border border-white/15 p-3 text-center text-emerald-600 font-bold">FREE</td>
-                    <td className="border border-white/15 p-3 text-center text-emerald-600 font-bold">FREE</td>
-                    <td className="border border-white/15 p-3 text-center">Basic</td>
-                    <td className="border border-white/15 p-3 text-center">✅</td>
+                  <tr className="bg-[#26C090]/10">
+                    <td className="border border-white/10 p-3 font-semibold">VINCheck.info</td>
+                    <td className="border border-white/10 p-3 text-center text-emerald-600 font-bold">FREE</td>
+                    <td className="border border-white/10 p-3 text-center text-emerald-600 font-bold">FREE</td>
+                    <td className="border border-white/10 p-3 text-center text-emerald-600 font-bold">FREE</td>
+                    <td className="border border-white/10 p-3 text-center">Basic</td>
+                    <td className="border border-white/10 p-3 text-center">✅</td>
                   </tr>
                   <tr className="bg-blue-50">
-                    <td className="border border-white/15 p-3 font-semibold">VinAudit ⭐</td>
-                    <td className="border border-white/15 p-3 text-center font-bold">$9.99<br/><span className="text-xs text-neutral-400">($4.99 w/coupon)</span></td>
-                    <td className="border border-white/15 p-3 text-center font-bold">$19.99<br/><span className="text-xs text-neutral-400">($4.00/ea)</span></td>
-                    <td className="border border-white/15 p-3 text-center font-bold text-blue-600">$24.99<br/><span className="text-xs text-emerald-600">($2.49/ea)</span></td>
-                    <td className="border border-white/15 p-3 text-center">Full</td>
-                    <td className="border border-white/15 p-3 text-center">✅</td>
+                    <td className="border border-white/10 p-3 font-semibold">VinAudit ⭐</td>
+                    <td className="border border-white/10 p-3 text-center font-bold">$9.99<br/><span className="text-xs text-neutral-400">($4.99 w/coupon)</span></td>
+                    <td className="border border-white/10 p-3 text-center font-bold">$19.99<br/><span className="text-xs text-neutral-400">($4.00/ea)</span></td>
+                    <td className="border border-white/10 p-3 text-center font-bold text-blue-600">$24.99<br/><span className="text-xs text-emerald-600">($2.49/ea)</span></td>
+                    <td className="border border-white/10 p-3 text-center">Full</td>
+                    <td className="border border-white/10 p-3 text-center">✅</td>
                   </tr>
                   <tr>
-                    <td className="border border-white/15 p-3">VINData</td>
-                    <td className="border border-white/15 p-3 text-center font-bold">$3.49</td>
-                    <td className="border border-white/15 p-3 text-center">Bulk pricing</td>
-                    <td className="border border-white/15 p-3 text-center">Bulk pricing</td>
-                    <td className="border border-white/15 p-3 text-center">Full</td>
-                    <td className="border border-white/15 p-3 text-center">✅</td>
+                    <td className="border border-white/10 p-3">VINData</td>
+                    <td className="border border-white/10 p-3 text-center font-bold">$3.49</td>
+                    <td className="border border-white/10 p-3 text-center">Bulk pricing</td>
+                    <td className="border border-white/10 p-3 text-center">Bulk pricing</td>
+                    <td className="border border-white/10 p-3 text-center">Full</td>
+                    <td className="border border-white/10 p-3 text-center">✅</td>
                   </tr>
                   <tr>
-                    <td className="border border-white/15 p-3">VINSmart</td>
-                    <td className="border border-white/15 p-3 text-center">$5.99</td>
-                    <td className="border border-white/15 p-3 text-center">Discounts</td>
-                    <td className="border border-white/15 p-3 text-center">Discounts</td>
-                    <td className="border border-white/15 p-3 text-center">Full</td>
-                    <td className="border border-white/15 p-3 text-center">✅</td>
+                    <td className="border border-white/10 p-3">VINSmart</td>
+                    <td className="border border-white/10 p-3 text-center">$5.99</td>
+                    <td className="border border-white/10 p-3 text-center">Discounts</td>
+                    <td className="border border-white/10 p-3 text-center">Discounts</td>
+                    <td className="border border-white/10 p-3 text-center">Full</td>
+                    <td className="border border-white/10 p-3 text-center">✅</td>
                   </tr>
                   <tr>
-                    <td className="border border-white/15 p-3">VINSCRIBE</td>
-                    <td className="border border-white/15 p-3 text-center">$12</td>
-                    <td className="border border-white/15 p-3 text-center">—</td>
-                    <td className="border border-white/15 p-3 text-center">—</td>
-                    <td className="border border-white/15 p-3 text-center">Full</td>
-                    <td className="border border-white/15 p-3 text-center">❓</td>
+                    <td className="border border-white/10 p-3">VINSCRIBE</td>
+                    <td className="border border-white/10 p-3 text-center">$12</td>
+                    <td className="border border-white/10 p-3 text-center">—</td>
+                    <td className="border border-white/10 p-3 text-center">—</td>
+                    <td className="border border-white/10 p-3 text-center">Full</td>
+                    <td className="border border-white/10 p-3 text-center">❓</td>
                   </tr>
                   <tr>
-                    <td className="border border-white/15 p-3">CheckThatVIN</td>
-                    <td className="border border-white/15 p-3 text-center">$14.99</td>
-                    <td className="border border-white/15 p-3 text-center">—</td>
-                    <td className="border border-white/15 p-3 text-center">—</td>
-                    <td className="border border-white/15 p-3 text-center">Full</td>
-                    <td className="border border-white/15 p-3 text-center">✅</td>
+                    <td className="border border-white/10 p-3">CheckThatVIN</td>
+                    <td className="border border-white/10 p-3 text-center">$14.99</td>
+                    <td className="border border-white/10 p-3 text-center">—</td>
+                    <td className="border border-white/10 p-3 text-center">—</td>
+                    <td className="border border-white/10 p-3 text-center">Full</td>
+                    <td className="border border-white/10 p-3 text-center">✅</td>
                   </tr>
                   <tr>
-                    <td className="border border-white/15 p-3">AutoCheck</td>
-                    <td className="border border-white/15 p-3 text-center">$24.99</td>
-                    <td className="border border-white/15 p-3 text-center">$49.99</td>
-                    <td className="border border-white/15 p-3 text-center">—</td>
-                    <td className="border border-white/15 p-3 text-center">Full</td>
-                    <td className="border border-white/15 p-3 text-center">❌</td>
+                    <td className="border border-white/10 p-3">AutoCheck</td>
+                    <td className="border border-white/10 p-3 text-center">$24.99</td>
+                    <td className="border border-white/10 p-3 text-center">$49.99</td>
+                    <td className="border border-white/10 p-3 text-center">—</td>
+                    <td className="border border-white/10 p-3 text-center">Full</td>
+                    <td className="border border-white/10 p-3 text-center">❌</td>
                   </tr>
                   <tr className="bg-red-50">
-                    <td className="border border-white/15 p-3 font-semibold">Carfax</td>
-                    <td className="border border-white/15 p-3 text-center font-bold text-red-600">$44.99</td>
-                    <td className="border border-white/15 p-3 text-center font-bold text-red-600">$59.99</td>
-                    <td className="border border-white/15 p-3 text-center font-bold text-red-600">$99.99</td>
-                    <td className="border border-white/15 p-3 text-center">Full</td>
-                    <td className="border border-white/15 p-3 text-center">❌</td>
+                    <td className="border border-white/10 p-3 font-semibold">Carfax</td>
+                    <td className="border border-white/10 p-3 text-center font-bold text-red-600">$44.99</td>
+                    <td className="border border-white/10 p-3 text-center font-bold text-red-600">$59.99</td>
+                    <td className="border border-white/10 p-3 text-center font-bold text-red-600">$99.99</td>
+                    <td className="border border-white/10 p-3 text-center">Full</td>
+                    <td className="border border-white/10 p-3 text-center">❌</td>
                   </tr>
                 </tbody>
               </table>
@@ -425,11 +425,11 @@ export default function AdminVehicleReportAnalysis() {
                     
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
-                        <span className="text-neutral-300">VinAudit @ $2.49/report:</span>
+                        <span className="text-neutral-400">VinAudit @ $2.49/report:</span>
                         <span className="text-xl font-bold text-blue-600">$1,245/year</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-neutral-300">Carfax @ $44.99/report:</span>
+                        <span className="text-neutral-400">Carfax @ $44.99/report:</span>
                         <span className="text-xl font-bold text-red-600">$22,495/year</span>
                       </div>
                       <div className="pt-3 border-t-2 border-blue-300">
@@ -448,11 +448,11 @@ export default function AdminVehicleReportAnalysis() {
                     
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
-                        <span className="text-neutral-300">VinAudit @ $2.49/report:</span>
+                        <span className="text-neutral-400">VinAudit @ $2.49/report:</span>
                         <span className="text-xl font-bold text-blue-600">$498/year</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-neutral-300">Carfax @ $44.99/report:</span>
+                        <span className="text-neutral-400">Carfax @ $44.99/report:</span>
                         <span className="text-xl font-bold text-red-600">$8,998/year</span>
                       </div>
                       <div className="pt-3 border-t-2 border-purple-300">
@@ -485,7 +485,7 @@ export default function AdminVehicleReportAnalysis() {
                 <h3 className="text-xl font-bold text-white mb-4">Per-Report Cost Breakdown</h3>
                 
                 <div className="space-y-3">
-                  <div className="p-4 bg-[#08090c] rounded-lg flex justify-between items-center">
+                  <div className="p-4 bg-[#161616] rounded-lg flex justify-between items-center">
                     <div>
                       <p className="font-semibold text-white">VinAudit (10-pack best value)</p>
                       <p className="text-sm text-neutral-400">NMVTIS-approved comprehensive report</p>
@@ -493,7 +493,7 @@ export default function AdminVehicleReportAnalysis() {
                     <p className="text-2xl font-bold text-blue-600">$2.49</p>
                   </div>
 
-                  <div className="p-4 bg-[#08090c] rounded-lg flex justify-between items-center">
+                  <div className="p-4 bg-[#161616] rounded-lg flex justify-between items-center">
                     <div>
                       <p className="font-semibold text-white">VINData</p>
                       <p className="text-sm text-neutral-400">NMVTIS-approved basic comprehensive</p>
@@ -501,7 +501,7 @@ export default function AdminVehicleReportAnalysis() {
                     <p className="text-2xl font-bold text-neutral-400">$3.49</p>
                   </div>
 
-                  <div className="p-4 bg-[#08090c] rounded-lg flex justify-between items-center">
+                  <div className="p-4 bg-[#161616] rounded-lg flex justify-between items-center">
                     <div>
                       <p className="font-semibold text-white">VinAudit (5-pack)</p>
                       <p className="text-sm text-neutral-400">Good for moderate volume</p>
@@ -524,7 +524,7 @@ export default function AdminVehicleReportAnalysis() {
 
         {/* Implementation Strategy */}
         <Card className="border-none shadow-xl mb-8">
-          <CardHeader className="bg-gradient-to-r from-amber-600 to-amber-700 text-white">
+          <CardHeader className="bg-gradient-to-r from-[#26C090] to-[#1FA87C] text-white">
             <CardTitle className="text-2xl flex items-center gap-2">
               <TrendingUp className="w-6 h-6" />
               Recommended Implementation Strategy
@@ -543,7 +543,7 @@ export default function AdminVehicleReportAnalysis() {
                       </div>
                       <div>
                         <h4 className="text-lg font-bold text-white mb-2">Tier 1: Free Screening (VINCheck.info)</h4>
-                        <ul className="text-sm text-neutral-300 space-y-1">
+                        <ul className="text-sm text-neutral-400 space-y-1">
                           <li>• Users check their vehicle for FREE before listing</li>
                           <li>• Catches major issues (salvage, flood, theft)</li>
                           <li>• Reduces platform liability</li>
@@ -562,7 +562,7 @@ export default function AdminVehicleReportAnalysis() {
                       </div>
                       <div>
                         <h4 className="text-lg font-bold text-white mb-2">Tier 2: Platform Verification (VinAudit) ⭐</h4>
-                        <ul className="text-sm text-neutral-300 space-y-1">
+                        <ul className="text-sm text-neutral-400 space-y-1">
                           <li>• CarSwap purchases report when listing is approved</li>
                           <li>• Full comprehensive history included</li>
                           <li>• Professional report shared with interested buyers</li>
@@ -581,7 +581,7 @@ export default function AdminVehicleReportAnalysis() {
                       </div>
                       <div>
                         <h4 className="text-lg font-bold text-white mb-2">Tier 3: Premium Option (User Choice)</h4>
-                        <ul className="text-sm text-neutral-300 space-y-1">
+                        <ul className="text-sm text-neutral-400 space-y-1">
                           <li>• Users can upgrade to Carfax if they prefer</li>
                           <li>• Platform doesn't pay for these</li>
                           <li>• Optional add-on for brand preference</li>
@@ -594,28 +594,28 @@ export default function AdminVehicleReportAnalysis() {
                 </div>
               </div>
 
-              <div className="p-6 bg-amber-400/10 border-2 border-amber-400 rounded-xl">
+              <div className="p-6 bg-[#26C090]/10 border-2 border-[#26C090] rounded-xl">
                 <h4 className="font-bold text-lg text-white mb-3">📋 Action Items</h4>
                 <div className="space-y-2">
                   <div className="flex items-start gap-2">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-neutral-300"><strong>Keep VinAudit</strong> - Already integrated for marketplace</p>
+                    <p className="text-neutral-400"><strong>Keep VinAudit</strong> - Already integrated for marketplace</p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-neutral-300"><strong>Add VINCheck.info</strong> - Implement as free screening option</p>
+                    <AlertCircle className="w-5 h-5 text-[#1FA87C] flex-shrink-0 mt-0.5" />
+                    <p className="text-neutral-400"><strong>Add VINCheck.info</strong> - Implement as free screening option</p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-neutral-300"><strong>Sign up for VinAudit Dealer Program</strong> - $20/month + $1/report for unlimited access</p>
+                    <AlertCircle className="w-5 h-5 text-[#1FA87C] flex-shrink-0 mt-0.5" />
+                    <p className="text-neutral-400"><strong>Sign up for VinAudit Dealer Program</strong> - $20/month + $1/report for unlimited access</p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-neutral-300"><strong>Update UI</strong> - Display both free and paid verification options</p>
+                    <AlertCircle className="w-5 h-5 text-[#1FA87C] flex-shrink-0 mt-0.5" />
+                    <p className="text-neutral-400"><strong>Update UI</strong> - Display both free and paid verification options</p>
                   </div>
                   <div className="flex items-start gap-2">
-                    <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-neutral-300"><strong>Consider VINData</strong> - Alternative if absolute lowest cost is critical ($3.49 vs $9.99)</p>
+                    <AlertCircle className="w-5 h-5 text-[#1FA87C] flex-shrink-0 mt-0.5" />
+                    <p className="text-neutral-400"><strong>Consider VINData</strong> - Alternative if absolute lowest cost is critical ($3.49 vs $9.99)</p>
                   </div>
                 </div>
               </div>
@@ -631,37 +631,37 @@ export default function AdminVehicleReportAnalysis() {
           <CardContent className="p-8">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-white/[0.05]">
-                  <th className="border border-white/15 p-3 text-left font-semibold">Provider</th>
-                  <th className="border border-white/15 p-3 text-center font-semibold">Monthly Fee</th>
-                  <th className="border border-white/15 p-3 text-center font-semibold">Per Report</th>
-                  <th className="border border-white/15 p-3 text-center font-semibold">Unlimited</th>
+                <tr className="bg-[#242424]">
+                  <th className="border border-white/10 p-3 text-left font-semibold">Provider</th>
+                  <th className="border border-white/10 p-3 text-center font-semibold">Monthly Fee</th>
+                  <th className="border border-white/10 p-3 text-center font-semibold">Per Report</th>
+                  <th className="border border-white/10 p-3 text-center font-semibold">Unlimited</th>
                 </tr>
               </thead>
               <tbody>
                 <tr className="bg-blue-50">
-                  <td className="border border-white/15 p-3 font-semibold">VinAudit ⭐</td>
-                  <td className="border border-white/15 p-3 text-center font-bold">$20</td>
-                  <td className="border border-white/15 p-3 text-center font-bold">$1.00</td>
-                  <td className="border border-white/15 p-3 text-center">✅</td>
+                  <td className="border border-white/10 p-3 font-semibold">VinAudit ⭐</td>
+                  <td className="border border-white/10 p-3 text-center font-bold">$20</td>
+                  <td className="border border-white/10 p-3 text-center font-bold">$1.00</td>
+                  <td className="border border-white/10 p-3 text-center">✅</td>
                 </tr>
                 <tr>
-                  <td className="border border-white/15 p-3">VINData</td>
-                  <td className="border border-white/15 p-3 text-center">Contact for pricing</td>
-                  <td className="border border-white/15 p-3 text-center">Bulk rates</td>
-                  <td className="border border-white/15 p-3 text-center">✅</td>
+                  <td className="border border-white/10 p-3">VINData</td>
+                  <td className="border border-white/10 p-3 text-center">Contact for pricing</td>
+                  <td className="border border-white/10 p-3 text-center">Bulk rates</td>
+                  <td className="border border-white/10 p-3 text-center">✅</td>
                 </tr>
                 <tr className="bg-red-50">
-                  <td className="border border-white/15 p-3">Carfax</td>
-                  <td className="border border-white/15 p-3 text-center font-bold text-red-600">$399+</td>
-                  <td className="border border-white/15 p-3 text-center">Varies</td>
-                  <td className="border border-white/15 p-3 text-center">✅</td>
+                  <td className="border border-white/10 p-3">Carfax</td>
+                  <td className="border border-white/10 p-3 text-center font-bold text-red-600">$399+</td>
+                  <td className="border border-white/10 p-3 text-center">Varies</td>
+                  <td className="border border-white/10 p-3 text-center">✅</td>
                 </tr>
               </tbody>
             </table>
             <div className="mt-6 p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
               <p className="font-bold text-white">🏆 Winner: VinAudit Dealer Program</p>
-              <p className="text-neutral-300 mt-1">$20/month + $1/report = Unlimited reports for $21-$100+/month depending on volume</p>
+              <p className="text-neutral-400 mt-1">$20/month + $1/report = Unlimited reports for $21-$100+/month depending on volume</p>
               <p className="text-sm text-blue-700 mt-2">Example: 100 reports/month = $120 total vs Carfax's $4,499</p>
             </div>
           </CardContent>
@@ -676,25 +676,25 @@ export default function AdminVehicleReportAnalysis() {
             <div className="space-y-4">
               <div className="p-4 bg-red-50 rounded-lg">
                 <p className="font-semibold text-white mb-2">Carfax Canada</p>
-                <p className="text-neutral-300">Price: <span className="text-2xl font-bold text-red-600">$49.99 CAD</span> (~$70 USD)</p>
+                <p className="text-neutral-400">Price: <span className="text-2xl font-bold text-red-600">$49.99 CAD</span> (~$70 USD)</p>
                 <p className="text-sm text-neutral-400 mt-1">Most expensive option for Canadian vehicles</p>
               </div>
 
               <div className="p-4 bg-blue-50 rounded-lg border-2 border-blue-400">
                 <p className="font-semibold text-white mb-2">VinAudit ⭐ Recommended</p>
-                <p className="text-neutral-300">Price: <span className="text-2xl font-bold text-blue-600">$2.49-$9.99 USD</span></p>
+                <p className="text-neutral-400">Price: <span className="text-2xl font-bold text-blue-600">$2.49-$9.99 USD</span></p>
                 <p className="text-sm text-emerald-700 font-semibold mt-1">✅ Works internationally, same pricing, 85% cheaper</p>
               </div>
 
-              <div className="p-4 bg-[#08090c] rounded-lg">
+              <div className="p-4 bg-[#161616] rounded-lg">
                 <p className="font-semibold text-white mb-2">CarProof</p>
-                <p className="text-neutral-300">Price: <span className="text-xl font-bold text-neutral-400">$49.99 CAD</span></p>
+                <p className="text-neutral-400">Price: <span className="text-xl font-bold text-neutral-400">$49.99 CAD</span></p>
                 <p className="text-sm text-neutral-400 mt-1">Canadian alternative to Carfax, similar pricing</p>
               </div>
 
-              <div className="p-4 bg-[#08090c] rounded-lg">
+              <div className="p-4 bg-[#161616] rounded-lg">
                 <p className="font-semibold text-white mb-2">AutoCheck</p>
-                <p className="text-neutral-300 text-red-600">❌ Not available in Canada</p>
+                <p className="text-neutral-400 text-red-600">❌ Not available in Canada</p>
               </div>
 
               <div className="mt-4 p-4 bg-emerald-50 border-2 border-emerald-500 rounded-lg">
@@ -706,7 +706,7 @@ export default function AdminVehicleReportAnalysis() {
         </Card>
 
         {/* Footer */}
-        <div className="mt-12 pt-8 border-t-2 border-white/15 text-center text-neutral-400">
+        <div className="mt-12 pt-8 border-t-2 border-white/10 text-center text-neutral-400">
           <p className="text-sm">Vehicle History Report Provider Analysis | CarSwap Platform</p>
           <p className="text-sm">Report Generated: December 2024 | Confidential - Admin Access Only</p>
           <p className="text-xs mt-2 text-neutral-500">Research Sources: Official provider websites, NMVTIS.gov, industry comparisons, Reddit communities</p>

@@ -4,40 +4,40 @@
 
 @layer base {
   :root {
-    /* Dark premium (Resla/Bullpen-inspired): near-black surfaces, gold accent */
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
-    --card: 240 8% 7%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 8% 7%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 10% 4%;
-    --secondary: 240 6% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 6% 12%;
-    --muted-foreground: 240 5% 65%;
-    --accent: 38 92% 50%;
-    --accent-foreground: 20 14% 8%;
+    /* Dark premium palette: warm-neutral surfaces, emerald accent (#26C090) */
+    --background: 0 0% 9%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 3%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 6%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 161 67% 45%;
+    --accent-foreground: 0 0% 3%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 6% 16%;
-    --input: 240 6% 16%;
-    --ring: 38 92% 50%;
-    --chart-1: 38 92% 50%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 161 67% 45%;
+    --chart-1: 161 67% 45%;
     --chart-2: 173 58% 39%;
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 1rem;
-    --sidebar-background: 240 9% 6%;
-    --sidebar-foreground: 240 5% 85%;
-    --sidebar-primary: 38 92% 50%;
-    --sidebar-primary-foreground: 20 14% 8%;
-    --sidebar-accent: 240 6% 12%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 240 6% 14%;
-    --sidebar-ring: 38 92% 50%;
+    --sidebar-background: 0 0% 3%;
+    --sidebar-foreground: 0 0% 64%;
+    --sidebar-primary: 161 67% 45%;
+    --sidebar-primary-foreground: 0 0% 3%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 161 67% 45%;
   }
 
   .dark {

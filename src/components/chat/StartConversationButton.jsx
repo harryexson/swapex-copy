@@ -52,7 +52,7 @@ export default function StartConversationButton({
         <DialogContent className="max-w-2xl h-[600px] flex flex-col p-0">
           <DialogHeader className="p-4 border-b">
             <DialogTitle className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white text-sm font-bold">
+              <div className="w-8 h-8 bg-gradient-to-br from-[#26C090] to-[#1FA87C] rounded-full flex items-center justify-center text-white text-sm font-bold">
                 {otherUserEmail?.[0]?.toUpperCase()}
               </div>
               <span>{otherUserEmail}</span>

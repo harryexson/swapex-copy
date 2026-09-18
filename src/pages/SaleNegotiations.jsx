@@ -81,7 +81,7 @@ export default function SaleNegotiationsPage() {
     }, [offer]);
 
     return (
-      <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
+      <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
         <CardHeader>
           <div className="flex items-start justify-between">
             <div>
@@ -92,16 +92,16 @@ export default function SaleNegotiationsPage() {
                 {isSeller ? 'Offer from buyer' : 'Your offer'}
               </p>
             </div>
-            <Badge className="bg-amber-400 text-black">
+            <Badge className="bg-[#26C090] text-black">
               <Clock className="w-3 h-3 mr-1" />
               Pending
             </Badge>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="bg-white/[0.03] rounded-lg p-4">
+          <div className="bg-[#1F1F1F] rounded-lg p-4">
             <p className="text-neutral-400 text-sm mb-1">Current Offer</p>
-            <p className="text-3xl font-bold text-amber-400">
+            <p className="text-3xl font-bold text-[#26C090]">
               ${offer.offer_amount?.toLocaleString()}
             </p>
             {vehicle?.asking_price && (
@@ -114,38 +114,38 @@ export default function SaleNegotiationsPage() {
           {offer.message && (
             <div>
               <p className="text-neutral-400 text-sm mb-2">Message:</p>
-              <p className="text-neutral-300">{offer.message}</p>
+              <p className="text-neutral-400">{offer.message}</p>
             </div>
           )}
 
           {offer.response_message && (
             <div>
               <p className="text-neutral-400 text-sm mb-2">Response:</p>
-              <p className="text-neutral-300">{offer.response_message}</p>
+              <p className="text-neutral-400">{offer.response_message}</p>
             </div>
           )}
 
           {isSeller && selectedOffer?.id === offer.id ? (
             <div className="space-y-4 pt-4 border-t border-white/10">
               <div>
-                <Label className="text-neutral-300">Counter Offer Amount</Label>
+                <Label className="text-neutral-400">Counter Offer Amount</Label>
                 <div className="relative mt-1">
                   <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400">$</span>
                   <Input
                     type="number"
                     value={counterAmount}
                     onChange={(e) => setCounterAmount(e.target.value)}
-                    className="pl-8 bg-white/[0.03] border-white/10 text-white"
+                    className="pl-8 bg-[#1F1F1F] border-white/10 text-white"
                   />
                 </div>
               </div>
               <div>
-                <Label className="text-neutral-300">Message</Label>
+                <Label className="text-neutral-400">Message</Label>
                 <Textarea
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   rows={3}
-                  className="mt-1 bg-white/[0.03] border-white/10 text-white"
+                  className="mt-1 bg-[#1F1F1F] border-white/10 text-white"
                 />
               </div>
               <div className="flex gap-3">
@@ -159,7 +159,7 @@ export default function SaleNegotiationsPage() {
                 <Button
                   onClick={() => handleCounterOffer(offer)}
                   disabled={updateOfferMutation.isPending}
-                  className="flex-1 bg-amber-500 hover:bg-amber-600"
+                  className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]"
                 >
                   Send Counter
                 </Button>
@@ -169,7 +169,7 @@ export default function SaleNegotiationsPage() {
             <Button
               variant="outline"
               onClick={() => setSelectedOffer(offer)}
-              className="w-full border-white/10 text-white hover:bg-white/[0.08]"
+              className="w-full border-white/10 text-white hover:bg-[#242424]"
             >
               <DollarSign className="w-4 h-4 mr-2" />
               Make Counter Offer
@@ -185,11 +185,11 @@ export default function SaleNegotiationsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Active Negotiations</h1>
-          <p className="text-neutral-300 text-lg">Manage your ongoing price discussions</p>
+          <p className="text-neutral-400 text-lg">Manage your ongoing price discussions</p>
         </div>
 
         {isLoading ? (
@@ -197,7 +197,7 @@ export default function SaleNegotiationsPage() {
             <p className="text-neutral-400">Loading negotiations...</p>
           </div>
         ) : activeNegotiations.length === 0 ? (
-          <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
+          <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
             <CardContent className="p-16 text-center">
               <MessageSquare className="w-16 h-16 text-slate-600 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">No Active Negotiations</h3>

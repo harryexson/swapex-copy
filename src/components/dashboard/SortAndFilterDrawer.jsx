@@ -53,7 +53,7 @@ export default function SortAndFilterDrawer({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto rounded-[32px] p-6 bg-white/[0.04] border border-white/10 shadow-2xl">
+      <DialogContent className="sm:max-w-md max-h-[90vh] overflow-y-auto rounded-[32px] p-6 bg-[#1F1F1F] border border-white/10 shadow-2xl">
         
         {/* Modal Handle & Header */}
         <div className="w-12 h-1 bg-white/20 rounded-full mx-auto mb-3" />
@@ -79,8 +79,8 @@ export default function SortAndFilterDrawer({
                     onClick={() => setSelectedBrand(b)}
                     className={`text-xs px-4 py-2 rounded-full font-bold transition-all ${
                       active
-                        ? "bg-amber-400 text-black shadow-sm"
-                        : "bg-white/[0.03] text-neutral-300 hover:bg-white/[0.06] border border-white/10/80"
+                        ? "bg-[#26C090] text-black shadow-sm"
+                        : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-white/10/80"
                     }`}
                   >
                     {b}
@@ -104,8 +104,8 @@ export default function SortAndFilterDrawer({
                     onClick={() => setCondition(c)}
                     className={`text-xs px-5 py-2 rounded-full font-bold transition-all ${
                       active
-                        ? "bg-amber-400 text-black shadow-sm"
-                        : "bg-white/[0.03] text-neutral-300 hover:bg-white/[0.06] border border-white/10/80"
+                        ? "bg-[#26C090] text-black shadow-sm"
+                        : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-white/10/80"
                     }`}
                   >
                     {c}
@@ -136,7 +136,7 @@ export default function SortAndFilterDrawer({
                     key={i}
                     style={{ height: `${height}%` }}
                     className={`flex-1 rounded-t-sm transition-all duration-300 ${
-                      isInRange ? "bg-amber-400" : "bg-white/[0.04]/10"
+                      isInRange ? "bg-[#26C090]" : "bg-[#1F1F1F]/10"
                     }`}
                   />
                 );
@@ -172,8 +172,8 @@ export default function SortAndFilterDrawer({
                     onClick={() => setSortBy(s)}
                     className={`text-xs px-4 py-2 rounded-full font-bold transition-all ${
                       active
-                        ? "bg-amber-400 text-black shadow-sm"
-                        : "bg-white/[0.03] text-neutral-300 hover:bg-white/[0.06] border border-white/10/80"
+                        ? "bg-[#26C090] text-black shadow-sm"
+                        : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-white/10/80"
                     }`}
                   >
                     {s}
@@ -197,11 +197,11 @@ export default function SortAndFilterDrawer({
                     onClick={() => setRating(r)}
                     className={`text-xs px-4 py-2 rounded-full font-bold flex items-center gap-1.5 transition-all ${
                       active
-                        ? "bg-amber-400 text-black shadow-sm"
-                        : "bg-white/[0.03] text-neutral-300 hover:bg-white/[0.06] border border-white/10/80"
+                        ? "bg-[#26C090] text-black shadow-sm"
+                        : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-white/10/80"
                     }`}
                   >
-                    <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                    <Star className="w-3.5 h-3.5 text-[#26C090] fill-[#26C090]" />
                     <span>{r === "All" ? "All" : r}</span>
                   </button>
                 );
@@ -214,13 +214,13 @@ export default function SortAndFilterDrawer({
             <Button
               variant="outline"
               onClick={handleReset}
-              className="w-full rounded-full py-6 text-xs font-bold border-white/10 text-neutral-300 hover:bg-white/[0.03]"
+              className="w-full rounded-full py-6 text-xs font-bold border-white/10 text-neutral-400 hover:bg-[#1F1F1F]"
             >
               Reset
             </Button>
             <Button
               onClick={handleApply}
-              className="w-full rounded-full py-6 text-xs font-bold bg-amber-400 hover:bg-amber-300 text-black shadow-md"
+              className="w-full rounded-full py-6 text-xs font-bold bg-[#26C090] hover:bg-[#34D6A0] text-black shadow-md"
             >
               Apply
             </Button>

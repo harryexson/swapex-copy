@@ -72,24 +72,24 @@ export default function MyListingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090c] p-8">
+    <div className="min-h-screen bg-[#161616] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div>
             <h1 className="text-4xl font-bold text-white mb-2">My Premium Listings</h1>
-            <p className="text-neutral-300 text-lg">Manage your marketplace vehicles</p>
+            <p className="text-neutral-400 text-lg">Manage your marketplace vehicles</p>
           </div>
           {!showForm && (
             <div className="flex items-center gap-4">
               {accessInfo && !accessLoading && (
-                <Badge variant="outline" className="text-neutral-300 border-white/10">
+                <Badge variant="outline" className="text-neutral-400 border-white/10">
                   {vehicles.filter(v => v.status !== 'inactive' && v.status !== 'sold').length} / {vehicleLimit} vehicles
                 </Badge>
               )}
               <Button
                 onClick={() => setShowForm(true)}
                 disabled={!canListMore}
-                className="bg-amber-400 hover:bg-amber-300 text-black rounded-xl px-6 py-6 disabled:opacity-50"
+                className="bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-xl px-6 py-6 disabled:opacity-50"
               >
                 <Plus className="w-5 h-5 mr-2" />
                 List New Vehicle
@@ -100,14 +100,14 @@ export default function MyListingsPage() {
 
         {/* Subscription limit warning */}
         {!canListMore && accessInfo && !showForm && (
-          <Alert className="mb-6 border-amber-500/50 bg-amber-500/10">
-            <AlertCircle className="w-4 h-4 text-amber-400" />
+          <Alert className="mb-6 border-[#26C090]/50 bg-[#26C090]/10">
+            <AlertCircle className="w-4 h-4 text-[#26C090]" />
             <AlertDescription className="flex items-center justify-between">
               <span className="text-amber-200">
                 {accessInfo.reason || `You've reached your vehicle limit. Upgrade to list more vehicles.`}
               </span>
               <Link to={createPageUrl("Pricing")}>
-                <Button size="sm" className="bg-amber-500 hover:bg-amber-600 ml-4">
+                <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] ml-4">
                   Upgrade Plan
                   <ArrowRight className="w-4 h-4 ml-1" />
                 </Button>
@@ -138,19 +138,19 @@ export default function MyListingsPage() {
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-96 rounded-2xl bg-white/[0.05]" />
+              <Skeleton key={i} className="h-96 rounded-2xl bg-[#242424]" />
             ))}
           </div>
         ) : vehicles.length === 0 && !showForm ? (
-          <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
+          <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
             <CardContent className="p-16 text-center">
               <h3 className="text-2xl font-bold text-white mb-3">No Vehicles Listed</h3>
-              <p className="text-neutral-300 mb-6">
+              <p className="text-neutral-400 mb-6">
                 Start by listing your first premium vehicle
               </p>
               <Button
                 onClick={() => setShowForm(true)}
-                className="bg-amber-500 hover:bg-amber-600"
+                className="bg-[#26C090] hover:bg-[#1FA87C]"
               >
                 <Plus className="w-5 h-5 mr-2" />
                 List Your First Vehicle
@@ -167,7 +167,7 @@ export default function MyListingsPage() {
                     variant="outline"
                     size="sm"
                     onClick={() => handleEdit(vehicle)}
-                    className="bg-black/60 backdrop-blur-xl border-white/10 text-white hover:bg-white/[0.05] opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="bg-[#070707]/85 backdrop-blur-xl border-white/10 text-white hover:bg-[#242424] opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     Edit
                   </Button>
@@ -190,7 +190,7 @@ export default function MyListingsPage() {
                 <Badge 
                   className={`absolute top-4 right-4 ${
                     vehicle.status === 'active' ? 'bg-emerald-500' :
-                    vehicle.status === 'pending_verification' ? 'bg-amber-500' :
+                    vehicle.status === 'pending_verification' ? 'bg-[#26C090]' :
                     vehicle.status === 'sold' ? 'bg-blue-500' :
                     'bg-slate-500'
                   }`}

@@ -143,7 +143,7 @@ export default function FreeTrialPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between py-12 px-4 selection:bg-amber-500 selection:text-white">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between py-12 px-4 selection:bg-[#26C090] selection:text-black">
       <div className="max-w-3xl mx-auto w-full">
         {/* Header */}
         <div className="text-center mb-8">
@@ -166,7 +166,7 @@ export default function FreeTrialPage() {
             <div key={item.num} className="flex items-center gap-2">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                 step === item.num 
-                  ? 'bg-amber-500 text-slate-950 ring-4 ring-amber-500/20' 
+                  ? 'bg-[#26C090] text-slate-950 ring-4 ring-[#26C090]/20' 
                   : step > item.num 
                   ? 'bg-emerald-500 text-white' 
                   : 'bg-slate-800 text-slate-500'
@@ -206,17 +206,17 @@ export default function FreeTrialPage() {
                         onClick={() => setSelectedPlan(p.id)}
                         className={`cursor-pointer p-5 rounded-2xl border transition-all relative ${
                           selectedPlan === p.id 
-                            ? 'bg-gradient-to-b from-amber-500/10 to-slate-900 border-amber-500 ring-2 ring-amber-500/30' 
+                            ? 'bg-gradient-to-b from-[#26C090]/10 to-slate-900 border-[#26C090] ring-2 ring-[#26C090]/30' 
                             : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
                         }`}
                       >
                         {p.popular && (
-                          <Badge className="absolute -top-3 right-4 bg-amber-500 text-slate-950 text-[10px] font-extrabold">
+                          <Badge className="absolute -top-3 right-4 bg-[#26C090] text-slate-950 text-[10px] font-extrabold">
                             MOST POPULAR
                           </Badge>
                         )}
                         <h3 className="font-bold text-white text-base">{p.name}</h3>
-                        <p className="text-lg font-extrabold text-amber-400 mt-1">{p.price}</p>
+                        <p className="text-lg font-extrabold text-[#26C090] mt-1">{p.price}</p>
                         <p className="text-[11px] text-slate-500 mb-4">{p.subtext}</p>
                         <div className="space-y-2 border-t border-slate-800/80 pt-3">
                           {p.features.map((f, i) => (
@@ -246,7 +246,7 @@ export default function FreeTrialPage() {
                       </div>
                     </div>
 
-                    <Button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-6 rounded-xl shadow-lg shadow-amber-500/20">
+                    <Button type="submit" className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-6 rounded-xl shadow-lg shadow-[#26C090]/20">
                       Continue to Verification
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
@@ -264,7 +264,7 @@ export default function FreeTrialPage() {
                   className="space-y-6"
                 >
                   <div className="text-center">
-                    <div className="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20">
+                    <div className="w-14 h-14 bg-[#26C090]/10 text-[#26C090] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#26C090]/20">
                       <KeyRound className="w-7 h-7" />
                     </div>
                     <h2 className="text-xl font-bold text-white mb-1">Verify Your Email Address</h2>
@@ -283,20 +283,20 @@ export default function FreeTrialPage() {
                         placeholder="849201"
                         value={formData.verificationCode}
                         onChange={(e) => setFormData({ ...formData, verificationCode: e.target.value })}
-                        className="bg-slate-950 border-slate-800 text-center tracking-[0.5em] text-2xl font-mono text-amber-400 py-6 rounded-xl"
+                        className="bg-slate-950 border-slate-800 text-center tracking-[0.5em] text-2xl font-mono text-[#26C090] py-6 rounded-xl"
                       />
                       {codeError && <p className="text-xs text-red-400 mt-2 text-center">{codeError}</p>}
                     </div>
 
                     <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-center">
-                      <p className="text-xs text-slate-400">💡 Demo instant bypass code: <span className="font-mono text-amber-400 font-bold">849201</span></p>
+                      <p className="text-xs text-slate-400">💡 Demo instant bypass code: <span className="font-mono text-[#26C090] font-bold">849201</span></p>
                     </div>
 
                     <div className="flex gap-3 pt-2">
                       <Button type="button" variant="outline" onClick={() => setStep(1)} className="border-slate-800 text-slate-400">
                         <ArrowLeft className="w-4 h-4 mr-1" /> Back
                       </Button>
-                      <Button type="submit" className="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+                      <Button type="submit" className="flex-1 bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
                         Confirm & Continue
                       </Button>
                     </div>
@@ -380,7 +380,7 @@ export default function FreeTrialPage() {
                       <Button type="button" variant="outline" onClick={() => setStep(2)} className="border-slate-800 text-slate-400">
                         <ArrowLeft className="w-4 h-4 mr-1" /> Back
                       </Button>
-                      <Button type="submit" className="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
+                      <Button type="submit" className="flex-1 bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
                         Continue to Profile Setup
                       </Button>
                     </div>
@@ -458,7 +458,7 @@ export default function FreeTrialPage() {
                       <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="flex-1 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-6 rounded-xl shadow-lg shadow-amber-500/25"
+                        className="flex-1 bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-extrabold py-6 rounded-xl shadow-lg shadow-[#26C090]/25"
                       >
                         {isSubmitting ? "Activating Trial..." : "Complete Setup & Enter Dashboard"}
                         <Zap className="w-4 h-4 ml-2 fill-current" />
@@ -473,7 +473,7 @@ export default function FreeTrialPage() {
 
         {/* Footer info */}
         <p className="text-center text-xs text-slate-500 mt-6">
-          Already have an account? <Link to="/Login" className="text-amber-400 hover:underline font-semibold">Sign in here</Link>
+          Already have an account? <Link to="/Login" className="text-[#26C090] hover:underline font-semibold">Sign in here</Link>
         </p>
       </div>
     </div>

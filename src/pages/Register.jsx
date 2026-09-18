@@ -70,7 +70,7 @@ export default function RegisterPage() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-[#0B1F19] flex items-center justify-center p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -87,7 +87,7 @@ export default function RegisterPage() {
                 Click the link to activate your account.
               </p>
               <Link to="/Login">
-                <Button className="w-full bg-amber-500 hover:bg-amber-600">
+                <Button className="w-full bg-[#26C090] hover:bg-[#1FA87C]">
                   Go to Login
                 </Button>
               </Link>
@@ -99,7 +99,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-amber-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-[#0B1F19] flex items-center justify-center p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -213,7 +213,7 @@ export default function RegisterPage() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-amber-500 hover:bg-amber-600 py-6 text-lg mt-2"
+                className="w-full bg-[#26C090] hover:bg-[#1FA87C] py-6 text-lg mt-2"
               >
                 {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                 Create Account
@@ -244,7 +244,7 @@ export default function RegisterPage() {
 
             <p className="text-center text-sm text-slate-600 mt-6">
               Already have an account?{" "}
-              <Link to="/Login" className="text-amber-600 hover:text-amber-700 font-semibold">
+              <Link to="/Login" className="text-[#1FA87C] hover:text-[#1FA87C] font-semibold">
                 Sign In
               </Link>
             </p>
