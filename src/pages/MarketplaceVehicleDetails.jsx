@@ -99,12 +99,12 @@ export default function MarketplaceVehicleDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8">
+      <div className="min-h-screen bg-[#08090c] p-8">
         <div className="max-w-6xl mx-auto">
-          <Skeleton className="h-96 w-full mb-8 rounded-2xl bg-slate-800" />
+          <Skeleton className="h-96 w-full mb-8 rounded-2xl bg-white/[0.05]" />
           <div className="grid md:grid-cols-3 gap-8">
-            <Skeleton className="h-64 md:col-span-2 bg-slate-800" />
-            <Skeleton className="h-64 bg-slate-800" />
+            <Skeleton className="h-64 md:col-span-2 bg-white/[0.05]" />
+            <Skeleton className="h-64 bg-white/[0.05]" />
           </div>
         </div>
       </div>
@@ -113,17 +113,17 @@ export default function MarketplaceVehicleDetailsPage() {
 
   if (!vehicle) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8 flex items-center justify-center">
-        <p className="text-slate-400">Vehicle not found</p>
+      <div className="min-h-screen bg-[#08090c] p-8 flex items-center justify-center">
+        <p className="text-neutral-400">Vehicle not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-6xl mx-auto">
         <Link to={createPageUrl("MarketplaceBrowse")}>
-          <Button variant="ghost" className="mb-6 text-slate-300 hover:text-white">
+          <Button variant="ghost" className="mb-6 text-neutral-300 hover:text-white">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Browse
           </Button>
@@ -145,7 +145,7 @@ export default function MarketplaceVehicleDetailsPage() {
         )}
 
         <Tabs defaultValue="details" className="mb-6">
-          <TabsList className="bg-slate-800 border-slate-700">
+          <TabsList className="bg-white/[0.05] border-white/10">
             <TabsTrigger value="details" className="data-[state=active]:bg-amber-500">Vehicle Details</TabsTrigger>
             <TabsTrigger value="valuation" className="data-[state=active]:bg-amber-500">
               <Sparkles className="w-4 h-4 mr-1" />
@@ -156,7 +156,7 @@ export default function MarketplaceVehicleDetailsPage() {
           <TabsContent value="details">
         <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2 space-y-6">
-            <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-2xl overflow-hidden">
+            <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-2xl overflow-hidden">
               <div className="relative h-96">
                 <img
                   src={vehicle.photos?.exterior_front?.[0] || 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=1200'}
@@ -177,19 +177,19 @@ export default function MarketplaceVehicleDetailsPage() {
                     <h1 className="text-4xl font-bold text-white mb-2">
                       {vehicle.year} {vehicle.make} {vehicle.model}
                     </h1>
-                    <p className="text-slate-400">VIN: {vehicle.vin}</p>
+                    <p className="text-neutral-400">VIN: {vehicle.vin}</p>
                   </div>
                   <div className="text-right">
                     <p className="text-4xl font-bold text-amber-500">
                       ${vehicle.asking_price?.toLocaleString()}
                     </p>
-                    <p className="text-sm text-slate-400">Asking Price</p>
+                    <p className="text-sm text-neutral-400">Asking Price</p>
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6 my-8">
                   <div>
-                    <div className="flex items-center gap-2 text-slate-400 mb-1">
+                    <div className="flex items-center gap-2 text-neutral-400 mb-1">
                       <Gauge className="w-5 h-5" />
                       <span className="text-sm">Mileage</span>
                     </div>
@@ -198,7 +198,7 @@ export default function MarketplaceVehicleDetailsPage() {
                     </p>
                   </div>
                   <div>
-                    <div className="flex items-center gap-2 text-slate-400 mb-1">
+                    <div className="flex items-center gap-2 text-neutral-400 mb-1">
                       <Fuel className="w-5 h-5" />
                       <span className="text-sm">Fuel Type</span>
                     </div>
@@ -207,7 +207,7 @@ export default function MarketplaceVehicleDetailsPage() {
                     </p>
                   </div>
                   <div>
-                    <div className="flex items-center gap-2 text-slate-400 mb-1">
+                    <div className="flex items-center gap-2 text-neutral-400 mb-1">
                       <Calendar className="w-5 h-5" />
                       <span className="text-sm">Transmission</span>
                     </div>
@@ -216,7 +216,7 @@ export default function MarketplaceVehicleDetailsPage() {
                     </p>
                   </div>
                   <div>
-                    <div className="flex items-center gap-2 text-slate-400 mb-1">
+                    <div className="flex items-center gap-2 text-neutral-400 mb-1">
                       <MapPin className="w-5 h-5" />
                       <span className="text-sm">Location</span>
                     </div>
@@ -229,7 +229,7 @@ export default function MarketplaceVehicleDetailsPage() {
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-xl font-bold text-white mb-3">Description</h3>
-                    <p className="text-slate-300 leading-relaxed">
+                    <p className="text-neutral-300 leading-relaxed">
                       {vehicle.description || 'No description provided.'}
                     </p>
                   </div>
@@ -239,7 +239,7 @@ export default function MarketplaceVehicleDetailsPage() {
                       <h3 className="text-xl font-bold text-white mb-3">Features</h3>
                       <div className="grid grid-cols-2 gap-2">
                         {vehicle.features.map((feature, i) => (
-                          <div key={i} className="flex items-center gap-2 text-slate-300">
+                          <div key={i} className="flex items-center gap-2 text-neutral-300">
                             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                             <span>{feature}</span>
                           </div>
@@ -251,27 +251,27 @@ export default function MarketplaceVehicleDetailsPage() {
                   {vehicle.service_history && (
                     <div>
                       <h3 className="text-xl font-bold text-white mb-3">Service History</h3>
-                      <p className="text-slate-300 leading-relaxed">{vehicle.service_history}</p>
+                      <p className="text-neutral-300 leading-relaxed">{vehicle.service_history}</p>
                     </div>
                   )}
 
                   <div>
                     <h3 className="text-xl font-bold text-white mb-3">Details</h3>
                     <div className="grid grid-cols-2 gap-4">
-                      <div className="flex justify-between py-2 border-b border-slate-700">
-                        <span className="text-slate-400">Color</span>
+                      <div className="flex justify-between py-2 border-b border-white/10">
+                        <span className="text-neutral-400">Color</span>
                         <span className="font-medium text-white capitalize">{vehicle.color}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-slate-700">
-                        <span className="text-slate-400">Body Type</span>
+                      <div className="flex justify-between py-2 border-b border-white/10">
+                        <span className="text-neutral-400">Body Type</span>
                         <span className="font-medium text-white capitalize">{vehicle.body_type}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-slate-700">
-                        <span className="text-slate-400">Condition</span>
+                      <div className="flex justify-between py-2 border-b border-white/10">
+                        <span className="text-neutral-400">Condition</span>
                         <span className="font-medium text-white capitalize">{vehicle.condition}</span>
                       </div>
-                      <div className="flex justify-between py-2 border-b border-slate-700">
-                        <span className="text-slate-400">Title Status</span>
+                      <div className="flex justify-between py-2 border-b border-white/10">
+                        <span className="text-neutral-400">Title Status</span>
                         <span className="font-medium text-emerald-400">Clean Title</span>
                       </div>
                     </div>
@@ -280,17 +280,17 @@ export default function MarketplaceVehicleDetailsPage() {
                   {vehicle.warranty_info?.has_warranty && (
                     <div className="mt-6">
                       <h3 className="text-xl font-bold text-white mb-3">Warranty Coverage</h3>
-                      <div className="grid grid-cols-2 gap-4 bg-slate-800/40 p-4 rounded-xl border border-slate-700">
-                        <div className="flex justify-between py-2 border-b border-slate-700">
-                          <span className="text-slate-400">Type</span>
+                      <div className="grid grid-cols-2 gap-4 bg-white/[0.04] p-4 rounded-xl border border-white/10">
+                        <div className="flex justify-between py-2 border-b border-white/10">
+                          <span className="text-neutral-400">Type</span>
                           <span className="font-medium text-white capitalize">{vehicle.warranty_info.warranty_type?.replace('-', ' ')}</span>
                         </div>
-                        <div className="flex justify-between py-2 border-b border-slate-700">
-                          <span className="text-slate-400">Provider</span>
+                        <div className="flex justify-between py-2 border-b border-white/10">
+                          <span className="text-neutral-400">Provider</span>
                           <span className="font-medium text-white">{vehicle.warranty_info.provider || 'N/A'}</span>
                         </div>
-                        <div className="flex justify-between py-2 border-b border-slate-700 col-span-2">
-                          <span className="text-slate-400">Remaining Details</span>
+                        <div className="flex justify-between py-2 border-b border-white/10 col-span-2">
+                          <span className="text-neutral-400">Remaining Details</span>
                           <span className="font-medium text-white">
                             {vehicle.warranty_info.years_remaining ? `${vehicle.warranty_info.years_remaining} years` : ''}
                             {vehicle.warranty_info.years_remaining && vehicle.warranty_info.mileage_remaining ? ' / ' : ''}
@@ -298,15 +298,15 @@ export default function MarketplaceVehicleDetailsPage() {
                             {!vehicle.warranty_info.years_remaining && !vehicle.warranty_info.mileage_remaining ? 'Active' : ''}
                           </span>
                         </div>
-                        <div className="flex justify-between py-2 border-b border-slate-700 col-span-2">
-                          <span className="text-slate-400">Transferable</span>
+                        <div className="flex justify-between py-2 border-b border-white/10 col-span-2">
+                          <span className="text-neutral-400">Transferable</span>
                           <span className="font-medium text-white">{vehicle.warranty_info.is_transferable ? 'Yes' : 'No'}</span>
                         </div>
                       </div>
                     </div>
                   )}
 
-                  <div className="border-t border-slate-700 pt-4 mt-6">
+                  <div className="border-t border-white/10 pt-4 mt-6">
                     <div className="flex items-center gap-2 flex-wrap">
                       <ShieldCheck className="w-5 h-5 text-emerald-400" />
                       <span className="font-semibold text-white">Ownership Status:</span>
@@ -328,14 +328,14 @@ export default function MarketplaceVehicleDetailsPage() {
 
           <div className="space-y-6">
             {!showOfferForm ? (
-              <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-2xl sticky top-8">
+              <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-2xl sticky top-8">
                 <CardContent className="p-6 space-y-4">
                   <h3 className="text-xl font-bold text-white mb-4">Interested in this vehicle?</h3>
                   
                   <Button
                     onClick={handleBuyNow}
                     disabled={createOfferMutation.isPending}
-                    className="w-full bg-amber-500 hover:bg-amber-600 text-white rounded-xl py-6 text-lg"
+                    className="w-full bg-amber-400 hover:bg-amber-300 text-black rounded-xl py-6 text-lg"
                   >
                     <DollarSign className="w-5 h-5 mr-2" />
                     Buy Now - ${vehicle.asking_price?.toLocaleString()}
@@ -343,17 +343,17 @@ export default function MarketplaceVehicleDetailsPage() {
 
                   <div className="relative">
                     <div className="absolute inset-0 flex items-center">
-                      <span className="w-full border-t border-slate-700" />
+                      <span className="w-full border-t border-white/10" />
                     </div>
                     <div className="relative flex justify-center text-xs uppercase">
-                      <span className="bg-slate-800 px-2 text-slate-400">Or</span>
+                      <span className="bg-white/[0.05] px-2 text-neutral-400">Or</span>
                     </div>
                   </div>
 
                   <Button
                     onClick={() => setShowOfferForm(true)}
                     variant="outline"
-                    className="w-full border-slate-600 text-white hover:bg-slate-700 rounded-xl py-6 text-lg"
+                    className="w-full border-white/10 text-white hover:bg-white/[0.08] rounded-xl py-6 text-lg"
                   >
                     <DollarSign className="w-5 h-5 mr-2" />
                     Make an Offer
@@ -366,44 +366,44 @@ export default function MarketplaceVehicleDetailsPage() {
                     offerType="sale"
                     buttonText="Message Seller"
                     buttonVariant="outline"
-                    className="w-full border-slate-600 text-white hover:bg-slate-700 rounded-xl py-6 text-lg"
+                    className="w-full border-white/10 text-white hover:bg-white/[0.08] rounded-xl py-6 text-lg"
                   />
 
-                  <p className="text-sm text-slate-400 text-center mt-4">
+                  <p className="text-sm text-neutral-400 text-center mt-4">
                     All transactions are completed in person with witness present
                   </p>
                 </CardContent>
               </Card>
             ) : (
-              <Card className="border-amber-500 bg-slate-800/50 backdrop-blur shadow-2xl sticky top-8">
+              <Card className="border-amber-500 bg-white/[0.04] backdrop-blur shadow-2xl sticky top-8">
                 <CardContent className="p-6 space-y-4">
                   <h3 className="text-xl font-bold text-white">Make Your Offer</h3>
                   
                   <div>
-                    <Label className="text-slate-300">Your Offer Amount</Label>
+                    <Label className="text-neutral-300">Your Offer Amount</Label>
                     <div className="relative mt-1">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">$</span>
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400">$</span>
                       <Input
                         type="number"
                         placeholder="Enter amount"
                         value={offerAmount}
                         onChange={(e) => setOfferAmount(e.target.value)}
-                        className="pl-8 bg-slate-900/50 border-slate-600 text-white"
+                        className="pl-8 bg-white/[0.03] border-white/10 text-white"
                       />
                     </div>
-                    <p className="text-xs text-slate-400 mt-1">
+                    <p className="text-xs text-neutral-400 mt-1">
                       Asking: ${vehicle.asking_price?.toLocaleString()}
                     </p>
                   </div>
 
                   <div>
-                    <Label className="text-slate-300">Message to Seller</Label>
+                    <Label className="text-neutral-300">Message to Seller</Label>
                     <Textarea
                       placeholder="Explain why you're interested and your offer..."
                       value={offerMessage}
                       onChange={(e) => setOfferMessage(e.target.value)}
                       rows={5}
-                      className="mt-1 bg-slate-900/50 border-slate-600 text-white"
+                      className="mt-1 bg-white/[0.03] border-white/10 text-white"
                     />
                   </div>
 
@@ -414,7 +414,7 @@ export default function MarketplaceVehicleDetailsPage() {
                         setShowOfferForm(false);
                         setError(null);
                       }}
-                      className="flex-1 border-slate-600 text-white hover:bg-slate-700"
+                      className="flex-1 border-white/10 text-white hover:bg-white/[0.08]"
                     >
                       Cancel
                     </Button>
@@ -431,7 +431,7 @@ export default function MarketplaceVehicleDetailsPage() {
             )}
 
             {vehicle.vinaudit_report_url && (
-              <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-2xl">
+              <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-2xl">
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
                     <ShieldCheck className="w-5 h-5 text-emerald-400" />

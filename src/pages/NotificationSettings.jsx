@@ -62,7 +62,7 @@ export default function NotificationSettingsPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-slate-50 p-8">
+      <div className="min-h-screen bg-[#08090c] p-8">
         <Skeleton className="h-96 max-w-2xl mx-auto" />
       </div>
     );
@@ -114,14 +114,14 @@ export default function NotificationSettingsPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3">
+          <h1 className="text-3xl font-bold text-white flex items-center gap-3">
             <Bell className="w-8 h-8 text-amber-500" />
             Notification Settings
           </h1>
-          <p className="text-slate-600 mt-2">
+          <p className="text-neutral-400 mt-2">
             Manage how and when you receive notifications
           </p>
         </div>
@@ -153,7 +153,7 @@ export default function NotificationSettingsPage() {
                     <Label htmlFor="email-toggle" className="text-base font-medium">
                       Enable Email Notifications
                     </Label>
-                    <p className="text-sm text-slate-500 mt-1">
+                    <p className="text-sm text-neutral-500 mt-1">
                       Turn this off to stop all email notifications
                     </p>
                   </div>
@@ -179,14 +179,14 @@ export default function NotificationSettingsPage() {
                   <React.Fragment key={type.key}>
                     <div className="flex items-center justify-between py-4">
                       <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                          <type.icon className="w-5 h-5 text-slate-600" />
+                        <div className="w-10 h-10 bg-white/[0.05] rounded-lg flex items-center justify-center flex-shrink-0">
+                          <type.icon className="w-5 h-5 text-neutral-400" />
                         </div>
                         <div>
                           <Label htmlFor={type.key} className="text-base font-medium cursor-pointer">
                             {type.title}
                           </Label>
-                          <p className="text-sm text-slate-500 mt-0.5">
+                          <p className="text-sm text-neutral-500 mt-0.5">
                             {type.description}
                           </p>
                         </div>
@@ -205,7 +205,7 @@ export default function NotificationSettingsPage() {
             </Card>
 
             {!preferences?.email_notifications && (
-              <p className="text-center text-sm text-slate-500 mt-4">
+              <p className="text-center text-sm text-neutral-500 mt-4">
                 Enable email notifications above to customize individual notification types
               </p>
             )}

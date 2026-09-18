@@ -84,14 +84,14 @@ export default function AdminDashboard() {
   if (!user || user.role !== 'admin') {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-slate-500">Access denied</p>
+        <p className="text-neutral-500">Access denied</p>
       </div>
     );
   }
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50 p-8">
+      <div className="min-h-screen bg-[#08090c] p-8">
         <div className="max-w-7xl mx-auto">
           <Skeleton className="h-12 w-64 mb-8" />
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -103,21 +103,21 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Admin Dashboard</h1>
-          <p className="text-slate-600 text-lg">Platform management and analytics</p>
+          <h1 className="text-4xl font-bold text-white mb-2">Admin Dashboard</h1>
+          <p className="text-neutral-400 text-lg">Platform management and analytics</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-600">Total Users</CardTitle>
+              <CardTitle className="text-sm font-medium text-neutral-400">Total Users</CardTitle>
               <Users className="w-5 h-5 text-blue-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-slate-900">{stats?.totalUsers}</div>
+              <div className="text-3xl font-bold text-white">{stats?.totalUsers}</div>
               <p className="text-sm text-emerald-600 mt-1">
                 {stats?.activeUsers} active • {stats?.trialUsers} trial
               </p>
@@ -126,12 +126,12 @@ export default function AdminDashboard() {
 
           <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-600">Total Vehicles</CardTitle>
+              <CardTitle className="text-sm font-medium text-neutral-400">Total Vehicles</CardTitle>
               <Car className="w-5 h-5 text-amber-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-slate-900">{stats?.totalVehicles}</div>
-              <p className="text-sm text-slate-600 mt-1">
+              <div className="text-3xl font-bold text-white">{stats?.totalVehicles}</div>
+              <p className="text-sm text-neutral-400 mt-1">
                 {stats?.activeExchangeVehicles} exchange • {stats?.activeMarketplaceVehicles} marketplace
               </p>
             </CardContent>
@@ -139,12 +139,12 @@ export default function AdminDashboard() {
 
           <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-600">Monthly Revenue</CardTitle>
+              <CardTitle className="text-sm font-medium text-neutral-400">Monthly Revenue</CardTitle>
               <DollarSign className="w-5 h-5 text-emerald-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-slate-900">${stats?.monthlyRevenue?.toLocaleString()}</div>
-              <p className="text-sm text-slate-600 mt-1">
+              <div className="text-3xl font-bold text-white">${stats?.monthlyRevenue?.toLocaleString()}</div>
+              <p className="text-sm text-neutral-400 mt-1">
                 {stats?.activeSubscriptions} active subscriptions
               </p>
             </CardContent>
@@ -152,12 +152,12 @@ export default function AdminDashboard() {
 
           <Card className="border-none shadow-lg hover:shadow-xl transition-shadow">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-600">Open Tickets</CardTitle>
+              <CardTitle className="text-sm font-medium text-neutral-400">Open Tickets</CardTitle>
               <FileText className="w-5 h-5 text-red-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-slate-900">{stats?.openTickets}</div>
-              <p className="text-sm text-slate-600 mt-1">Support requests</p>
+              <div className="text-3xl font-bold text-white">{stats?.openTickets}</div>
+              <p className="text-sm text-neutral-400 mt-1">Support requests</p>
             </CardContent>
           </Card>
         </div>
@@ -165,11 +165,11 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card className="border-none shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-600">Pending Review</CardTitle>
+              <CardTitle className="text-sm font-medium text-neutral-400">Pending Review</CardTitle>
               <AlertTriangle className="w-5 h-5 text-orange-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-slate-900">{stats?.pendingVehicles}</div>
+              <div className="text-2xl font-bold text-white">{stats?.pendingVehicles}</div>
               <p className="text-sm text-orange-600 mt-1">
                 {stats?.flaggedVehicles} flagged
               </p>
@@ -178,23 +178,23 @@ export default function AdminDashboard() {
 
           <Card className="border-none shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-600">Completed Swaps</CardTitle>
+              <CardTitle className="text-sm font-medium text-neutral-400">Completed Swaps</CardTitle>
               <CheckCircle className="w-5 h-5 text-emerald-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-slate-900">{stats?.completedSwaps}</div>
-              <p className="text-sm text-slate-600 mt-1">Exchange transactions</p>
+              <div className="text-2xl font-bold text-white">{stats?.completedSwaps}</div>
+              <p className="text-sm text-neutral-400 mt-1">Exchange transactions</p>
             </CardContent>
           </Card>
 
           <Card className="border-none shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-600">Completed Sales</CardTitle>
+              <CardTitle className="text-sm font-medium text-neutral-400">Completed Sales</CardTitle>
               <TrendingUp className="w-5 h-5 text-blue-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-slate-900">{stats?.completedSales}</div>
-              <p className="text-sm text-slate-600 mt-1">
+              <div className="text-2xl font-bold text-white">{stats?.completedSales}</div>
+              <p className="text-sm text-neutral-400 mt-1">
                 {stats?.soldVehicles} vehicles sold
               </p>
             </CardContent>
@@ -202,12 +202,12 @@ export default function AdminDashboard() {
 
           <Card className="border-none shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle className="text-sm font-medium text-slate-600">Inactive Listings</CardTitle>
-              <AlertTriangle className="w-5 h-5 text-slate-400" />
+              <CardTitle className="text-sm font-medium text-neutral-400">Inactive Listings</CardTitle>
+              <AlertTriangle className="w-5 h-5 text-neutral-500" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-slate-900">{stats?.inactiveVehicles}</div>
-              <p className="text-sm text-slate-600 mt-1">Deactivated by users</p>
+              <div className="text-2xl font-bold text-white">{stats?.inactiveVehicles}</div>
+              <p className="text-sm text-neutral-400 mt-1">Deactivated by users</p>
             </CardContent>
           </Card>
         </div>
@@ -222,33 +222,33 @@ export default function AdminDashboard() {
             </CardHeader>
             <CardContent className="space-y-3">
               <Link to={createPageUrl("AdminUsers")}>
-                <button className="w-full text-left px-4 py-3 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors">
-                  <p className="font-medium text-slate-900">Manage Users</p>
-                  <p className="text-sm text-slate-600">View, suspend, or manage user accounts</p>
+                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                  <p className="font-medium text-white">Manage Users</p>
+                  <p className="text-sm text-neutral-400">View, suspend, or manage user accounts</p>
                 </button>
               </Link>
               <Link to={createPageUrl("AdminVehicleManagement")}>
-                <button className="w-full text-left px-4 py-3 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors">
-                  <p className="font-medium text-slate-900">Vehicle Management</p>
-                  <p className="text-sm text-slate-600">Manage all vehicle listings</p>
+                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                  <p className="font-medium text-white">Vehicle Management</p>
+                  <p className="text-sm text-neutral-400">Manage all vehicle listings</p>
                 </button>
               </Link>
               <Link to={createPageUrl("AdminVehicleVerification")}>
-                <button className="w-full text-left px-4 py-3 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors">
-                  <p className="font-medium text-slate-900">Vehicle Verification</p>
-                  <p className="text-sm text-slate-600">Review pending vehicle listings</p>
+                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                  <p className="font-medium text-white">Vehicle Verification</p>
+                  <p className="text-sm text-neutral-400">Review pending vehicle listings</p>
                 </button>
               </Link>
               <Link to={createPageUrl("AdminSettings")}>
-                <button className="w-full text-left px-4 py-3 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors">
-                  <p className="font-medium text-slate-900">Platform Settings</p>
-                  <p className="text-sm text-slate-600">Update pricing, terms, and features</p>
+                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                  <p className="font-medium text-white">Platform Settings</p>
+                  <p className="text-sm text-neutral-400">Update pricing, terms, and features</p>
                 </button>
               </Link>
               <Link to={createPageUrl("AdminSupport")}>
-                <button className="w-full text-left px-4 py-3 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors">
-                  <p className="font-medium text-slate-900">Support Tickets</p>
-                  <p className="text-sm text-slate-600">Manage customer support requests</p>
+                <button className="w-full text-left px-4 py-3 bg-[#08090c] hover:bg-white/[0.05] rounded-lg transition-colors">
+                  <p className="font-medium text-white">Support Tickets</p>
+                  <p className="text-sm text-neutral-400">Manage customer support requests</p>
                 </button>
               </Link>
             </CardContent>
@@ -261,13 +261,13 @@ export default function AdminDashboard() {
             <CardContent>
               <div className="space-y-3">
                 {stats?.recentActivity?.slice(0, 5).map((activity) => (
-                  <div key={activity.id} className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                  <div key={activity.id} className="flex items-start gap-3 p-3 bg-[#08090c] rounded-lg">
                     <div className="w-2 h-2 bg-blue-500 rounded-full mt-2" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-slate-900 truncate">
+                      <p className="text-sm font-medium text-white truncate">
                         {activity.action}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-neutral-500">
                         {activity.user_email} • {new Date(activity.created_date).toLocaleString()}
                       </p>
                     </div>

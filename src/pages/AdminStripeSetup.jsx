@@ -27,9 +27,9 @@ export default function AdminStripeSetupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold text-slate-900 mb-8">Stripe Setup</h1>
+        <h1 className="text-3xl font-bold text-white mb-8">Stripe Setup</h1>
 
         <Card className="border-none shadow-lg mb-6">
           <CardHeader>
@@ -39,10 +39,10 @@ export default function AdminStripeSetupPage() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-slate-600">
+            <p className="text-neutral-400">
               This will create all SWAPEX subscription plans in your Stripe account:
             </p>
-            <ul className="space-y-2 text-sm text-slate-700">
+            <ul className="space-y-2 text-sm text-neutral-300">
               <li>• Exchange Basic ($45/mo, $450/yr) - 1 vehicle</li>
               <li>• Exchange Plus ($75/mo, $750/yr) - 2 vehicles</li>
               <li>• Marketplace Basic ($45/mo, $450/yr) - 1 vehicle</li>

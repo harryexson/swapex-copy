@@ -72,14 +72,14 @@ export default function AdminDisputes() {
       mediation: "bg-indigo-100 text-indigo-800",
       resolved: "bg-emerald-100 text-emerald-800",
       escalated: "bg-red-100 text-red-800",
-      closed: "bg-slate-100 text-slate-800",
+      closed: "bg-white/[0.05] text-neutral-200",
     };
     return <Badge className={styles[status] || styles.open}>{status?.replace(/_/g, ' ')}</Badge>;
   };
 
   const getSeverityBadge = (severity) => {
     const styles = {
-      low: "bg-slate-100 text-slate-700",
+      low: "bg-white/[0.05] text-neutral-300",
       medium: "bg-amber-100 text-amber-700",
       high: "bg-orange-100 text-orange-700",
       critical: "bg-red-100 text-red-700",
@@ -127,15 +127,15 @@ export default function AdminDisputes() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3">
+            <h1 className="text-3xl font-bold text-white flex items-center gap-3">
               <Scale className="w-8 h-8 text-amber-600" />
               Dispute Resolution Center
             </h1>
-            <p className="text-slate-600 mt-1">Manage and resolve user conflicts</p>
+            <p className="text-neutral-400 mt-1">Manage and resolve user conflicts</p>
           </div>
         </div>
 
@@ -152,7 +152,7 @@ export default function AdminDisputes() {
               </div>
             </CardContent>
           </Card>
-          <Card className="border-none shadow-lg bg-amber-50">
+          <Card className="border-none shadow-lg bg-amber-400/10">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
@@ -192,7 +192,7 @@ export default function AdminDisputes() {
           <CardContent className="p-4">
             <div className="flex gap-4 items-center">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
                 <Input
                   placeholder="Search by title, user email, or dispute number..."
                   value={searchTerm}
@@ -232,7 +232,7 @@ export default function AdminDisputes() {
                     {[1,2,3].map(i => <Skeleton key={i} className="h-24" />)}
                   </div>
                 ) : filteredDisputes.length === 0 ? (
-                  <div className="text-center py-12 text-slate-500">
+                  <div className="text-center py-12 text-neutral-500">
                     <Scale className="w-12 h-12 mx-auto mb-4 opacity-50" />
                     <p>No disputes found</p>
                   </div>
@@ -245,21 +245,21 @@ export default function AdminDisputes() {
                           onClick={() => setSelectedDispute(dispute)}
                           className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                             selectedDispute?.id === dispute.id 
-                              ? 'border-amber-500 bg-amber-50' 
-                              : 'border-slate-200 hover:border-slate-300 bg-white'
+                              ? 'border-amber-500 bg-amber-400/10' 
+                              : 'border-white/10 hover:border-white/15 bg-white/[0.04]'
                           }`}
                         >
                           <div className="flex items-start justify-between mb-2">
                             <div>
-                              <p className="font-semibold text-slate-900">{dispute.title}</p>
-                              <p className="text-xs text-slate-500 font-mono">{dispute.dispute_number || dispute.id?.slice(0,8)}</p>
+                              <p className="font-semibold text-white">{dispute.title}</p>
+                              <p className="text-xs text-neutral-500 font-mono">{dispute.dispute_number || dispute.id?.slice(0,8)}</p>
                             </div>
                             <div className="flex gap-2">
                               {getSeverityBadge(dispute.severity)}
                               {getStatusBadge(dispute.status)}
                             </div>
                           </div>
-                          <div className="flex items-center gap-4 text-sm text-slate-600">
+                          <div className="flex items-center gap-4 text-sm text-neutral-400">
                             <span className="flex items-center gap-1">
                               <User className="w-3 h-3" />
                               {dispute.reporter_email?.split('@')[0]}
@@ -268,7 +268,7 @@ export default function AdminDisputes() {
                             <span>{dispute.reported_user_email?.split('@')[0]}</span>
                             <Badge variant="outline" className="ml-auto">{dispute.category?.replace(/_/g, ' ')}</Badge>
                           </div>
-                          <p className="text-xs text-slate-500 mt-2">
+                          <p className="text-xs text-neutral-500 mt-2">
                             {new Date(dispute.created_date).toLocaleDateString()}
                             {dispute.assigned_to && ` • Assigned to ${dispute.assigned_to.split('@')[0]}`}
                           </p>
@@ -294,7 +294,7 @@ export default function AdminDisputes() {
                 <CardContent className="p-6">
                   <div className="space-y-4">
                     <div>
-                      <h3 className="font-bold text-slate-900 text-lg">{selectedDispute.title}</h3>
+                      <h3 className="font-bold text-white text-lg">{selectedDispute.title}</h3>
                       <div className="flex gap-2 mt-2">
                         {getSeverityBadge(selectedDispute.severity)}
                         <Badge variant="outline">{selectedDispute.transaction_type}</Badge>
@@ -302,27 +302,27 @@ export default function AdminDisputes() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4 p-4 bg-slate-50 rounded-lg">
+                    <div className="grid grid-cols-2 gap-4 p-4 bg-[#08090c] rounded-lg">
                       <div>
-                        <p className="text-xs text-slate-500">Reporter</p>
+                        <p className="text-xs text-neutral-500">Reporter</p>
                         <p className="font-medium text-sm">{selectedDispute.reporter_email}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-slate-500">Reported User</p>
+                        <p className="text-xs text-neutral-500">Reported User</p>
                         <p className="font-medium text-sm">{selectedDispute.reported_user_email}</p>
                       </div>
                     </div>
 
                     <div>
-                      <p className="text-xs text-slate-500 mb-1">Description</p>
-                      <p className="text-sm text-slate-700 bg-slate-50 p-3 rounded-lg">
+                      <p className="text-xs text-neutral-500 mb-1">Description</p>
+                      <p className="text-sm text-neutral-300 bg-[#08090c] p-3 rounded-lg">
                         {selectedDispute.description}
                       </p>
                     </div>
 
                     {selectedDispute.evidence?.length > 0 && (
                       <div>
-                        <p className="text-xs text-slate-500 mb-2">Evidence ({selectedDispute.evidence.length} files)</p>
+                        <p className="text-xs text-neutral-500 mb-2">Evidence ({selectedDispute.evidence.length} files)</p>
                         <div className="flex flex-wrap gap-2">
                           {selectedDispute.evidence.map((e, i) => (
                             <a key={i} href={e.url} target="_blank" rel="noreferrer" className="text-blue-600 text-sm underline">
@@ -335,12 +335,12 @@ export default function AdminDisputes() {
 
                     {selectedDispute.timeline?.length > 0 && (
                       <div>
-                        <p className="text-xs text-slate-500 mb-2">Timeline</p>
+                        <p className="text-xs text-neutral-500 mb-2">Timeline</p>
                         <div className="space-y-2 max-h-40 overflow-y-auto">
                           {selectedDispute.timeline.map((t, i) => (
-                            <div key={i} className="text-xs p-2 bg-slate-50 rounded">
+                            <div key={i} className="text-xs p-2 bg-[#08090c] rounded">
                               <p className="font-medium">{t.action}</p>
-                              <p className="text-slate-500">{new Date(t.timestamp).toLocaleString()}</p>
+                              <p className="text-neutral-500">{new Date(t.timestamp).toLocaleString()}</p>
                             </div>
                           ))}
                         </div>
@@ -379,7 +379,7 @@ export default function AdminDisputes() {
               </Card>
             ) : (
               <Card className="border-none shadow-lg">
-                <CardContent className="p-12 text-center text-slate-500">
+                <CardContent className="p-12 text-center text-neutral-500">
                   <Eye className="w-12 h-12 mx-auto mb-4 opacity-50" />
                   <p>Select a dispute to view details</p>
                 </CardContent>

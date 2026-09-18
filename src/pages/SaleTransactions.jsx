@@ -44,18 +44,18 @@ export default function SaleTransactionsPage() {
     const isComplete = transaction.seller_signed && transaction.buyer_signed;
 
     return (
-      <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-lg">
+      <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
         <CardHeader>
           <div className="flex items-start justify-between">
             <div>
               <CardTitle className="text-white">
                 {vehicle ? `${vehicle.year} ${vehicle.make} ${vehicle.model}` : 'Loading...'}
               </CardTitle>
-              <p className="text-slate-400 text-sm mt-1">
+              <p className="text-neutral-400 text-sm mt-1">
                 {isSeller ? 'Selling to' : 'Buying from'} {isSeller ? transaction.buyer_name || transaction.buyer_email : transaction.seller_name || transaction.seller_email}
               </p>
             </div>
-            <Badge className={isComplete ? 'bg-emerald-500 text-white' : 'bg-amber-500 text-white'}>
+            <Badge className={isComplete ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-black'}>
               {isComplete ? (
                 <>
                   <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -71,8 +71,8 @@ export default function SaleTransactionsPage() {
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="bg-slate-900/50 rounded-lg p-4">
-            <p className="text-slate-400 text-sm mb-1">Sale Price</p>
+          <div className="bg-white/[0.03] rounded-lg p-4">
+            <p className="text-neutral-400 text-sm mb-1">Sale Price</p>
             <p className="text-3xl font-bold text-amber-400">
               ${transaction.sale_price?.toLocaleString()}
             </p>
@@ -80,7 +80,7 @@ export default function SaleTransactionsPage() {
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-slate-400 text-sm mb-1">Seller Status</p>
+              <p className="text-neutral-400 text-sm mb-1">Seller Status</p>
               {transaction.seller_signed ? (
                 <Badge variant="outline" className="text-emerald-400 border-emerald-400">
                   ✓ Signed
@@ -92,7 +92,7 @@ export default function SaleTransactionsPage() {
               )}
             </div>
             <div>
-              <p className="text-slate-400 text-sm mb-1">Buyer Status</p>
+              <p className="text-neutral-400 text-sm mb-1">Buyer Status</p>
               {transaction.buyer_signed ? (
                 <Badge variant="outline" className="text-emerald-400 border-emerald-400">
                   ✓ Signed
@@ -107,20 +107,20 @@ export default function SaleTransactionsPage() {
 
           {transaction.sale_date && (
             <div>
-              <p className="text-slate-400 text-sm mb-1">Scheduled Date</p>
+              <p className="text-neutral-400 text-sm mb-1">Scheduled Date</p>
               <p className="text-white">{format(new Date(transaction.sale_date), 'MMMM d, yyyy')}</p>
             </div>
           )}
 
           {transaction.sale_location && (
             <div>
-              <p className="text-slate-400 text-sm mb-1">Meeting Location</p>
+              <p className="text-neutral-400 text-sm mb-1">Meeting Location</p>
               <p className="text-white">{transaction.sale_location}</p>
             </div>
           )}
 
           <Link to={`${createPageUrl("SaleAgreementDetails")}?id=${transaction.id}`}>
-            <Button variant="outline" className="w-full border-slate-600 text-white hover:bg-slate-700">
+            <Button variant="outline" className="w-full border-white/10 text-white hover:bg-white/[0.08]">
               <FileText className="w-4 h-4 mr-2" />
               View Agreement Details
             </Button>
@@ -131,23 +131,23 @@ export default function SaleTransactionsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Sale Transactions</h1>
-          <p className="text-slate-300 text-lg">Track your ongoing vehicle sales</p>
+          <p className="text-neutral-300 text-lg">Track your ongoing vehicle sales</p>
         </div>
 
         {isLoading ? (
           <div className="text-center py-16">
-            <p className="text-slate-400">Loading transactions...</p>
+            <p className="text-neutral-400">Loading transactions...</p>
           </div>
         ) : transactions.length === 0 ? (
-          <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-lg">
+          <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
             <CardContent className="p-16 text-center">
               <FileText className="w-16 h-16 text-slate-600 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">No Transactions Yet</h3>
-              <p className="text-slate-400">When you accept an offer, it will appear here</p>
+              <p className="text-neutral-400">When you accept an offer, it will appear here</p>
             </CardContent>
           </Card>
         ) : (

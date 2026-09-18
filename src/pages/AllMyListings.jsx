@@ -123,11 +123,11 @@ export default function AllMyListingsPage() {
   const activeMarketplaceCount = marketplaceVehicles.filter(v => v.status === 'active').length;
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">My Listings</h1>
-          <p className="text-slate-600 text-lg">Manage all your vehicle listings in one place</p>
+          <h1 className="text-4xl font-bold text-white mb-2">My Listings</h1>
+          <p className="text-neutral-400 text-lg">Manage all your vehicle listings in one place</p>
         </div>
 
         {/* Summary Cards */}
@@ -138,8 +138,8 @@ export default function AllMyListingsPage() {
               <Car className="w-5 h-5 text-blue-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-slate-900">{activeExchangeCount}</div>
-              <p className="text-sm text-slate-500">
+              <div className="text-3xl font-bold text-white">{activeExchangeCount}</div>
+              <p className="text-sm text-neutral-500">
                 {exchangeAccess?.remainingSlots?.exchange ?? 0} slots remaining
               </p>
             </CardContent>
@@ -150,8 +150,8 @@ export default function AllMyListingsPage() {
               <Star className="w-5 h-5 text-amber-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-slate-900">{activeMarketplaceCount}</div>
-              <p className="text-sm text-slate-500">
+              <div className="text-3xl font-bold text-white">{activeMarketplaceCount}</div>
+              <p className="text-sm text-neutral-500">
                 {marketplaceAccess?.remainingSlots?.marketplace ?? 0} slots remaining
               </p>
             </CardContent>
@@ -174,8 +174,8 @@ export default function AllMyListingsPage() {
           <TabsContent value="exchange">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">Vehicle Exchange</h2>
-                <p className="text-slate-600">List vehicles for swapping</p>
+                <h2 className="text-2xl font-bold text-white">Vehicle Exchange</h2>
+                <p className="text-neutral-400">List vehicles for swapping</p>
               </div>
               {!showExchangeForm && (
                 <Button
@@ -190,7 +190,7 @@ export default function AllMyListingsPage() {
             </div>
 
             {!exchangeAccess?.canPerformAction && !showExchangeForm && (
-              <Alert className="mb-6 border-amber-200 bg-amber-50">
+              <Alert className="mb-6 border-amber-400/20 bg-amber-400/10">
                 <AlertCircle className="w-4 h-4 text-amber-600" />
                 <AlertDescription className="flex items-center justify-between">
                   <span className="text-amber-800">
@@ -235,8 +235,8 @@ export default function AllMyListingsPage() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <Car className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-slate-900 mb-3">No Exchange Vehicles</h3>
-                  <p className="text-slate-600 mb-6">Start listing vehicles for swap</p>
+                  <h3 className="text-2xl font-bold text-white mb-3">No Exchange Vehicles</h3>
+                  <p className="text-neutral-400 mb-6">Start listing vehicles for swap</p>
                   <Button onClick={() => setShowExchangeForm(true)} className="bg-blue-600 hover:bg-blue-700">
                     <Plus className="w-5 h-5 mr-2" />
                     List Your First Vehicle
@@ -253,13 +253,13 @@ export default function AllMyListingsPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleEditExchange(vehicle)}
-                        className="bg-white"
+                        className="bg-white/[0.04]"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
                       </Button>
                       <Link to={`${createPageUrl("VehicleDetails")}?id=${vehicle.id}`}>
-                        <Button variant="outline" size="sm" className="bg-white">
+                        <Button variant="outline" size="sm" className="bg-white/[0.04]">
                           <Eye className="w-4 h-4 mr-1" />
                           View
                         </Button>
@@ -285,8 +285,8 @@ export default function AllMyListingsPage() {
           <TabsContent value="marketplace">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">Premium Marketplace</h2>
-                <p className="text-slate-600">List vehicles for sale</p>
+                <h2 className="text-2xl font-bold text-white">Premium Marketplace</h2>
+                <p className="text-neutral-400">List vehicles for sale</p>
               </div>
               {!showMarketplaceForm && (
                 <Button
@@ -301,7 +301,7 @@ export default function AllMyListingsPage() {
             </div>
 
             {!marketplaceAccess?.canPerformAction && !showMarketplaceForm && (
-              <Alert className="mb-6 border-amber-200 bg-amber-50">
+              <Alert className="mb-6 border-amber-400/20 bg-amber-400/10">
                 <AlertCircle className="w-4 h-4 text-amber-600" />
                 <AlertDescription className="flex items-center justify-between">
                   <span className="text-amber-800">
@@ -346,8 +346,8 @@ export default function AllMyListingsPage() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <Star className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-slate-900 mb-3">No Marketplace Vehicles</h3>
-                  <p className="text-slate-600 mb-6">Start listing vehicles for sale</p>
+                  <h3 className="text-2xl font-bold text-white mb-3">No Marketplace Vehicles</h3>
+                  <p className="text-neutral-400 mb-6">Start listing vehicles for sale</p>
                   <Button onClick={() => setShowMarketplaceForm(true)} className="bg-amber-600 hover:bg-amber-700">
                     <Plus className="w-5 h-5 mr-2" />
                     List Your First Vehicle
@@ -364,13 +364,13 @@ export default function AllMyListingsPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleEditMarketplace(vehicle)}
-                        className="bg-white"
+                        className="bg-white/[0.04]"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
                       </Button>
                       <Link to={`${createPageUrl("MarketplaceVehicleDetails")}?id=${vehicle.id}`}>
-                        <Button variant="outline" size="sm" className="bg-white">
+                        <Button variant="outline" size="sm" className="bg-white/[0.04]">
                           <Eye className="w-4 h-4 mr-1" />
                           View
                         </Button>

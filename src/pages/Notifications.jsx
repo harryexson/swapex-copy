@@ -86,7 +86,7 @@ export default function NotificationsPage() {
       case "finance_update": return { icon: CreditCard, color: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20" };
       case "escrow_update": return { icon: ShieldCheck, color: "text-teal-400 bg-teal-500/10 border-teal-500/20" };
       case "chat_message": return { icon: MessageSquare, color: "text-amber-400 bg-amber-500/10 border-amber-500/20" };
-      default: return { icon: Info, color: "text-slate-400 bg-slate-800 border-slate-700" };
+      default: return { icon: Info, color: "text-neutral-400 bg-white/[0.05] border-white/10" };
     }
   };
 
@@ -112,11 +112,11 @@ export default function NotificationsPage() {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6 md:p-10">
+    <div className="min-h-screen bg-[#08090c] text-white p-6 md:p-10">
       <div className="max-w-5xl mx-auto space-y-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center border border-amber-500/20">
@@ -124,7 +124,7 @@ export default function NotificationsPage() {
               </div>
               <div>
                 <h1 className="text-3xl font-extrabold text-white">Notifications Center</h1>
-                <p className="text-slate-400 text-xs mt-0.5">
+                <p className="text-neutral-400 text-xs mt-0.5">
                   {unreadCount > 0 ? `You have ${unreadCount} unread alert${unreadCount > 1 ? 's' : ''}` : 'All caught up!'}
                 </p>
               </div>
@@ -132,7 +132,7 @@ export default function NotificationsPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <Button variant="outline" size="sm" onClick={markAllAsRead} className="border-slate-800 text-slate-300 hover:text-white">
+            <Button variant="outline" size="sm" onClick={markAllAsRead} className="border-white/10 text-neutral-300 hover:text-white">
               <CheckCheck className="w-4 h-4 mr-1.5" /> Mark All as Read
             </Button>
           </div>
@@ -153,7 +153,7 @@ export default function NotificationsPage() {
                 className={`rounded-xl text-xs font-semibold px-3 py-1.5 transition-all ${
                   activeFilter === cat.id
                     ? 'bg-amber-500 text-slate-950 font-bold shadow-md'
-                    : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                    : 'bg-[#0b0c10] text-neutral-400 hover:text-white border border-white/10'
                 }`}
               >
                 {cat.label} ({count})
@@ -164,11 +164,11 @@ export default function NotificationsPage() {
 
         {/* Notifications List */}
         {filteredNotifications.length === 0 ? (
-          <Card className="bg-slate-900/80 border-slate-800 text-center py-16">
+          <Card className="bg-[#0b0c10]/80 border-white/10 text-center py-16">
             <CardContent className="space-y-3">
               <Bell className="w-12 h-12 text-slate-700 mx-auto" />
               <h3 className="text-lg font-bold text-white">No Notifications in this Category</h3>
-              <p className="text-xs text-slate-400">All alerts and updates will appear here in real-time.</p>
+              <p className="text-xs text-neutral-400">All alerts and updates will appear here in real-time.</p>
             </CardContent>
           </Card>
         ) : (
@@ -182,7 +182,7 @@ export default function NotificationsPage() {
                   className={`border transition-all rounded-2xl ${
                     !notif.read 
                       ? 'bg-gradient-to-r from-slate-900 via-slate-900 to-slate-900/70 border-amber-500/40 shadow-lg' 
-                      : 'bg-slate-900/50 border-slate-800/80'
+                      : 'bg-white/[0.03] border-white/10'
                   }`}
                 >
                   <CardContent className="p-4 sm:p-5 flex items-start justify-between gap-4">
@@ -197,12 +197,12 @@ export default function NotificationsPage() {
                           {!notif.read && (
                             <span className="w-2 h-2 rounded-full bg-amber-400" />
                           )}
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[10px] text-neutral-500">
                             {new Date(notif.created_date).toLocaleDateString()} at {new Date(notif.created_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
                         
-                        <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
+                        <p className="text-xs text-neutral-300 leading-relaxed max-w-2xl">
                           {notif.message}
                         </p>
                       </div>
@@ -220,7 +220,7 @@ export default function NotificationsPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => deleteNotification(notif.id)}
-                        className="text-slate-500 hover:text-red-400 h-8 w-8"
+                        className="text-neutral-500 hover:text-red-400 h-8 w-8"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>

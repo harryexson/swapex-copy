@@ -83,24 +83,24 @@ export default function MyVehiclesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-4xl font-bold text-slate-900 mb-2">My Vehicles</h1>
-            <p className="text-slate-600 text-lg">Manage your vehicle listings</p>
+            <h1 className="text-4xl font-bold text-white mb-2">My Vehicles</h1>
+            <p className="text-neutral-400 text-lg">Manage your vehicle listings</p>
           </div>
           {!showForm && (
           <div className="flex items-center gap-4">
             {accessInfo && !accessLoading && (
-              <Badge variant="outline" className="text-slate-600">
+              <Badge variant="outline" className="text-neutral-400">
                 {vehicles.filter(v => v.status !== 'inactive' && v.status !== 'swapped').length} / {vehicleLimit} vehicles
               </Badge>
             )}
             <Button
               onClick={() => setShowForm(true)}
               disabled={!canListMore}
-              className="bg-amber-500 hover:bg-amber-600 text-white rounded-xl px-6 py-6 disabled:opacity-50"
+              className="bg-amber-400 hover:bg-amber-300 text-black rounded-xl px-6 py-6 disabled:opacity-50"
             >
               <Plus className="w-5 h-5 mr-2" />
               List New Vehicle
@@ -111,7 +111,7 @@ export default function MyVehiclesPage() {
 
         {/* Subscription limit warning */}
         {!canListMore && accessInfo && !showForm && (
-          <Alert className="mb-6 border-amber-200 bg-amber-50">
+          <Alert className="mb-6 border-amber-400/20 bg-amber-400/10">
             <AlertCircle className="w-4 h-4 text-amber-600" />
             <AlertDescription className="flex items-center justify-between">
               <span className="text-amber-800">
@@ -155,8 +155,8 @@ export default function MyVehiclesPage() {
         ) : vehicles.length === 0 && !showForm ? (
           <Card className="border-none shadow-lg">
             <CardContent className="p-16 text-center">
-              <h3 className="text-2xl font-bold text-slate-900 mb-3">No Vehicles Listed</h3>
-              <p className="text-slate-600 mb-6">
+              <h3 className="text-2xl font-bold text-white mb-3">No Vehicles Listed</h3>
+              <p className="text-neutral-400 mb-6">
                 Start by listing your first vehicle to begin swapping
               </p>
               <Button
@@ -177,7 +177,7 @@ export default function MyVehiclesPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => handleEdit(vehicle)}
-                  className="absolute top-4 left-4 bg-white"
+                  className="absolute top-4 left-4 bg-white/[0.04]"
                 >
                   Edit
                 </Button>

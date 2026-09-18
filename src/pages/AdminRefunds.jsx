@@ -66,11 +66,11 @@ ${approved ? 'You will receive your refund within 5-7 business days.' : ''}`,
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Refund Requests</h1>
-          <p className="text-slate-600 text-lg">Process membership refund requests</p>
+          <h1 className="text-4xl font-bold text-white mb-2">Refund Requests</h1>
+          <p className="text-neutral-400 text-lg">Process membership refund requests</p>
         </div>
 
         <div className="space-y-4">
@@ -78,8 +78,8 @@ ${approved ? 'You will receive your refund within 5-7 business days.' : ''}`,
             <Card className="border-none shadow-lg">
               <CardContent className="p-16 text-center">
                 <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-slate-900 mb-2">No Pending Refunds</h3>
-                <p className="text-slate-600">All refund requests have been processed</p>
+                <h3 className="text-xl font-bold text-white mb-2">No Pending Refunds</h3>
+                <p className="text-neutral-400">All refund requests have been processed</p>
               </CardContent>
             </Card>
           ) : (
@@ -89,22 +89,22 @@ ${approved ? 'You will receive your refund within 5-7 business days.' : ''}`,
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-lg font-bold text-slate-900">{refund.user_email}</h3>
+                        <h3 className="text-lg font-bold text-white">{refund.user_email}</h3>
                         <Badge className="bg-amber-100 text-amber-800">Pending</Badge>
                       </div>
                       <div className="grid grid-cols-2 gap-4 text-sm mb-3">
                         <div>
-                          <p className="text-slate-500">Amount</p>
-                          <p className="font-bold text-2xl text-slate-900">${refund.amount}</p>
+                          <p className="text-neutral-500">Amount</p>
+                          <p className="font-bold text-2xl text-white">${refund.amount}</p>
                         </div>
                         <div>
-                          <p className="text-slate-500">Platform</p>
-                          <p className="font-medium text-slate-900 capitalize">{refund.platform}</p>
+                          <p className="text-neutral-500">Platform</p>
+                          <p className="font-medium text-white capitalize">{refund.platform}</p>
                         </div>
                       </div>
-                      <div className="bg-slate-50 rounded-lg p-3">
-                        <p className="text-sm font-medium text-slate-700 mb-1">Reason:</p>
-                        <p className="text-slate-600">{refund.reason}</p>
+                      <div className="bg-[#08090c] rounded-lg p-3">
+                        <p className="text-sm font-medium text-neutral-300 mb-1">Reason:</p>
+                        <p className="text-neutral-400">{refund.reason}</p>
                       </div>
                     </div>
 
@@ -135,9 +135,9 @@ ${approved ? 'You will receive your refund within 5-7 business days.' : ''}`,
                 <DialogTitle>Process Refund</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
-                <div className="bg-slate-50 rounded-lg p-4">
-                  <p className="font-medium text-slate-900">Amount: ${selectedRefund.amount}</p>
-                  <p className="text-slate-600">User: {selectedRefund.user_email}</p>
+                <div className="bg-[#08090c] rounded-lg p-4">
+                  <p className="font-medium text-white">Amount: ${selectedRefund.amount}</p>
+                  <p className="text-neutral-400">User: {selectedRefund.user_email}</p>
                 </div>
 
                 <div>

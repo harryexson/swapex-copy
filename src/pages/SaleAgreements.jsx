@@ -30,23 +30,23 @@ export default function SaleAgreementsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Sale Agreements</h1>
-          <p className="text-slate-300 text-lg">View and manage your vehicle sale contracts</p>
+          <p className="text-neutral-300 text-lg">View and manage your vehicle sale contracts</p>
         </div>
 
         {isLoading ? (
           <div className="text-center py-16">
-            <p className="text-slate-400">Loading agreements...</p>
+            <p className="text-neutral-400">Loading agreements...</p>
           </div>
         ) : agreements.length === 0 ? (
-          <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-lg">
+          <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
             <CardContent className="p-16 text-center">
               <FileText className="w-16 h-16 text-slate-600 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-white mb-2">No Agreements Yet</h3>
-              <p className="text-slate-400 mb-6">
+              <p className="text-neutral-400 mb-6">
                 Once you accept a sale offer, legal agreements will be generated here
               </p>
               <Link to={createPageUrl("MarketplaceBrowse")}>
@@ -63,21 +63,21 @@ export default function SaleAgreementsPage() {
               const isComplete = agreement.seller_signed && agreement.buyer_signed;
               
               return (
-                <Card key={agreement.id} className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-lg">
+                <Card key={agreement.id} className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div>
                         <CardTitle className="text-xl text-white mb-2">
                           Sale Agreement #{agreement.id.slice(0, 8)}
                         </CardTitle>
-                        <p className="text-sm text-slate-400">
+                        <p className="text-sm text-neutral-400">
                           Created {format(new Date(agreement.created_date), 'MMMM d, yyyy')}
                         </p>
                       </div>
                       <Badge className={
                         agreement.completed ? 'bg-emerald-500 text-white' :
                         isComplete ? 'bg-blue-500 text-white' :
-                        'bg-amber-500 text-white'
+                        'bg-amber-400 text-black'
                       }>
                         {agreement.completed ? 'Completed' :
                          isComplete ? 'Signed' :
@@ -89,8 +89,8 @@ export default function SaleAgreementsPage() {
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
                         <h4 className="font-semibold text-white mb-2">Seller</h4>
-                        <p className="text-slate-300">{agreement.seller_name}</p>
-                        <p className="text-sm text-slate-400">{agreement.seller_email}</p>
+                        <p className="text-neutral-300">{agreement.seller_name}</p>
+                        <p className="text-sm text-neutral-400">{agreement.seller_email}</p>
                         {agreement.seller_signed && (
                           <Badge variant="outline" className="mt-2 text-emerald-400 border-emerald-400">
                             <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -100,8 +100,8 @@ export default function SaleAgreementsPage() {
                       </div>
                       <div>
                         <h4 className="font-semibold text-white mb-2">Buyer</h4>
-                        <p className="text-slate-300">{agreement.buyer_name}</p>
-                        <p className="text-sm text-slate-400">{agreement.buyer_email}</p>
+                        <p className="text-neutral-300">{agreement.buyer_name}</p>
+                        <p className="text-sm text-neutral-400">{agreement.buyer_email}</p>
                         {agreement.buyer_signed && (
                           <Badge variant="outline" className="mt-2 text-emerald-400 border-emerald-400">
                             <CheckCircle2 className="w-3 h-3 mr-1" />
@@ -111,22 +111,22 @@ export default function SaleAgreementsPage() {
                       </div>
                     </div>
 
-                    <div className="bg-slate-900/50 rounded-lg p-4">
-                      <p className="text-slate-400 text-sm mb-1">Sale Price</p>
+                    <div className="bg-white/[0.03] rounded-lg p-4">
+                      <p className="text-neutral-400 text-sm mb-1">Sale Price</p>
                       <p className="text-3xl font-bold text-amber-400">
                         ${agreement.sale_price?.toLocaleString()}
                       </p>
                     </div>
 
-                    <div className="flex gap-3 pt-4 border-t border-slate-700">
+                    <div className="flex gap-3 pt-4 border-t border-white/10">
                       <Link to={`${createPageUrl("SaleAgreementDetails")}?id=${agreement.id}`} className="flex-1">
-                        <Button variant="outline" className="w-full border-slate-600 text-white hover:bg-slate-700">
+                        <Button variant="outline" className="w-full border-white/10 text-white hover:bg-white/[0.08]">
                           <Eye className="w-4 h-4 mr-2" />
                           View Details
                         </Button>
                       </Link>
                       {agreement.contract_pdf_url && (
-                        <Button variant="outline" asChild className="border-slate-600 text-white hover:bg-slate-700">
+                        <Button variant="outline" asChild className="border-white/10 text-white hover:bg-white/[0.08]">
                           <a href={agreement.contract_pdf_url} target="_blank" rel="noopener noreferrer">
                             <Download className="w-4 h-4 mr-2" />
                             Contract
@@ -134,7 +134,7 @@ export default function SaleAgreementsPage() {
                         </Button>
                       )}
                       {agreement.bill_of_sale_pdf_url && (
-                        <Button variant="outline" asChild className="border-slate-600 text-white hover:bg-slate-700">
+                        <Button variant="outline" asChild className="border-white/10 text-white hover:bg-white/[0.08]">
                           <a href={agreement.bill_of_sale_pdf_url} target="_blank" rel="noopener noreferrer">
                             <Download className="w-4 h-4 mr-2" />
                             Bill of Sale

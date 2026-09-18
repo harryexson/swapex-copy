@@ -72,24 +72,24 @@ export default function MyListingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div>
             <h1 className="text-4xl font-bold text-white mb-2">My Premium Listings</h1>
-            <p className="text-slate-300 text-lg">Manage your marketplace vehicles</p>
+            <p className="text-neutral-300 text-lg">Manage your marketplace vehicles</p>
           </div>
           {!showForm && (
             <div className="flex items-center gap-4">
               {accessInfo && !accessLoading && (
-                <Badge variant="outline" className="text-slate-300 border-slate-600">
+                <Badge variant="outline" className="text-neutral-300 border-white/10">
                   {vehicles.filter(v => v.status !== 'inactive' && v.status !== 'sold').length} / {vehicleLimit} vehicles
                 </Badge>
               )}
               <Button
                 onClick={() => setShowForm(true)}
                 disabled={!canListMore}
-                className="bg-amber-500 hover:bg-amber-600 text-white rounded-xl px-6 py-6 disabled:opacity-50"
+                className="bg-amber-400 hover:bg-amber-300 text-black rounded-xl px-6 py-6 disabled:opacity-50"
               >
                 <Plus className="w-5 h-5 mr-2" />
                 List New Vehicle
@@ -138,14 +138,14 @@ export default function MyListingsPage() {
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-96 rounded-2xl bg-slate-800" />
+              <Skeleton key={i} className="h-96 rounded-2xl bg-white/[0.05]" />
             ))}
           </div>
         ) : vehicles.length === 0 && !showForm ? (
-          <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-lg">
+          <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
             <CardContent className="p-16 text-center">
               <h3 className="text-2xl font-bold text-white mb-3">No Vehicles Listed</h3>
-              <p className="text-slate-300 mb-6">
+              <p className="text-neutral-300 mb-6">
                 Start by listing your first premium vehicle
               </p>
               <Button
@@ -167,7 +167,7 @@ export default function MyListingsPage() {
                     variant="outline"
                     size="sm"
                     onClick={() => handleEdit(vehicle)}
-                    className="bg-slate-900/90 border-slate-700 text-white hover:bg-slate-800 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="bg-black/60 backdrop-blur-xl border-white/10 text-white hover:bg-white/[0.05] opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     Edit
                   </Button>

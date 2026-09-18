@@ -118,18 +118,18 @@ export default function SaleOffersPage() {
     }, [offer]);
 
     return (
-      <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-lg">
+      <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
         <CardContent className="p-6">
           <div className="flex items-start justify-between mb-4">
             <div>
               <Badge className={
-                offer.status === 'pending' ? 'bg-amber-500 text-white' :
+                offer.status === 'pending' ? 'bg-amber-400 text-black' :
                 offer.status === 'accepted' ? 'bg-emerald-500 text-white' :
                 'bg-slate-600 text-white'
               }>
                 {offer.status}
               </Badge>
-              <p className="text-sm text-slate-400 mt-2">
+              <p className="text-sm text-neutral-400 mt-2">
                 {new Date(offer.created_date).toLocaleDateString()}
               </p>
             </div>
@@ -138,7 +138,7 @@ export default function SaleOffersPage() {
             ) : offer.status === 'accepted' ? (
               <CheckCircle2 className="w-5 h-5 text-emerald-400" />
             ) : (
-              <XCircle className="w-5 h-5 text-slate-400" />
+              <XCircle className="w-5 h-5 text-neutral-400" />
             )}
           </div>
 
@@ -148,52 +148,52 @@ export default function SaleOffersPage() {
                 <p className="font-bold text-white text-lg">
                   {vehicle.year} {vehicle.make} {vehicle.model}
                 </p>
-                <p className="text-slate-400">Asking: ${vehicle.asking_price?.toLocaleString()}</p>
+                <p className="text-neutral-400">Asking: ${vehicle.asking_price?.toLocaleString()}</p>
               </div>
             )}
 
-            <div className="border-t border-slate-700 pt-4">
-              <p className="text-sm font-medium text-slate-400 mb-1">Offer Amount:</p>
+            <div className="border-t border-white/10 pt-4">
+              <p className="text-sm font-medium text-neutral-400 mb-1">Offer Amount:</p>
               <p className="text-2xl font-bold text-amber-400">
                 ${offer.offer_amount?.toLocaleString()}
               </p>
             </div>
 
-            <div className="border-t border-slate-700 pt-4">
-              <p className="text-sm font-medium text-slate-400 mb-2">Message:</p>
-              <p className="text-slate-300">{offer.message}</p>
+            <div className="border-t border-white/10 pt-4">
+              <p className="text-sm font-medium text-neutral-400 mb-2">Message:</p>
+              <p className="text-neutral-300">{offer.message}</p>
             </div>
 
             {offer.response_message && (
-              <div className="border-t border-slate-700 pt-4">
-                <p className="text-sm font-medium text-slate-400 mb-2">Response:</p>
-                <p className="text-slate-300">{offer.response_message}</p>
+              <div className="border-t border-white/10 pt-4">
+                <p className="text-sm font-medium text-neutral-400 mb-2">Response:</p>
+                <p className="text-neutral-300">{offer.response_message}</p>
               </div>
             )}
 
             {isSeller && offer.status === 'pending' && (
               selectedOffer?.id === offer.id ? (
-                <div className="border-t border-slate-700 pt-4 space-y-4">
+                <div className="border-t border-white/10 pt-4 space-y-4">
                   <div>
-                    <Label className="text-slate-300">Counter Offer Amount</Label>
+                    <Label className="text-neutral-300">Counter Offer Amount</Label>
                     <div className="relative mt-1">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400">$</span>
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400">$</span>
                       <Input
                         type="number"
                         value={counterOffer}
                         onChange={(e) => setCounterOffer(e.target.value)}
                         placeholder="Enter amount"
-                        className="pl-8 bg-slate-900/50 border-slate-600 text-white"
+                        className="pl-8 bg-white/[0.03] border-white/10 text-white"
                       />
                     </div>
                   </div>
                   <div>
-                    <Label className="text-slate-300">Response Message</Label>
+                    <Label className="text-neutral-300">Response Message</Label>
                     <Textarea
                       value={responseMessage}
                       onChange={(e) => setResponseMessage(e.target.value)}
                       placeholder="Optional message..."
-                      className="mt-1 bg-slate-900/50 border-slate-600 text-white"
+                      className="mt-1 bg-white/[0.03] border-white/10 text-white"
                       rows={3}
                     />
                   </div>
@@ -201,7 +201,7 @@ export default function SaleOffersPage() {
                     <Button
                       variant="outline"
                       onClick={() => setSelectedOffer(null)}
-                      className="flex-1 border-slate-600 text-white"
+                      className="flex-1 border-white/10 text-white"
                     >
                       Cancel
                     </Button>
@@ -237,7 +237,7 @@ export default function SaleOffersPage() {
                     variant="outline"
                     onClick={() => setSelectedOffer(offer)}
                     disabled={respondToOfferMutation.isPending}
-                    className="flex-1 border-slate-600 text-white hover:bg-slate-700"
+                    className="flex-1 border-white/10 text-white hover:bg-white/[0.08]"
                   >
                     <DollarSign className="w-4 h-4 mr-2" />
                     Counter Offer
@@ -269,19 +269,19 @@ export default function SaleOffersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
           <h1 className="text-4xl font-bold text-white mb-2">Sale Offers</h1>
-          <p className="text-slate-300 text-lg">Manage your buying and selling negotiations</p>
+          <p className="text-neutral-300 text-lg">Manage your buying and selling negotiations</p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-8 bg-slate-800/50 backdrop-blur shadow-lg">
-            <TabsTrigger value="received" className="px-8 data-[state=active]:bg-amber-500 data-[state=active]:text-white">
+          <TabsList className="mb-8 bg-white/[0.04] backdrop-blur shadow-lg">
+            <TabsTrigger value="received" className="px-8 data-[state=active]:bg-amber-400 data-[state=active]:text-black">
               Received ({receivedOffers.length})
             </TabsTrigger>
-            <TabsTrigger value="sent" className="px-8 data-[state=active]:bg-amber-500 data-[state=active]:text-white">
+            <TabsTrigger value="sent" className="px-8 data-[state=active]:bg-amber-400 data-[state=active]:text-black">
               Sent ({sentOffers.length})
             </TabsTrigger>
           </TabsList>
@@ -289,14 +289,14 @@ export default function SaleOffersPage() {
           <TabsContent value="received">
             {receivedLoading ? (
               <div className="grid md:grid-cols-2 gap-6">
-                {[1, 2].map(i => <Skeleton key={i} className="h-96 bg-slate-800" />)}
+                {[1, 2].map(i => <Skeleton key={i} className="h-96 bg-white/[0.05]" />)}
               </div>
             ) : receivedOffers.length === 0 ? (
-              <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-lg">
+              <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
                 <CardContent className="p-16 text-center">
                   <FileText className="w-16 h-16 text-slate-600 mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-white mb-2">No Offers Received</h3>
-                  <p className="text-slate-400">When buyers are interested in your vehicles, offers will appear here</p>
+                  <p className="text-neutral-400">When buyers are interested in your vehicles, offers will appear here</p>
                 </CardContent>
               </Card>
             ) : (
@@ -311,14 +311,14 @@ export default function SaleOffersPage() {
           <TabsContent value="sent">
             {sentLoading ? (
               <div className="grid md:grid-cols-2 gap-6">
-                {[1, 2].map(i => <Skeleton key={i} className="h-96 bg-slate-800" />)}
+                {[1, 2].map(i => <Skeleton key={i} className="h-96 bg-white/[0.05]" />)}
               </div>
             ) : sentOffers.length === 0 ? (
-              <Card className="border-slate-700 bg-slate-800/50 backdrop-blur shadow-lg">
+              <Card className="border-white/10 bg-white/[0.04] backdrop-blur shadow-lg">
                 <CardContent className="p-16 text-center">
                   <FileText className="w-16 h-16 text-slate-600 mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-white mb-2">No Offers Sent</h3>
-                  <p className="text-slate-400">Browse the marketplace and make your first offer</p>
+                  <p className="text-neutral-400">Browse the marketplace and make your first offer</p>
                 </CardContent>
               </Card>
             ) : (

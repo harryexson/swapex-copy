@@ -99,10 +99,10 @@ export default function PricingPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <Card className={`border-2 relative h-full ${featured ? 'border-amber-500 shadow-xl' : 'border-slate-200'}`}>
+        <Card className={`border-2 relative h-full ${featured ? 'border-amber-500 shadow-xl' : 'border-white/10'}`}>
           {featured && (
             <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-              <Badge className="bg-amber-500 text-white px-4 py-1">
+              <Badge className="bg-amber-400 text-black px-4 py-1">
                 <Star className="w-3 h-3 mr-1" />
                 Most Popular
               </Badge>
@@ -110,34 +110,34 @@ export default function PricingPage() {
           )}
           
           <CardHeader className="text-center pb-4">
-            <CardTitle className="text-2xl font-bold text-slate-900">{plan.name}</CardTitle>
-            <p className="text-slate-600">{plan.description}</p>
+            <CardTitle className="text-2xl font-bold text-white">{plan.name}</CardTitle>
+            <p className="text-neutral-400">{plan.description}</p>
           </CardHeader>
           
           <CardContent className="space-y-6">
             <div className="text-center">
               <div className="flex items-baseline justify-center gap-1">
-                <span className="text-5xl font-bold text-slate-900">{formatPrice(priceDisplay, currency)}</span>
-                <span className="text-slate-600">/mo</span>
+                <span className="text-5xl font-bold text-white">{formatPrice(priceDisplay, currency)}</span>
+                <span className="text-neutral-400">/mo</span>
               </div>
               {isAnnual && (
                 <div className="mt-2">
                   <Badge className="bg-emerald-100 text-emerald-800">
                     Save {formatPrice(savings, currency)}/year ({percent}% off)
                   </Badge>
-                  <p className="text-sm text-slate-500 mt-1">
+                  <p className="text-sm text-neutral-500 mt-1">
                     Billed annually at {formatPrice(plan.price_annual, currency)}
                   </p>
                 </div>
               )}
               {!isAnnual && (
-                <p className="text-sm text-slate-500 mt-2">Billed monthly</p>
+                <p className="text-sm text-neutral-500 mt-2">Billed monthly</p>
               )}
             </div>
 
-            <div className="flex items-center justify-center gap-2 py-4 bg-slate-50 rounded-lg">
+            <div className="flex items-center justify-center gap-2 py-4 bg-[#08090c] rounded-lg">
               <Car className="w-5 h-5 text-amber-600" />
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-white">
                 {plan.vehicle_limit === '∞' ? 'Unlimited Vehicles' : 
                  plan.vehicle_limit === 5 ? '3-5 Vehicles' : 
                  `${plan.vehicle_limit} Vehicle${plan.vehicle_limit > 1 ? 's' : ''}`}
@@ -148,13 +148,13 @@ export default function PricingPage() {
               {plan.features?.map((feature, idx) => (
                 <li key={idx} className="flex items-start gap-3">
                   <Check className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-700">{feature}</span>
+                  <span className="text-neutral-300">{feature}</span>
                 </li>
               ))}
             </ul>
 
             <Button 
-              className={`w-full py-6 text-lg ${featured ? 'bg-amber-500 hover:bg-amber-600' : 'bg-slate-900 hover:bg-slate-800'}`}
+              className={`w-full py-6 text-lg ${featured ? 'bg-amber-400 hover:bg-amber-300 text-black' : 'bg-white/[0.06] hover:bg-white/[0.1] text-white'}`}
               onClick={() => handleSubscribe(plan)}
               disabled={loadingPlan === plan.plan_id}
             >
@@ -174,7 +174,7 @@ export default function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white py-16 px-8">
+    <div className="min-h-screen bg-[#08090c] py-16 px-8">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -183,10 +183,10 @@ export default function PricingPage() {
             alt={BRAND_NAME}
             className="w-24 h-24 object-contain mx-auto mb-6"
           />
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Simple, Transparent Pricing
           </h1>
-          <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+          <p className="text-xl text-neutral-400 max-w-2xl mx-auto">
             Choose the plan that fits your needs. All {BRAND_NAME} plans include our full suite of features.
           </p>
         </div>
@@ -194,7 +194,7 @@ export default function PricingPage() {
         {/* Billing & Currency Toggle */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-12">
           <div className="flex items-center gap-4">
-            <span className={`font-medium ${!isAnnual ? 'text-slate-900' : 'text-slate-500'}`}>
+            <span className={`font-medium ${!isAnnual ? 'text-white' : 'text-neutral-500'}`}>
               Monthly
             </span>
             <Switch 
@@ -202,7 +202,7 @@ export default function PricingPage() {
               onCheckedChange={setIsAnnual}
               className="data-[state=checked]:bg-amber-500"
             />
-            <span className={`font-medium ${isAnnual ? 'text-slate-900' : 'text-slate-500'}`}>
+            <span className={`font-medium ${isAnnual ? 'text-white' : 'text-neutral-500'}`}>
               Annual
             </span>
             {isAnnual && (
@@ -212,14 +212,14 @@ export default function PricingPage() {
             )}
           </div>
 
-          <div className="hidden md:block w-px h-6 bg-slate-200" />
+          <div className="hidden md:block w-px h-6 bg-white/10" />
 
-          <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <div className="flex items-center gap-2 bg-white/[0.05] p-1 rounded-xl border border-white/10">
             <Button
               variant={currency === "USD" ? "default" : "ghost"}
               size="sm"
               onClick={() => setCurrency("USD")}
-              className={`rounded-lg px-4 ${currency === "USD" ? "bg-white text-slate-900 shadow-sm hover:bg-white" : "text-slate-600 hover:bg-slate-200"}`}
+              className={`rounded-lg px-4 ${currency === "USD" ? "bg-white/[0.04] text-white shadow-sm hover:bg-white/[0.04]" : "text-neutral-400 hover:bg-white/10"}`}
             >
               USD ($)
             </Button>
@@ -227,7 +227,7 @@ export default function PricingPage() {
               variant={currency === "CAD" ? "default" : "ghost"}
               size="sm"
               onClick={() => setCurrency("CAD")}
-              className={`rounded-lg px-4 ${currency === "CAD" ? "bg-white text-slate-900 shadow-sm hover:bg-white" : "text-slate-600 hover:bg-slate-200"}`}
+              className={`rounded-lg px-4 ${currency === "CAD" ? "bg-white/[0.04] text-white shadow-sm hover:bg-white/[0.04]" : "text-neutral-400 hover:bg-white/10"}`}
             >
               CAD (CA$)
             </Button>
@@ -236,18 +236,18 @@ export default function PricingPage() {
 
         {/* Platform Selection */}
         <div className="text-center mb-6">
-          <h2 className="text-2xl font-bold text-slate-900 mb-2">
+          <h2 className="text-2xl font-bold text-white mb-2">
             Choose the Vehicle Exchange or the Marketplace or the Bundle Plans
           </h2>
-          <p className="text-slate-600">Select your platform to view available subscription options</p>
+          <p className="text-neutral-400">Select your platform to view available subscription options</p>
         </div>
 
         {/* Platform Tabs */}
         <Tabs value={platform} onValueChange={setPlatform} className="mb-8">
-          <TabsList className="grid w-full max-w-5xl mx-auto grid-cols-3 h-auto p-2 bg-slate-100 shadow-xl border-2 border-slate-300 rounded-2xl">
+          <TabsList className="grid w-full max-w-5xl mx-auto grid-cols-3 h-auto p-2 bg-white/[0.05] shadow-xl border-2 border-white/15 rounded-2xl">
             <TabsTrigger 
               value="exchange" 
-              className="data-[state=active]:bg-gradient-to-br data-[state=active]:from-blue-500 data-[state=active]:to-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=inactive]:bg-white data-[state=inactive]:text-slate-700 data-[state=inactive]:border data-[state=inactive]:border-slate-200 gap-2 py-4 px-6 rounded-xl transition-all duration-200 hover:shadow-md"
+              className="data-[state=active]:bg-gradient-to-br data-[state=active]:from-blue-500 data-[state=active]:to-blue-600 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=inactive]:bg-white/[0.04] data-[state=inactive]:text-neutral-300 data-[state=inactive]:border data-[state=inactive]:border-white/10 gap-2 py-4 px-6 rounded-xl transition-all duration-200 hover:shadow-md"
             >
               <Car className="w-5 h-5" />
               <div className="text-left">
@@ -257,7 +257,7 @@ export default function PricingPage() {
             </TabsTrigger>
             <TabsTrigger 
               value="marketplace" 
-              className="data-[state=active]:bg-gradient-to-br data-[state=active]:from-amber-500 data-[state=active]:to-orange-500 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=inactive]:bg-white data-[state=inactive]:text-slate-700 data-[state=inactive]:border data-[state=inactive]:border-slate-200 gap-2 py-4 px-6 rounded-xl transition-all duration-200 hover:shadow-md"
+              className="data-[state=active]:bg-gradient-to-br data-[state=active]:from-amber-500 data-[state=active]:to-orange-500 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=inactive]:bg-white/[0.04] data-[state=inactive]:text-neutral-300 data-[state=inactive]:border data-[state=inactive]:border-white/10 gap-2 py-4 px-6 rounded-xl transition-all duration-200 hover:shadow-md"
             >
               <Star className="w-5 h-5" />
               <div className="text-left">
@@ -267,7 +267,7 @@ export default function PricingPage() {
             </TabsTrigger>
             <TabsTrigger 
               value="bundle" 
-              className="data-[state=active]:bg-gradient-to-br data-[state=active]:from-purple-500 data-[state=active]:to-purple-600 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=inactive]:bg-white data-[state=inactive]:text-slate-700 data-[state=inactive]:border data-[state=inactive]:border-slate-200 gap-2 py-4 px-6 rounded-xl transition-all duration-200 hover:shadow-md"
+              className="data-[state=active]:bg-gradient-to-br data-[state=active]:from-purple-500 data-[state=active]:to-purple-600 data-[state=active]:text-white data-[state=active]:shadow-lg data-[state=inactive]:bg-white/[0.04] data-[state=inactive]:text-neutral-300 data-[state=inactive]:border data-[state=inactive]:border-white/10 gap-2 py-4 px-6 rounded-xl transition-all duration-200 hover:shadow-md"
             >
               <Sparkles className="w-5 h-5" />
               <div className="text-left">
@@ -465,13 +465,13 @@ export default function PricingPage() {
                   <Sparkles className="w-4 h-4 mr-1" />
                   Best Value - Save Up To 30%
                 </Badge>
-                <h3 className="text-2xl font-bold text-slate-900 mb-2">
+                <h3 className="text-2xl font-bold text-white mb-2">
                   Full Access Bundle: Exchange + Marketplace
                 </h3>
-                <p className="text-slate-600">
+                <p className="text-neutral-400">
                   Complete vehicle trading solution - swap AND sell from one account
                 </p>
-                <p className="text-sm text-slate-500 mt-2">
+                <p className="text-sm text-neutral-500 mt-2">
                   All vehicles must be registered and titled in your name or your spouse's name
                 </p>
               </div>
@@ -479,43 +479,43 @@ export default function PricingPage() {
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 {/* Bundle Starter - 1 Vehicle */}
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                  <Card className="border-2 border-slate-200 h-full">
+                  <Card className="border-2 border-white/10 h-full">
                     <CardHeader className="text-center pb-4">
-                      <CardTitle className="text-xl font-bold text-slate-900">Starter</CardTitle>
-                      <p className="text-sm text-slate-600">Both platforms</p>
+                      <CardTitle className="text-xl font-bold text-white">Starter</CardTitle>
+                      <p className="text-sm text-neutral-400">Both platforms</p>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="text-center">
                         <div className="flex items-baseline justify-center gap-1">
-                          <span className="text-4xl font-bold text-slate-900">${isAnnual ? '65' : '75'}</span>
-                          <span className="text-slate-600">/mo</span>
+                          <span className="text-4xl font-bold text-white">${isAnnual ? '65' : '75'}</span>
+                          <span className="text-neutral-400">/mo</span>
                         </div>
-                        {isAnnual && <p className="text-xs text-slate-500 mt-1">$780/year - Save $120</p>}
+                        {isAnnual && <p className="text-xs text-neutral-500 mt-1">$780/year - Save $120</p>}
                       </div>
                       <div className="text-center py-3 bg-gradient-to-r from-blue-50 to-amber-50 rounded-lg">
-                        <p className="font-semibold text-slate-900">1 Vehicle Total</p>
-                        <p className="text-xs text-slate-600">Exchange + Marketplace</p>
+                        <p className="font-semibold text-white">1 Vehicle Total</p>
+                        <p className="text-xs text-neutral-400">Exchange + Marketplace</p>
                       </div>
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">List 1 vehicle on both platforms</span>
+                          <span className="text-neutral-300">List 1 vehicle on both platforms</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">VinAudit reports</span>
+                          <span className="text-neutral-300">VinAudit reports</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">Secure messaging</span>
+                          <span className="text-neutral-300">Secure messaging</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">Digital agreements</span>
+                          <span className="text-neutral-300">Digital agreements</span>
                         </li>
                       </ul>
                       <Button 
-                        className="w-full py-4 bg-slate-900 hover:bg-slate-800"
+                        className="w-full py-4 bg-white/[0.06] hover:bg-white/[0.1] text-white"
                         onClick={() => handleSubscribe({
                           plan_id: 'bundle_1',
                           platform: 'bundle',
@@ -537,40 +537,40 @@ export default function PricingPage() {
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                   <Card className="border-2 border-amber-500 shadow-xl relative h-full">
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                      <Badge className="bg-amber-500 text-white px-3 py-0.5 text-xs">Popular</Badge>
+                      <Badge className="bg-amber-400 text-black px-3 py-0.5 text-xs">Popular</Badge>
                     </div>
                     <CardHeader className="text-center pb-4">
-                      <CardTitle className="text-xl font-bold text-slate-900">Plus</CardTitle>
-                      <p className="text-sm text-slate-600">Both platforms</p>
+                      <CardTitle className="text-xl font-bold text-white">Plus</CardTitle>
+                      <p className="text-sm text-neutral-400">Both platforms</p>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="text-center">
                         <div className="flex items-baseline justify-center gap-1">
-                          <span className="text-4xl font-bold text-slate-900">${isAnnual ? '105' : '125'}</span>
-                          <span className="text-slate-600">/mo</span>
+                          <span className="text-4xl font-bold text-white">${isAnnual ? '105' : '125'}</span>
+                          <span className="text-neutral-400">/mo</span>
                         </div>
-                        {isAnnual && <p className="text-xs text-slate-500 mt-1">$1,260/year - Save $240</p>}
+                        {isAnnual && <p className="text-xs text-neutral-500 mt-1">$1,260/year - Save $240</p>}
                       </div>
                       <div className="text-center py-3 bg-gradient-to-r from-blue-50 to-amber-50 rounded-lg">
-                        <p className="font-semibold text-slate-900">2 Vehicles Total</p>
-                        <p className="text-xs text-slate-600">Exchange + Marketplace</p>
+                        <p className="font-semibold text-white">2 Vehicles Total</p>
+                        <p className="text-xs text-neutral-400">Exchange + Marketplace</p>
                       </div>
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">List 2 vehicles on both platforms</span>
+                          <span className="text-neutral-300">List 2 vehicles on both platforms</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">VinAudit reports</span>
+                          <span className="text-neutral-300">VinAudit reports</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">Priority matching</span>
+                          <span className="text-neutral-300">Priority matching</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">Premium support</span>
+                          <span className="text-neutral-300">Premium support</span>
                         </li>
                       </ul>
                       <Button 
@@ -594,43 +594,43 @@ export default function PricingPage() {
 
                 {/* Bundle Pro - 3-5 Vehicles */}
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                  <Card className="border-2 border-slate-200 h-full">
+                  <Card className="border-2 border-white/10 h-full">
                     <CardHeader className="text-center pb-4">
-                      <CardTitle className="text-xl font-bold text-slate-900">Pro</CardTitle>
-                      <p className="text-sm text-slate-600">Both platforms</p>
+                      <CardTitle className="text-xl font-bold text-white">Pro</CardTitle>
+                      <p className="text-sm text-neutral-400">Both platforms</p>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="text-center">
                         <div className="flex items-baseline justify-center gap-1">
-                          <span className="text-4xl font-bold text-slate-900">${isAnnual ? '165' : '195'}</span>
-                          <span className="text-slate-600">/mo</span>
+                          <span className="text-4xl font-bold text-white">${isAnnual ? '165' : '195'}</span>
+                          <span className="text-neutral-400">/mo</span>
                         </div>
-                        {isAnnual && <p className="text-xs text-slate-500 mt-1">$1,980/year - Save $360</p>}
+                        {isAnnual && <p className="text-xs text-neutral-500 mt-1">$1,980/year - Save $360</p>}
                       </div>
                       <div className="text-center py-3 bg-gradient-to-r from-blue-50 to-amber-50 rounded-lg">
-                        <p className="font-semibold text-slate-900">3-5 Vehicles</p>
-                        <p className="text-xs text-slate-600">Exchange + Marketplace</p>
+                        <p className="font-semibold text-white">3-5 Vehicles</p>
+                        <p className="text-xs text-neutral-400">Exchange + Marketplace</p>
                       </div>
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">List 3-5 vehicles total</span>
+                          <span className="text-neutral-300">List 3-5 vehicles total</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">All VinAudit reports</span>
+                          <span className="text-neutral-300">All VinAudit reports</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">Priority placement</span>
+                          <span className="text-neutral-300">Priority placement</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">Dedicated support</span>
+                          <span className="text-neutral-300">Dedicated support</span>
                         </li>
                       </ul>
                       <Button 
-                        className="w-full py-4 bg-slate-900 hover:bg-slate-800"
+                        className="w-full py-4 bg-white/[0.06] hover:bg-white/[0.1] text-white"
                         onClick={() => handleSubscribe({
                           plan_id: 'bundle_pro',
                           platform: 'bundle',
@@ -658,37 +658,37 @@ export default function PricingPage() {
                       </Badge>
                     </div>
                     <CardHeader className="text-center pb-4">
-                      <CardTitle className="text-xl font-bold text-slate-900">Enterprise</CardTitle>
-                      <p className="text-sm text-slate-600">Both platforms</p>
+                      <CardTitle className="text-xl font-bold text-white">Enterprise</CardTitle>
+                      <p className="text-sm text-neutral-400">Both platforms</p>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="text-center">
                         <div className="flex items-baseline justify-center gap-1">
-                          <span className="text-4xl font-bold text-slate-900">${isAnnual ? '330' : '395'}</span>
-                          <span className="text-slate-600">/mo</span>
+                          <span className="text-4xl font-bold text-white">${isAnnual ? '330' : '395'}</span>
+                          <span className="text-neutral-400">/mo</span>
                         </div>
-                        {isAnnual && <p className="text-xs text-slate-500 mt-1">$3,960/year - Save $780</p>}
+                        {isAnnual && <p className="text-xs text-neutral-500 mt-1">$3,960/year - Save $780</p>}
                       </div>
                       <div className="text-center py-3 bg-gradient-to-r from-purple-50 to-purple-100 rounded-lg">
-                        <p className="font-semibold text-slate-900">Unlimited Vehicles</p>
-                        <p className="text-xs text-slate-600">Exchange + Marketplace</p>
+                        <p className="font-semibold text-white">Unlimited Vehicles</p>
+                        <p className="text-xs text-neutral-400">Exchange + Marketplace</p>
                       </div>
                       <ul className="space-y-2 text-sm">
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">Unlimited vehicle listings</span>
+                          <span className="text-neutral-300">Unlimited vehicle listings</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">All VinAudit reports included</span>
+                          <span className="text-neutral-300">All VinAudit reports included</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">Top priority placement</span>
+                          <span className="text-neutral-300">Top priority placement</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
-                          <span className="text-slate-700">White-glove support</span>
+                          <span className="text-neutral-300">White-glove support</span>
                         </li>
                       </ul>
                       <Button 
@@ -713,20 +713,20 @@ export default function PricingPage() {
 
               {/* Important Notes */}
               <div className="mt-8 space-y-4">
-                <Card className="border-amber-200 bg-amber-50">
+                <Card className="border-amber-400/20 bg-amber-400/10">
                   <CardContent className="p-6">
-                    <h4 className="font-semibold text-slate-900 mb-2 flex items-center gap-2">
+                    <h4 className="font-semibold text-white mb-2 flex items-center gap-2">
                       <Shield className="w-5 h-5 text-amber-600" />
                       Ownership Requirement
                     </h4>
-                    <p className="text-sm text-slate-700">
+                    <p className="text-sm text-neutral-300">
                       All vehicles must be registered and titled in your name or your spouse's name. 
                       You cannot list vehicles that don't belong to you. Verification is required for all listings.
                     </p>
                   </CardContent>
                 </Card>
                 <div className="text-center">
-                  <p className="text-slate-600 text-sm">
+                  <p className="text-neutral-400 text-sm">
                     Bundle subscriptions give you full access to both the Vehicle Exchange and Premium Marketplace platforms.
                     <br />
                     Manage everything from one account with unified billing.
@@ -739,7 +739,7 @@ export default function PricingPage() {
 
         {/* Features Grid */}
         <div className="mt-20">
-          <h2 className="text-3xl font-bold text-slate-900 text-center mb-12">
+          <h2 className="text-3xl font-bold text-white text-center mb-12">
             Everything You Need
           </h2>
           <div className="grid md:grid-cols-4 gap-8">
@@ -747,29 +747,29 @@ export default function PricingPage() {
               <div className="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-4">
                 <Shield className="w-7 h-7 text-amber-600" />
               </div>
-              <h3 className="font-bold text-slate-900 mb-2">Verified Listings</h3>
-              <p className="text-slate-600 text-sm">Every vehicle verified for ownership and history</p>
+              <h3 className="font-bold text-white mb-2">Verified Listings</h3>
+              <p className="text-neutral-400 text-sm">Every vehicle verified for ownership and history</p>
             </div>
             <div className="text-center">
               <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-4">
                 <FileText className="w-7 h-7 text-blue-600" />
               </div>
-              <h3 className="font-bold text-slate-900 mb-2">Legal Documents</h3>
-              <p className="text-slate-600 text-sm">Professional agreements and bills of sale</p>
+              <h3 className="font-bold text-white mb-2">Legal Documents</h3>
+              <p className="text-neutral-400 text-sm">Professional agreements and bills of sale</p>
             </div>
             <div className="text-center">
               <div className="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mx-auto mb-4">
                 <MessageSquare className="w-7 h-7 text-emerald-600" />
               </div>
-              <h3 className="font-bold text-slate-900 mb-2">Secure Messaging</h3>
-              <p className="text-slate-600 text-sm">Communicate safely with verified users</p>
+              <h3 className="font-bold text-white mb-2">Secure Messaging</h3>
+              <p className="text-neutral-400 text-sm">Communicate safely with verified users</p>
             </div>
             <div className="text-center">
               <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
                 <Sparkles className="w-7 h-7 text-purple-600" />
               </div>
-              <h3 className="font-bold text-slate-900 mb-2">Smart Matching</h3>
-              <p className="text-slate-600 text-sm">AI-powered swap partner suggestions</p>
+              <h3 className="font-bold text-white mb-2">Smart Matching</h3>
+              <p className="text-neutral-400 text-sm">AI-powered swap partner suggestions</p>
             </div>
           </div>
         </div>
@@ -784,7 +784,7 @@ export default function PricingPage() {
                 Use our free financing calculator to estimate your monthly payments
               </p>
               <Link to={createPageUrl("FinancingTools")}>
-                <Button size="lg" className="bg-white text-emerald-600 hover:bg-slate-100">
+                <Button size="lg" className="bg-white/[0.04] text-emerald-600 hover:bg-white/[0.05]">
                   <Calculator className="w-5 h-5 mr-2" />
                   Calculate Payments
                 </Button>
@@ -795,7 +795,7 @@ export default function PricingPage() {
 
         {/* FAQ or Guarantee */}
         <div className="mt-8 text-center">
-          <Card className="border-none shadow-lg bg-slate-900 text-white max-w-3xl mx-auto">
+          <Card className="border-none shadow-lg bg-white/[0.05] text-white border border-white/10 max-w-3xl mx-auto">
             <CardContent className="p-8">
               <h3 className="text-2xl font-bold mb-4">14-Day Free Trial</h3>
               <p className="text-slate-300 mb-6">

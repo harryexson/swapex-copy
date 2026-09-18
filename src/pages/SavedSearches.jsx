@@ -128,22 +128,22 @@ export default function SavedSearchesPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-slate-50 p-8">
+      <div className="min-h-screen bg-[#08090c] p-8">
         <Skeleton className="h-96 max-w-4xl mx-auto" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900 flex items-center gap-3">
+            <h1 className="text-3xl font-bold text-white flex items-center gap-3">
               <Search className="w-8 h-8 text-blue-600" />
               Saved Searches
             </h1>
-            <p className="text-slate-600 mt-2">
+            <p className="text-neutral-400 mt-2">
               Get notified when vehicles matching your criteria are listed
             </p>
           </div>
@@ -309,8 +309,8 @@ export default function SavedSearchesPage() {
           <Card className="border-none shadow-lg">
             <CardContent className="p-16 text-center">
               <Search className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-slate-900 mb-2">No Saved Searches</h3>
-              <p className="text-slate-600 mb-6">
+              <h3 className="text-xl font-bold text-white mb-2">No Saved Searches</h3>
+              <p className="text-neutral-400 mb-6">
                 Create a saved search to get notified when matching vehicles are listed
               </p>
               <Button onClick={() => setShowDialog(true)} className="bg-blue-600 hover:bg-blue-700">
@@ -330,7 +330,7 @@ export default function SavedSearchesPage() {
                         <Bell className="w-5 h-5 text-blue-600" />
                         {search.name}
                       </CardTitle>
-                      <p className="text-sm text-slate-500 mt-1">
+                      <p className="text-sm text-neutral-500 mt-1">
                         {getSearchSummary(search)}
                       </p>
                     </div>

@@ -93,17 +93,17 @@ export default function ManageSubscriptionPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8">
+    <div className="min-h-screen bg-[#08090c] text-white p-4 sm:p-8">
       <div className="max-w-5xl mx-auto space-y-8">
         
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <h1 className="text-3xl font-black text-white flex items-center gap-3">
               <CreditCard className="w-8 h-8 text-amber-400" />
               Manage Subscriptions & Billing
             </h1>
-            <p className="text-slate-400 text-xs sm:text-sm mt-1">
+            <p className="text-neutral-400 text-xs sm:text-sm mt-1">
               Review active memberships, change plan tiers, update payment methods, and download tax invoices.
             </p>
           </div>
@@ -121,11 +121,11 @@ export default function ManageSubscriptionPage() {
             <Loader2 className="w-8 h-8 animate-spin text-amber-400" />
           </div>
         ) : subscriptions.length === 0 ? (
-          <Card className="bg-slate-900/80 border-slate-800 text-center py-16 rounded-3xl">
+          <Card className="bg-[#0b0c10]/80 border-white/10 text-center py-16 rounded-3xl">
             <CardContent className="space-y-4">
               <CreditCard className="w-16 h-16 text-slate-700 mx-auto" />
               <h2 className="text-2xl font-bold text-white">No Active Memberships Found</h2>
-              <p className="text-xs text-slate-400 max-w-md mx-auto">
+              <p className="text-xs text-neutral-400 max-w-md mx-auto">
                 You are currently on the free guest tier. Upgrade to unlock full swap matching, VinAudit reports, and marketplace inventory.
               </p>
               <Link to="/Pricing">
@@ -142,8 +142,8 @@ export default function ManageSubscriptionPage() {
               const isCancelled = sub.cancel_at_period_end || sub.status === 'cancelled';
 
               return (
-                <Card key={sub.id} className="bg-slate-900/90 border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
-                  <div className="p-6 bg-slate-900 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
+                <Card key={sub.id} className="bg-black/60 backdrop-blur-xl border-white/10 rounded-3xl overflow-hidden shadow-2xl">
+                  <div className="p-6 bg-[#0b0c10] border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center">
                         {isExchange ? <Repeat className="w-6 h-6" /> : <Star className="w-6 h-6" />}
@@ -153,24 +153,24 @@ export default function ManageSubscriptionPage() {
                           <h2 className="text-xl font-extrabold text-white">{sub.plan_name}</h2>
                           {getStatusBadge(sub.status, sub.cancel_at_period_end)}
                         </div>
-                        <p className="text-xs text-slate-400 capitalize">
+                        <p className="text-xs text-neutral-400 capitalize">
                           {isExchange ? 'Vehicle Exchange Platform' : 'Premium Direct Marketplace'} • Billed {sub.billing_cycle}
                         </p>
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-400 font-bold uppercase block">Recurring Rate</span>
+                      <span className="text-[10px] text-neutral-400 font-bold uppercase block">Recurring Rate</span>
                       <span className="text-2xl font-black text-amber-400">
-                        ${sub.amount}<span className="text-xs text-slate-400 font-normal">/{sub.billing_cycle === 'annual' ? 'yr' : 'mo'}</span>
+                        ${sub.amount}<span className="text-xs text-neutral-400 font-normal">/{sub.billing_cycle === 'annual' ? 'yr' : 'mo'}</span>
                       </span>
                     </div>
                   </div>
 
                   <CardContent className="p-6 space-y-6">
                     <div className="grid sm:grid-cols-3 gap-4">
-                      <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800">
-                        <span className="text-[10px] text-slate-400 font-bold uppercase block flex items-center gap-1">
+                      <div className="p-4 bg-[#08090c] rounded-2xl border border-white/10">
+                        <span className="text-[10px] text-neutral-400 font-bold uppercase block flex items-center gap-1">
                           <Calendar className="w-3 h-3 text-amber-400" /> Next Renewal Date
                         </span>
                         <p className="font-bold text-white text-sm mt-1">
@@ -178,8 +178,8 @@ export default function ManageSubscriptionPage() {
                         </p>
                       </div>
 
-                      <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800">
-                        <span className="text-[10px] text-slate-400 font-bold uppercase block flex items-center gap-1">
+                      <div className="p-4 bg-[#08090c] rounded-2xl border border-white/10">
+                        <span className="text-[10px] text-neutral-400 font-bold uppercase block flex items-center gap-1">
                           <CreditCard className="w-3 h-3 text-amber-400" /> Payment Method
                         </span>
                         <p className="font-bold text-white text-sm mt-1">
@@ -187,8 +187,8 @@ export default function ManageSubscriptionPage() {
                         </p>
                       </div>
 
-                      <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800">
-                        <span className="text-[10px] text-slate-400 font-bold uppercase block flex items-center gap-1">
+                      <div className="p-4 bg-[#08090c] rounded-2xl border border-white/10">
+                        <span className="text-[10px] text-neutral-400 font-bold uppercase block flex items-center gap-1">
                           <ShieldCheck className="w-3 h-3 text-emerald-400" /> Tier Benefits
                         </span>
                         <p className="font-bold text-emerald-400 text-sm mt-1">
@@ -198,10 +198,10 @@ export default function ManageSubscriptionPage() {
                     </div>
 
                     {/* Action buttons */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
                       <div className="flex items-center gap-2">
                         <Link to="/Pricing">
-                          <Button size="sm" variant="outline" className="border-slate-800 text-white hover:bg-slate-800 rounded-xl text-xs">
+                          <Button size="sm" variant="outline" className="border-white/10 text-white hover:bg-white/[0.05] rounded-xl text-xs">
                             Upgrade / Change Tier
                           </Button>
                         </Link>
@@ -221,7 +221,7 @@ export default function ManageSubscriptionPage() {
                             variant="ghost"
                             onClick={() => cancelMutation.mutate(sub.id)}
                             disabled={cancelMutation.isPending}
-                            className="text-slate-400 hover:text-red-400 text-xs"
+                            className="text-neutral-400 hover:text-red-400 text-xs"
                           >
                             Cancel Subscription
                           </Button>
@@ -245,13 +245,13 @@ export default function ManageSubscriptionPage() {
             })}
 
             {/* Invoices History Table */}
-            <Card className="bg-slate-900/90 border-slate-800 rounded-3xl overflow-hidden shadow-xl">
-              <CardHeader className="border-b border-slate-800 p-6">
+            <Card className="bg-black/60 backdrop-blur-xl border-white/10 rounded-3xl overflow-hidden shadow-xl">
+              <CardHeader className="border-b border-white/10 p-6">
                 <CardTitle className="text-base font-bold text-white flex items-center gap-2">
                   <Receipt className="w-4 h-4 text-amber-400" />
                   Billing & Invoice History
                 </CardTitle>
-                <CardDescription className="text-xs text-slate-400">
+                <CardDescription className="text-xs text-neutral-400">
                   Tax invoices and payment receipts for your SwapeX transactions.
                 </CardDescription>
               </CardHeader>
@@ -262,10 +262,10 @@ export default function ManageSubscriptionPage() {
                     { id: "INV-78401", date: "Jan 15, 2025", desc: "Gold Dealership Plan (Annual)", amount: "$1,290.00", status: "Paid" },
                     { id: "INV-65120", date: "Jan 1, 2025", desc: "Standard Swap Membership (Monthly)", amount: "$79.00", status: "Paid" }
                   ].map((inv) => (
-                    <div key={inv.id} className="p-4 flex items-center justify-between hover:bg-slate-800/40 transition-colors">
+                    <div key={inv.id} className="p-4 flex items-center justify-between hover:bg-white/[0.04] transition-colors">
                       <div>
                         <span className="font-mono text-white font-bold">{inv.id}</span>
-                        <p className="text-slate-400 text-[11px]">{inv.desc} • {inv.date}</p>
+                        <p className="text-neutral-400 text-[11px]">{inv.desc} • {inv.date}</p>
                       </div>
                       <div className="flex items-center gap-4">
                         <span className="font-bold text-white">{inv.amount}</span>
@@ -274,7 +274,7 @@ export default function ManageSubscriptionPage() {
                           size="sm"
                           variant="ghost"
                           onClick={() => handleDownloadInvoice(inv.id, inv.id)}
-                          className="text-slate-400 hover:text-white h-7 px-2"
+                          className="text-neutral-400 hover:text-white h-7 px-2"
                         >
                           <Download className="w-3.5 h-3.5" />
                         </Button>

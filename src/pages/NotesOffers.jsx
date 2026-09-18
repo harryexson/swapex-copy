@@ -104,17 +104,17 @@ export default function NotesOffersPage() {
       case 'negotiating': return <Badge className="bg-blue-500 text-white">Negotiation Active</Badge>;
       case 'counter_offered': return <Badge className="bg-amber-500 text-slate-950 font-bold">Counter Offer</Badge>;
       case 'rejected': return <Badge className="bg-red-500/80 text-white">Rejected</Badge>;
-      case 'expired': return <Badge className="bg-slate-700 text-slate-300">Expired</Badge>;
-      default: return <Badge className="bg-slate-800 text-slate-300">Pending</Badge>;
+      case 'expired': return <Badge className="bg-white/[0.08] text-neutral-300">Expired</Badge>;
+      default: return <Badge className="bg-white/[0.05] text-neutral-300">Pending</Badge>;
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-6 md:p-10">
+    <div className="min-h-screen bg-[#08090c] text-white p-6 md:p-10">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-amber-500/10 text-amber-400 rounded-xl flex items-center justify-center border border-amber-500/20">
@@ -122,7 +122,7 @@ export default function NotesOffersPage() {
               </div>
               <div>
                 <h1 className="text-3xl font-extrabold text-white">Notes & Offers Central</h1>
-                <p className="text-slate-400 text-xs mt-0.5">Track all outgoing offers, incoming requests, counter-negotiations, and private deal notes.</p>
+                <p className="text-neutral-400 text-xs mt-0.5">Track all outgoing offers, incoming requests, counter-negotiations, and private deal notes.</p>
               </div>
             </div>
           </div>
@@ -134,30 +134,30 @@ export default function NotesOffersPage() {
                   <Plus className="w-4 h-4 mr-1.5" /> Add Private Note
                 </Button>
               </DialogTrigger>
-              <DialogContent className="bg-slate-900 border-slate-800 text-white">
+              <DialogContent className="bg-[#0b0c10] border-white/10 text-white">
                 <DialogHeader>
                   <DialogTitle>Add Private Deal Note</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleAddNote} className="space-y-4 pt-2">
                   <div>
-                    <Label className="text-xs text-slate-300">Vehicle / Deal Reference</Label>
+                    <Label className="text-xs text-neutral-300">Vehicle / Deal Reference</Label>
                     <input
                       required
                       placeholder="e.g. 2024 Porsche 911 GT3 Trade"
                       value={newNote.title}
                       onChange={(e) => setNewNote({ ...newNote, title: e.target.value })}
-                      className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white text-sm mt-1"
+                      className="w-full bg-[#08090c] border border-white/10 rounded-xl p-3 text-white text-sm mt-1"
                     />
                   </div>
                   <div>
-                    <Label className="text-xs text-slate-300">Notes & Inspection Checkpoints</Label>
+                    <Label className="text-xs text-neutral-300">Notes & Inspection Checkpoints</Label>
                     <Textarea
                       required
                       rows={4}
                       placeholder="Enter private notes, parity terms, inspection conditions..."
                       value={newNote.content}
                       onChange={(e) => setNewNote({ ...newNote, content: e.target.value })}
-                      className="bg-slate-950 border-slate-800 text-white text-sm mt-1"
+                      className="bg-[#08090c] border-white/10 text-white text-sm mt-1"
                     />
                   </div>
                   <Button type="submit" className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-5 rounded-xl">
@@ -171,7 +171,7 @@ export default function NotesOffersPage() {
 
         {/* Tabs Hub */}
         <Tabs defaultValue="all_offers" className="space-y-6">
-          <TabsList className="bg-slate-900 border border-slate-800 p-1 rounded-xl flex-wrap">
+          <TabsList className="bg-[#0b0c10] border border-white/10 p-1 rounded-xl flex-wrap">
             <TabsTrigger value="all_offers" className="data-[state=active]:bg-amber-500 data-[state=active]:text-slate-950 font-semibold rounded-lg">
               All Offers ({offers.length})
             </TabsTrigger>
@@ -193,20 +193,20 @@ export default function NotesOffersPage() {
           <TabsContent value="all_offers" className="space-y-4">
             <div className="grid gap-4">
               {offers.map((offer) => (
-                <Card key={offer.id} className="bg-slate-900/90 border-slate-800 rounded-2xl p-5 hover:border-slate-700 transition-all">
+                <Card key={offer.id} className="bg-black/60 backdrop-blur-xl border-white/10 rounded-2xl p-5 hover:border-white/10 transition-all">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-2">
                       <div className="flex items-center gap-3">
-                        <Badge className="bg-slate-950 border border-slate-800 text-white font-mono text-xs">
+                        <Badge className="bg-[#08090c] border border-white/10 text-white font-mono text-xs">
                           {offer.type === 'swap' ? '🔄 Swap Offer' : '💎 Marketplace Offer'}
                         </Badge>
                         {getStatusBadge(offer.status)}
-                        <span className="text-xs text-slate-500">Date: {new Date(offer.created_date).toLocaleDateString()}</span>
+                        <span className="text-xs text-neutral-500">Date: {new Date(offer.created_date).toLocaleDateString()}</span>
                       </div>
 
                       <p className="text-sm font-semibold text-white">{offer.notes}</p>
 
-                      <div className="flex flex-wrap gap-4 text-xs text-slate-400">
+                      <div className="flex flex-wrap gap-4 text-xs text-neutral-400">
                         {offer.cash_difference !== undefined && (
                           <span>Cash Difference: <strong className="text-amber-400 font-mono">${offer.cash_difference.toLocaleString()} ({offer.cash_direction})</strong></span>
                         )}
@@ -231,7 +231,7 @@ export default function NotesOffersPage() {
                         </Button>
                       )}
                       <Link to="/Messages">
-                        <Button size="sm" variant="outline" className="border-slate-800 text-slate-300 hover:text-white text-xs">
+                        <Button size="sm" variant="outline" className="border-white/10 text-neutral-300 hover:text-white text-xs">
                           <MessageSquare className="w-3.5 h-3.5 mr-1" /> Chat
                         </Button>
                       </Link>
@@ -245,12 +245,12 @@ export default function NotesOffersPage() {
           {/* TAB 2: NEGOTIATING */}
           <TabsContent value="negotiating" className="space-y-4">
             {offers.filter(o => o.status === 'negotiating' || o.status === 'counter_offered').map((offer) => (
-              <Card key={offer.id} className="bg-slate-900/90 border-slate-800 rounded-2xl p-5">
+              <Card key={offer.id} className="bg-black/60 backdrop-blur-xl border-white/10 rounded-2xl p-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
                       {getStatusBadge(offer.status)}
-                      <span className="text-xs text-slate-400">ID: {offer.id}</span>
+                      <span className="text-xs text-neutral-400">ID: {offer.id}</span>
                     </div>
                     <p className="text-sm text-white font-medium">{offer.notes}</p>
                   </div>
@@ -289,13 +289,13 @@ export default function NotesOffersPage() {
           {/* TAB 4: CLOSED */}
           <TabsContent value="closed" className="space-y-4">
             {offers.filter(o => o.status === 'rejected' || o.status === 'expired').map((offer) => (
-              <Card key={offer.id} className="bg-slate-900/40 border-slate-800/60 rounded-2xl p-5">
+              <Card key={offer.id} className="bg-[#0b0c10]/40 border-white/10/60 rounded-2xl p-5">
                 <div className="flex items-center justify-between">
                   <div>
                     {getStatusBadge(offer.status)}
-                    <p className="text-xs text-slate-400 mt-2">{offer.notes}</p>
+                    <p className="text-xs text-neutral-400 mt-2">{offer.notes}</p>
                   </div>
-                  <span className="text-xs text-slate-500">Archived</span>
+                  <span className="text-xs text-neutral-500">Archived</span>
                 </div>
               </Card>
             ))}
@@ -305,22 +305,22 @@ export default function NotesOffersPage() {
           <TabsContent value="notes">
             <div className="grid md:grid-cols-2 gap-6">
               {privateNotes.map((note) => (
-                <Card key={note.id} className="bg-slate-900/90 border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+                <Card key={note.id} className="bg-black/60 backdrop-blur-xl border-white/10 p-6 rounded-2xl flex flex-col justify-between">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <StickyNote className="w-4 h-4 text-amber-400" />
                         <h3 className="font-bold text-white text-base">{note.vehicle_title}</h3>
                       </div>
-                      <Button variant="ghost" size="icon" onClick={() => handleDeleteNote(note.id)} className="text-slate-500 hover:text-red-400 h-8 w-8">
+                      <Button variant="ghost" size="icon" onClick={() => handleDeleteNote(note.id)} className="text-neutral-500 hover:text-red-400 h-8 w-8">
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-3.5 rounded-xl border border-slate-800/80">
+                    <p className="text-xs text-neutral-300 leading-relaxed bg-[#08090c] p-3.5 rounded-xl border border-white/10">
                       {note.content}
                     </p>
                   </div>
-                  <p className="text-[10px] text-slate-500 mt-4">Saved {note.created_at}</p>
+                  <p className="text-[10px] text-neutral-500 mt-4">Saved {note.created_at}</p>
                 </Card>
               ))}
             </div>

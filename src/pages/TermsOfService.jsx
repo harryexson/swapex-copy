@@ -38,13 +38,13 @@ export default function TermsOfServicePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <Card className="border-none shadow-xl mb-8">
+          <Card className="border border-white/10 bg-white/[0.03] backdrop-blur-xl shadow-xl mb-8">
             <CardHeader className="bg-gradient-to-r from-slate-900 to-slate-800 text-white">
               <div className="flex items-center gap-4 mb-4">
                 <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-12 h-12 object-contain" />
@@ -63,11 +63,11 @@ export default function TermsOfServicePage() {
               
               {/* ID System */}
               <section>
-                <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
                   <FileText className="w-6 h-6 text-amber-500" />
                   1. Unique Identification System
                 </h2>
-                <div className="space-y-3 text-slate-700">
+                <div className="space-y-3 text-neutral-300">
                   <p><strong>1.1 Customer ID Assignment:</strong> Each user will be assigned unique customer identification numbers:</p>
                   <ul className="list-disc ml-6 space-y-2">
                     <li>Upon registration for the Vehicle Exchange platform, you will receive a unique <strong>Exchange Customer ID</strong> (format: EX-XXXXXXXX)</li>
@@ -88,7 +88,7 @@ export default function TermsOfServicePage() {
 
               {/* Ownership Requirements */}
               <section>
-                <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2">
                   <AlertTriangle className="w-6 h-6 text-red-500" />
                   2. Ownership Requirements & Prohibitions
                 </h2>
@@ -98,7 +98,7 @@ export default function TermsOfServicePage() {
                     Violation of these requirements will result in immediate account suspension and possible legal action.
                   </AlertDescription>
                 </Alert>
-                <div className="space-y-3 text-slate-700">
+                <div className="space-y-3 text-neutral-300">
                   <p><strong>2.1 You CANNOT and SHALL NOT:</strong></p>
                   <ul className="list-disc ml-6 space-y-2">
                     <li>List any vehicle on behalf of another person or entity</li>
@@ -135,7 +135,7 @@ export default function TermsOfServicePage() {
 
               {/* Comprehensive Liability Disclaimer */}
               <section>
-                <h2 className="text-2xl font-bold text-slate-900 mb-4">
+                <h2 className="text-2xl font-bold text-white mb-4">
                   3. Comprehensive Liability Disclaimer & Hold Harmless Agreement
                 </h2>
                 <Alert className="mb-4 border-red-500 bg-red-50">
@@ -144,7 +144,7 @@ export default function TermsOfServicePage() {
                     <strong>CRITICAL:</strong> By using this platform, you expressly acknowledge and agree to the following terms. This section is legally binding.
                   </AlertDescription>
                 </Alert>
-                <div className="space-y-4 text-slate-700">
+                <div className="space-y-4 text-neutral-300">
                   <p><strong>3.1 Platform Owner Non-Liability:</strong></p>
                   <p>The owners, operators, employees, managers, investors, developers, third-party partners, vendors, marketers, endorsers, recommenders, verifiers, reviewers, associates, and any affiliated parties (collectively "Platform Parties") of SWAPEX are <strong>NOT LIABLE</strong> for:</p>
                   <ul className="list-disc ml-6 space-y-2">
@@ -223,10 +223,10 @@ export default function TermsOfServicePage() {
 
               {/* Additional Rules */}
               <section>
-                <h2 className="text-2xl font-bold text-slate-900 mb-4">
+                <h2 className="text-2xl font-bold text-white mb-4">
                   4. Additional Platform Rules & Regulations
                 </h2>
-                <div className="space-y-3 text-slate-700">
+                <div className="space-y-3 text-neutral-300">
                   <p><strong>4.1 Code of Conduct:</strong></p>
                   <ul className="list-disc ml-6 space-y-2">
                     <li>You must conduct all interactions professionally and respectfully</li>
@@ -284,10 +284,10 @@ export default function TermsOfServicePage() {
               <section>
                 <Card className="border-2 border-amber-500 bg-amber-50">
                   <CardContent className="pt-6">
-                    <h3 className="text-xl font-bold text-slate-900 mb-4">
+                    <h3 className="text-xl font-bold text-white mb-4">
                       Acknowledgment & Agreement
                     </h3>
-                    <div className="space-y-3 text-slate-700 mb-6">
+                    <div className="space-y-3 text-neutral-300 mb-6">
                       <p>By checking the box below and clicking "I Accept", you acknowledge that:</p>
                       <ul className="list-disc ml-6 space-y-1">
                         <li>You have read, understood, and agree to all terms and conditions</li>
@@ -306,7 +306,7 @@ export default function TermsOfServicePage() {
                         checked={accepted}
                         onCheckedChange={setAccepted}
                       />
-                      <label htmlFor="accept-terms" className="text-sm font-medium text-slate-900 cursor-pointer">
+                      <label htmlFor="accept-terms" className="text-sm font-medium text-white cursor-pointer">
                         I have read, understood, and agree to these Terms of Service, Platform Rules, and Hold Harmless Agreement. I acknowledge this is a legally binding contract.
                       </label>
                     </div>

@@ -104,11 +104,11 @@ export default function AdminSettings() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-5xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Platform Settings</h1>
-          <p className="text-slate-600 text-lg">Configure pricing, terms, and platform features</p>
+          <h1 className="text-4xl font-bold text-white mb-2">Platform Settings</h1>
+          <p className="text-neutral-400 text-lg">Configure pricing, terms, and platform features</p>
         </div>
 
         <Tabs defaultValue="pricing">
@@ -143,7 +143,7 @@ export default function AdminSettings() {
                   <div>
                     <Label htmlFor="exchangePrice">Exchange Membership Price</Label>
                     <div className="relative mt-1">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500">$</span>
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-500">$</span>
                       <Input
                         id="exchangePrice"
                         type="number"
@@ -152,13 +152,13 @@ export default function AdminSettings() {
                         className="pl-8"
                       />
                     </div>
-                    <p className="text-sm text-slate-500 mt-1">One-time fee for exchange platform access</p>
+                    <p className="text-sm text-neutral-500 mt-1">One-time fee for exchange platform access</p>
                   </div>
 
                   <div>
                     <Label htmlFor="marketplacePrice">Premium Marketplace Price</Label>
                     <div className="relative mt-1">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-500">$</span>
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-500">$</span>
                       <Input
                         id="marketplacePrice"
                         type="number"
@@ -167,7 +167,7 @@ export default function AdminSettings() {
                         className="pl-8"
                       />
                     </div>
-                    <p className="text-sm text-slate-500 mt-1">One-time fee for premium marketplace access</p>
+                    <p className="text-sm text-neutral-500 mt-1">One-time fee for premium marketplace access</p>
                   </div>
 
                   <div>
@@ -179,7 +179,7 @@ export default function AdminSettings() {
                       onChange={(e) => setPricing({...pricing, trial_days: parseInt(e.target.value)})}
                       className="mt-1"
                     />
-                    <p className="text-sm text-slate-500 mt-1">Number of days for free trial</p>
+                    <p className="text-sm text-neutral-500 mt-1">Number of days for free trial</p>
                   </div>
                 </div>
 
@@ -228,7 +228,7 @@ export default function AdminSettings() {
                     rows={15}
                     className="mt-1 font-mono text-sm"
                   />
-                  <p className="text-sm text-slate-500 mt-1">
+                  <p className="text-sm text-neutral-500 mt-1">
                     Last updated: {new Date(terms.last_updated).toLocaleString()}
                   </p>
                 </div>
@@ -251,7 +251,7 @@ export default function AdminSettings() {
                 <CardTitle>Feature Flags</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-slate-600">Feature management coming soon...</p>
+                <p className="text-neutral-400">Feature management coming soon...</p>
               </CardContent>
             </Card>
           </TabsContent>

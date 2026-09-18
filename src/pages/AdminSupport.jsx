@@ -87,11 +87,11 @@ ${response}`,
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-[#08090c] p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">Support Tickets</h1>
-          <p className="text-slate-600 text-lg">Manage customer support requests</p>
+          <h1 className="text-4xl font-bold text-white mb-2">Support Tickets</h1>
+          <p className="text-neutral-400 text-lg">Manage customer support requests</p>
         </div>
 
         <div className="space-y-4">
@@ -99,8 +99,8 @@ ${response}`,
             <Card className="border-none shadow-lg">
               <CardContent className="p-16 text-center">
                 <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-slate-900 mb-2">No Open Tickets</h3>
-                <p className="text-slate-600">All support requests have been handled</p>
+                <h3 className="text-xl font-bold text-white mb-2">No Open Tickets</h3>
+                <p className="text-neutral-400">All support requests have been handled</p>
               </CardContent>
             </Card>
           ) : (
@@ -110,26 +110,26 @@ ${response}`,
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-lg font-bold text-slate-900">{ticket.subject}</h3>
+                        <h3 className="text-lg font-bold text-white">{ticket.subject}</h3>
                         <Badge className={
                           ticket.status === 'open' ? 'bg-red-100 text-red-800' :
                           ticket.status === 'in_progress' ? 'bg-blue-100 text-blue-800' :
                           ticket.status === 'resolved' ? 'bg-emerald-100 text-emerald-800' :
-                          'bg-slate-100 text-slate-800'
+                          'bg-white/[0.05] text-neutral-200'
                         }>
                           {ticket.status}
                         </Badge>
                         <Badge className={
                           ticket.priority === 'urgent' ? 'bg-red-100 text-red-800' :
                           ticket.priority === 'high' ? 'bg-orange-100 text-orange-800' :
-                          'bg-slate-100 text-slate-800'
+                          'bg-white/[0.05] text-neutral-200'
                         }>
                           {ticket.priority}
                         </Badge>
                       </div>
-                      <p className="text-slate-600 mb-2">{ticket.user_email}</p>
-                      <p className="text-slate-700">{ticket.description}</p>
-                      <p className="text-sm text-slate-500 mt-2">
+                      <p className="text-neutral-400 mb-2">{ticket.user_email}</p>
+                      <p className="text-neutral-300">{ticket.description}</p>
+                      <p className="text-sm text-neutral-500 mt-2">
                         <Clock className="w-3 h-3 inline mr-1" />
                         {new Date(ticket.created_date).toLocaleString()}
                       </p>
@@ -157,21 +157,21 @@ ${response}`,
                 <DialogTitle>Respond to Ticket #{selectedTicket.ticket_number}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
-                <div className="bg-slate-50 rounded-lg p-4">
-                  <p className="font-medium text-slate-900 mb-2">{selectedTicket.subject}</p>
-                  <p className="text-slate-700">{selectedTicket.description}</p>
+                <div className="bg-[#08090c] rounded-lg p-4">
+                  <p className="font-medium text-white mb-2">{selectedTicket.subject}</p>
+                  <p className="text-neutral-300">{selectedTicket.description}</p>
                 </div>
 
                 {selectedTicket.responses && selectedTicket.responses.length > 0 && (
                   <div className="space-y-2">
-                    <p className="font-medium text-slate-900">Conversation History:</p>
+                    <p className="font-medium text-white">Conversation History:</p>
                     {selectedTicket.responses.map((resp, i) => (
-                      <div key={i} className={`p-3 rounded-lg ${resp.is_admin ? 'bg-blue-50' : 'bg-slate-50'}`}>
-                        <p className="text-sm font-medium text-slate-700">
+                      <div key={i} className={`p-3 rounded-lg ${resp.is_admin ? 'bg-blue-50' : 'bg-[#08090c]'}`}>
+                        <p className="text-sm font-medium text-neutral-300">
                           {resp.is_admin ? 'Support Team' : 'Customer'}
                         </p>
-                        <p className="text-slate-700">{resp.response}</p>
-                        <p className="text-xs text-slate-500 mt-1">
+                        <p className="text-neutral-300">{resp.response}</p>
+                        <p className="text-xs text-neutral-500 mt-1">
                           {new Date(resp.timestamp).toLocaleString()}
                         </p>
                       </div>

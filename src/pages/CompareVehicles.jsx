@@ -63,19 +63,19 @@ export default function CompareVehiclesPage() {
   const lowestMaintenance = getBestValue('annual_maintenance_est', 'low');
 
   const ComparisonRow = ({ label, icon: Icon, getValue, highlight = null }) => (
-    <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] border-b border-slate-800 last:border-0">
-      <div className="flex items-center gap-2 p-4 bg-slate-900/90 font-semibold text-slate-300 text-xs uppercase tracking-wider">
+    <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] border-b border-white/10 last:border-0">
+      <div className="flex items-center gap-2 p-4 bg-black/60 backdrop-blur-xl font-semibold text-neutral-300 text-xs uppercase tracking-wider">
         {Icon && <Icon className="w-4 h-4 text-amber-400" />}
         {label}
       </div>
-      <div className="grid divide-x divide-slate-800 bg-slate-950/40" style={{ gridTemplateColumns: `repeat(${compareList.length}, 1fr)` }}>
+      <div className="grid divide-x divide-slate-800 bg-[#08090c]/40" style={{ gridTemplateColumns: `repeat(${compareList.length}, 1fr)` }}>
         {compareList.map((vehicle) => {
           const value = getValue(vehicle);
           const isHighlighted = highlight && highlight(vehicle);
           return (
             <div 
               key={vehicle.id} 
-              className={`p-4 text-center text-sm font-medium ${isHighlighted ? 'bg-amber-500/10 text-amber-300 font-bold' : 'text-slate-200'}`}
+              className={`p-4 text-center text-sm font-medium ${isHighlighted ? 'bg-amber-500/10 text-amber-300 font-bold' : 'text-neutral-200'}`}
             >
               {value}
             </div>
@@ -86,14 +86,14 @@ export default function CompareVehiclesPage() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-8 pb-24">
+    <div className="min-h-screen bg-[#08090c] text-white p-4 sm:p-8 pb-24">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
           <div className="flex items-center gap-4">
             <Link to="/Browse">
-              <Button variant="ghost" size="icon" className="text-slate-400 hover:text-white rounded-xl">
+              <Button variant="ghost" size="icon" className="text-neutral-400 hover:text-white rounded-xl">
                 <ArrowLeft className="w-5 h-5" />
               </Button>
             </Link>
@@ -102,7 +102,7 @@ export default function CompareVehiclesPage() {
                 <GitCompare className="w-8 h-8 text-amber-400" />
                 Vehicle Comparison Matrix
               </h1>
-              <p className="text-slate-400 text-xs sm:text-sm">
+              <p className="text-neutral-400 text-xs sm:text-sm">
                 Comparing {compareList.length} of 4 vehicles side-by-side with complete technical specifications, trade values, and maintenance costs.
               </p>
             </div>
@@ -116,7 +116,7 @@ export default function CompareVehiclesPage() {
                     <Plus className="w-4 h-4 mr-1.5" /> Add Vehicle ({compareList.length}/4)
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="bg-slate-900 border-slate-800 text-white max-w-2xl max-h-[80vh] overflow-y-auto rounded-3xl p-6">
+                <DialogContent className="bg-[#0b0c10] border-white/10 text-white max-w-2xl max-h-[80vh] overflow-y-auto rounded-3xl p-6">
                   <DialogHeader>
                     <DialogTitle className="text-xl font-bold">Select Vehicle to Compare</DialogTitle>
                   </DialogHeader>
@@ -127,7 +127,7 @@ export default function CompareVehiclesPage() {
                         <div
                           key={veh.id}
                           onClick={() => handleAddVehicleFromPicker(veh)}
-                          className="p-3 bg-slate-950 hover:bg-slate-800/80 border border-slate-800 rounded-2xl cursor-pointer transition-all flex items-center gap-3 group"
+                          className="p-3 bg-[#08090c] hover:bg-white/[0.06] border border-white/10 rounded-2xl cursor-pointer transition-all flex items-center gap-3 group"
                         >
                           <img
                             src={getPrimaryPhoto(veh.photos)}
@@ -137,7 +137,7 @@ export default function CompareVehiclesPage() {
                           <div className="flex-1 min-w-0">
                             <p className="font-bold text-white text-sm truncate group-hover:text-amber-400">{veh.year} {veh.make} {veh.model}</p>
                             <p className="text-xs text-amber-400 font-semibold">${(veh.estimated_value || veh.asking_price).toLocaleString()}</p>
-                            <p className="text-[10px] text-slate-500">{veh.body_type} • {veh.mileage?.toLocaleString()} mi</p>
+                            <p className="text-[10px] text-neutral-500">{veh.body_type} • {veh.mileage?.toLocaleString()} mi</p>
                           </div>
                         </div>
                       ))}
@@ -147,7 +147,7 @@ export default function CompareVehiclesPage() {
             )}
 
             {compareList.length > 0 && (
-              <Button variant="outline" size="sm" onClick={clearCompare} className="border-slate-800 text-slate-400 hover:text-red-400 rounded-xl text-xs">
+              <Button variant="outline" size="sm" onClick={clearCompare} className="border-white/10 text-neutral-400 hover:text-red-400 rounded-xl text-xs">
                 Clear Matrix
               </Button>
             )}
@@ -155,11 +155,11 @@ export default function CompareVehiclesPage() {
         </div>
 
         {compareList.length === 0 ? (
-          <Card className="bg-slate-900/80 border-slate-800 text-center py-20 rounded-3xl">
+          <Card className="bg-[#0b0c10]/80 border-white/10 text-center py-20 rounded-3xl">
             <CardContent className="space-y-4">
               <GitCompare className="w-16 h-16 text-slate-700 mx-auto" />
               <h2 className="text-2xl font-bold text-white">No Vehicles Selected for Comparison</h2>
-              <p className="text-sm text-slate-400 max-w-md mx-auto">
+              <p className="text-sm text-neutral-400 max-w-md mx-auto">
                 Add up to 4 vehicles from the Exchange or Marketplace to inspect horsepower, trade values, annual maintenance, and insurance side-by-side.
               </p>
               <div className="flex justify-center gap-3 pt-2">
@@ -169,7 +169,7 @@ export default function CompareVehiclesPage() {
                   </Button>
                 </Link>
                 <Link to="/MarketplaceBrowse">
-                  <Button variant="outline" className="border-slate-700 text-white font-semibold">
+                  <Button variant="outline" className="border-white/10 text-white font-semibold">
                     Browse Marketplace
                   </Button>
                 </Link>
@@ -187,11 +187,11 @@ export default function CompareVehiclesPage() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.1 }}
-                  className="bg-slate-900/90 border border-slate-800 rounded-3xl p-4 relative group overflow-hidden shadow-xl"
+                  className="bg-black/60 backdrop-blur-xl border border-white/10 rounded-3xl p-4 relative group overflow-hidden shadow-xl"
                 >
                   <button
                     onClick={() => removeFromCompare(vehicle.id)}
-                    className="absolute top-6 right-6 p-1.5 bg-slate-950/80 rounded-full text-slate-400 hover:text-white hover:bg-red-600 transition-colors z-10"
+                    className="absolute top-6 right-6 p-1.5 bg-[#08090c]/80 rounded-full text-neutral-400 hover:text-white hover:bg-red-600 transition-colors z-10"
                     title="Remove from comparison"
                   >
                     <X className="w-4 h-4" />
@@ -207,7 +207,7 @@ export default function CompareVehiclesPage() {
                     <h3 className="text-lg font-extrabold text-white">
                       {vehicle.year} {vehicle.make}
                     </h3>
-                    <p className="text-xs text-slate-400">{vehicle.model} ({vehicle.trim || vehicle.body_type})</p>
+                    <p className="text-xs text-neutral-400">{vehicle.model} ({vehicle.trim || vehicle.body_type})</p>
                     
                     <p className="text-2xl font-black text-amber-400 pt-2">
                       ${(vehicle.estimated_value || vehicle.asking_price || 0).toLocaleString()}
@@ -218,10 +218,10 @@ export default function CompareVehiclesPage() {
             </div>
 
             {/* Comparison Specifications Matrix */}
-            <Card className="bg-slate-900/90 border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+            <Card className="bg-black/60 backdrop-blur-xl border-white/10 rounded-3xl overflow-hidden shadow-2xl">
               
               {/* Section 1: Core Performance & Engine */}
-              <div className="bg-slate-900 px-6 py-3 border-b border-slate-800 flex items-center gap-2">
+              <div className="bg-[#0b0c10] px-6 py-3 border-b border-white/10 flex items-center gap-2">
                 <Zap className="w-4 h-4 text-amber-400" />
                 <h2 className="text-xs font-bold text-white uppercase tracking-wider">Engine & Performance</h2>
               </div>
@@ -258,7 +258,7 @@ export default function CompareVehiclesPage() {
               />
 
               {/* Section 2: Financials & Valuations */}
-              <div className="bg-slate-900 px-6 py-3 border-y border-slate-800 flex items-center gap-2">
+              <div className="bg-[#0b0c10] px-6 py-3 border-y border-white/10 flex items-center gap-2">
                 <DollarSign className="w-4 h-4 text-amber-400" />
                 <h2 className="text-xs font-bold text-white uppercase tracking-wider">Valuation & Financials</h2>
               </div>
@@ -289,7 +289,7 @@ export default function CompareVehiclesPage() {
               />
 
               {/* Section 3: Condition, Safety & Mileage */}
-              <div className="bg-slate-900 px-6 py-3 border-y border-slate-800 flex items-center gap-2">
+              <div className="bg-[#0b0c10] px-6 py-3 border-y border-white/10 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
                 <h2 className="text-xs font-bold text-white uppercase tracking-wider">Condition & Safety Certification</h2>
               </div>
@@ -315,7 +315,7 @@ export default function CompareVehiclesPage() {
                     <Check className="w-4 h-4" /> 100% Verified
                   </span>
                 ) : (
-                  <span className="text-slate-500">Pending</span>
+                  <span className="text-neutral-500">Pending</span>
                 )}
               />
 
@@ -323,7 +323,7 @@ export default function CompareVehiclesPage() {
                 label="Key Features"
                 icon={Star}
                 getValue={(v) => (
-                  <div className="text-xs space-y-1 text-slate-300">
+                  <div className="text-xs space-y-1 text-neutral-300">
                     {(v.features || ["Sport Exhaust", "Carbon Ceramics", "Adaptive Suspension"]).slice(0, 3).map((f, i) => (
                       <div key={i}>• {f}</div>
                     ))}
