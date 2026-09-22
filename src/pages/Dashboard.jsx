@@ -562,7 +562,7 @@ export default function Dashboard() {
         />
 
         {/* ─── QUICK ESCROW APPOINTMENT & TEST SEED BAR ─── */}
-        <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-[28px] p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-[#1B100A] via-[#281F1A] to-[#382E29] rounded-[28px] p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
             <div className="w-11 h-11 rounded-2xl bg-[#26C090]/20 border border-[#26C090]/30 flex items-center justify-center text-[#26C090] font-bold text-lg">
               🛡️

@@ -99,7 +99,7 @@ export default function PricingPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <Card className={`border-2 relative h-full ${featured ? 'border-[#26C090] shadow-xl' : 'border-white/10'}`}>
+        <Card className={`border-2 relative h-full ${featured ? 'border-[#26C090] shadow-xl bg-gradient-to-b from-[#1B100A] via-[#281D17] to-[#382E29]' : 'border-white/10'}`}>
           {featured && (
             <div className="absolute -top-4 left-1/2 -translate-x-1/2">
               <Badge className="bg-[#26C090] text-black px-4 py-1">
