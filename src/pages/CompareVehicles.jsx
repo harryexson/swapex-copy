@@ -1,28 +1,23 @@
 import React, { useState } from "react";
 import { useCompare } from "../components/compare/CompareContext";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "@/utils";
 import { 
   GitCompare, 
   X, 
   Car, 
   Gauge, 
-  Calendar, 
   Fuel, 
   Settings, 
   DollarSign,
   Check, 
-  Minus, 
   ArrowLeft, 
   Plus, 
   ShieldCheck, 
   Zap, 
   TrendingUp, 
-  Wrench, 
-  ShieldAlert,
+  Wrench,
   ArrowRight
 } from "lucide-react";
 import { motion } from "framer-motion";

@@ -9,7 +9,7 @@ import VehicleCard from "../components/vehicles/VehicleCard";
 import SearchBar from "../components/vehicles/SearchBar";
 import AdvancedFilters from "../components/vehicles/AdvancedFilters";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowUpDown, Repeat, Sparkles, SlidersHorizontal, ShieldCheck, MapPin } from "lucide-react";
+import { ArrowUpDown, Repeat } from "lucide-react";
 import { INITIAL_SWAP_VEHICLES } from "@/api/mockData";
 import { useAuth } from "@/lib/AuthContext";
 import { toast } from "sonner";

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Search, MapPin, Calendar, ChevronDown } from "lucide-react";
+import { Search, Calendar, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function DreamSearchPill({ 

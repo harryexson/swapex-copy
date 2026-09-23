@@ -1,27 +1,19 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   FileText, 
-  Repeat, 
-  DollarSign, 
-  ArrowRightLeft, 
-  CheckCircle2, 
-  XCircle, 
-  Clock, 
   MessageSquare, 
-  Lock, 
-  Edit3, 
   Trash2, 
   Plus,
   StickyNote,
   ArrowRight
 } from "lucide-react";
 import { toast } from "sonner";
-import { INITIAL_OFFERS, INITIAL_SWAP_VEHICLES, INITIAL_MARKETPLACE_VEHICLES } from "@/api/mockData";
+import { INITIAL_OFFERS } from "@/api/mockData";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";

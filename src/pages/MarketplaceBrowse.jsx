@@ -9,7 +9,7 @@ import MarketplaceVehicleCard from "../components/marketplace/MarketplaceVehicle
 import SearchBar from "../components/vehicles/SearchBar";
 import AdvancedFilters from "../components/vehicles/AdvancedFilters";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowUpDown, Star, Sparkles, Building2, ShoppingBag, ShieldCheck } from "lucide-react";
+import { ArrowUpDown, Star, ShoppingBag } from "lucide-react";
 import { INITIAL_MARKETPLACE_VEHICLES } from "@/api/mockData";
 import { toast } from "sonner";
 

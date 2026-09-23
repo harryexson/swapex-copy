@@ -7,20 +7,16 @@ import { Button } from "@/components/ui/button";
 import { 
   Send, 
   Paperclip, 
-  Download, 
   FileText, 
   X, 
   Loader2, 
   Check, 
   CheckCheck,
   Car,
-  Repeat,
-  DollarSign,
-  Sparkles,
-  Plus
+  Repeat
 } from "lucide-react";
 import { format, isToday, isYesterday } from "date-fns";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { INITIAL_SWAP_VEHICLES, INITIAL_MARKETPLACE_VEHICLES } from "@/api/mockData";
 import { toast } from "sonner";

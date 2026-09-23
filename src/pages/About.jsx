@@ -28,14 +28,10 @@ import {
   MapPin, 
   CheckCircle2,
   HelpCircle,
-  Clock,
-  Zap,
-  Globe2,
-  Building2
+  Globe2
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
-import { SWAPEX_LOGO_URL, BRAND_NAME } from "../components/brand/Logo";
 
 export default function AboutPage() {
   const [contactForm, setContactForm] = useState({

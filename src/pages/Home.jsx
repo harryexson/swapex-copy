@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { SWAPEX_LOGO_URL, BRAND_NAME } from "../components/brand/Logo";
 import {
@@ -16,7 +15,6 @@ import {
   Play,
   ChevronLeft,
   ChevronRight,
-  MapPin,
   Facebook,
   Twitter,
   Instagram,

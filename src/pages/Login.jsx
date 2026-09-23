@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Mail, Lock, Eye, EyeOff, AlertCircle, Loader2, User, Sparkles, ArrowRight } from "lucide-react";
+import { Lock, Eye, EyeOff, AlertCircle, Loader2, User, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { SWAPEX_LOGO_URL, BRAND_NAME } from "../components/brand/Logo";
 import { INITIAL_USERS } from "@/api/mockData";

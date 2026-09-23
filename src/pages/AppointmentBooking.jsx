@@ -2,26 +2,15 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { 
-  Calendar as CalendarIcon, 
-  Clock, 
-  ShieldCheck, 
-  UserCheck, 
   Car, 
-  CreditCard, 
-  CheckCircle2, 
-  ChevronLeft, 
-  ChevronRight,
-  Search,
+  CheckCircle2,
   Store,
   Calendar,
-  Utensils,
   Truck,
   Sparkles,
-  Lock,
   ArrowRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 
 export default function AppointmentBooking() {

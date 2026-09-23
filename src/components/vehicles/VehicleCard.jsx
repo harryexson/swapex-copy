@@ -3,20 +3,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "@/utils";
 import {
   Gauge,
   Fuel,
   Calendar,
   MapPin,
   Repeat,
-  DollarSign,
   Heart,
   MessageSquare,
-  ArrowRight,
-  ShieldCheck,
   User,
-  Sparkles,
   GitCompare
 } from "lucide-react";
 import { motion } from "framer-motion";

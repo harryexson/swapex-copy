@@ -4,29 +4,20 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { 
   CreditCard, 
-  Calendar, 
-  DollarSign, 
-  AlertTriangle, 
-  CheckCircle2,
-  ExternalLink,
+  Calendar,
   Loader2,
-  XCircle,
   Sparkles,
   Repeat,
   Star,
   ShieldCheck,
-  ArrowRight,
   Download,
   Receipt
 } from "lucide-react";
 import { format } from "date-fns";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "@/utils";
 import { toast } from "sonner";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 export default function ManageSubscriptionPage() {
   const [user, setUser] = useState(null);

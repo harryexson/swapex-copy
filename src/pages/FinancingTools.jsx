@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { 
   Calculator, 
@@ -17,14 +16,10 @@ import {
   Percent, 
   Trash2, 
   ShieldCheck, 
-  Scale, 
   ArrowRightLeft, 
-  CreditCard, 
-  Sparkles, 
-  Building,
+  CreditCard,
   ArrowUpRight,
-  TrendingUp,
-  Briefcase
+  TrendingUp
 } from "lucide-react";
 import { toast } from "sonner";
 

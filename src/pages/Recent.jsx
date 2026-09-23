@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -11,9 +11,7 @@ import {
   MessageSquare, 
   Search, 
   Trash2, 
-  Car, 
   ArrowRight, 
-  Clock, 
   ExternalLink 
 } from "lucide-react";
 import { toast } from "sonner";

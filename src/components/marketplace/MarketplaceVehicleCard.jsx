@@ -3,7 +3,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "@/utils";
 import { 
   Gauge, 
   Fuel, 
@@ -13,11 +12,8 @@ import {
   Heart, 
   Share2, 
   GitCompare, 
-  DollarSign, 
   ArrowRight,
-  Sparkles,
   ShoppingBag,
-  Building2,
   Check
 } from "lucide-react";
 import { motion } from "framer-motion";

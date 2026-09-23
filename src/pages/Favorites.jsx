@@ -1,13 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "@/utils";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Heart, 
-  Bookmark, 
   Users, 
   Search, 
   Trash2, 
@@ -20,7 +18,6 @@ import {
   MessageSquare,
   Sparkles
 } from "lucide-react";
-import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { INITIAL_SWAP_VEHICLES, INITIAL_MARKETPLACE_VEHICLES, INITIAL_USERS } from "@/api/mockData";
 import { useCompare } from "@/components/compare/CompareContext";

@@ -6,8 +6,7 @@ import {
   ShoppingCart, 
   MessageSquare, 
   CreditCard, 
-  User,
-  Repeat
+  User
 } from "lucide-react";
 
 export default function MobileElevatedNav() {

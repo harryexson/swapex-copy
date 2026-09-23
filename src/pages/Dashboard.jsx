@@ -4,52 +4,22 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { 
-  Car, 
-  FileText, 
-  MessageSquare, 
   Plus, 
-  Sparkles, 
   MapPin, 
-  ChevronDown, 
-  ArrowUpDown, 
   SlidersHorizontal,
   Search,
-  CheckCircle2,
-  TrendingUp,
-  Bookmark,
-  Zap,
-  Tag,
-  Store,
-  Layers,
   ArrowRight,
-  RefreshCw,
-  Repeat,
   Heart,
-  Bell,
-  Star
+  Bell
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+
+
+
+
 import { Input } from "@/components/ui/input";
 import InspirationVehicleCard from "../components/dashboard/InspirationVehicleCard";
 import DashboardFilterSidebar from "../components/dashboard/DashboardFilterSidebar";
-import MatchSuggestions from "../components/matching/MatchSuggestions";
 import DreamSearchPill from "../components/dashboard/DreamSearchPill";
 import PopularCarsSection from "../components/dashboard/PopularCarsSection";
 import OurCollectionSection from "../components/dashboard/OurCollectionSection";

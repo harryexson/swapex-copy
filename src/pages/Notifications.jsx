@@ -2,22 +2,18 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { 
   Bell, 
-  Check, 
   Trash2, 
   ArrowRight, 
   Repeat, 
-  DollarSign, 
   Car, 
   TrendingDown, 
   CreditCard, 
   ShieldCheck, 
   MessageSquare, 
   Info,
-  CheckCheck,
-  Filter
+  CheckCheck
 } from "lucide-react";
 import { toast } from "sonner";
 import { INITIAL_NOTIFICATIONS } from "@/api/mockData";

@@ -20,7 +20,6 @@ import {
   Shield, 
   FileBarChart, 
   Bell, 
-  Search, 
   Calculator,
   Heart,
   History,

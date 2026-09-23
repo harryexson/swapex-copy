@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
-import { Filter, RotateCcw, ChevronDown, ChevronUp, Repeat, Car, MapPin, DollarSign, ShieldCheck } from "lucide-react";
+import { Filter, RotateCcw, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function AdvancedFilters({ 
   filters, 

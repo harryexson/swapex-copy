@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { ArrowRight, Users, Gauge, Zap, Settings, RefreshCw, Star } from "lucide-react";
+import { ArrowRight, Users, Gauge, Settings } from "lucide-react";
 import { motion } from "framer-motion";
 
 export const COLLECTION_ITEMS = [

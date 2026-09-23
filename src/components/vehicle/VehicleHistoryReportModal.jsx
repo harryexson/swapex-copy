@@ -1,23 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { 
   ShieldCheck, 
-  AlertTriangle, 
   FileCheck, 
   Wrench, 
-  Calendar, 
-  MapPin, 
-  CheckCircle2, 
-  ExternalLink,
+  CheckCircle2,
   Printer,
-  Download,
   Car,
   Award
 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

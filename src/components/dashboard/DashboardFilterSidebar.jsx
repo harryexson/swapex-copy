@@ -4,11 +4,9 @@ import {
   ChevronUp, 
   RotateCcw, 
   Info, 
-  Sparkles, 
   Check,
   Search,
   Filter,
-  DollarSign,
   ShieldCheck
 } from "lucide-react";
 import { Button } from "@/components/ui/button";

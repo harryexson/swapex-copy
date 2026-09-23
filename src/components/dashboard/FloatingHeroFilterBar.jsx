@@ -5,8 +5,7 @@ import {
   MapPin, 
   Calendar, 
   ArrowRight,
-  ChevronDown,
-  Check
+  ChevronDown
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
