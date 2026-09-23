@@ -123,11 +123,11 @@ export default function AllMyListingsPage() {
   const activeMarketplaceCount = marketplaceVehicles.filter(v => v.status === 'active').length;
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">My Listings</h1>
-          <p className="text-neutral-400 text-lg">Manage all your vehicle listings in one place</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">My Listings</h1>
+          <p className="text-gray-500 text-lg">Manage all your vehicle listings in one place</p>
         </div>
 
         {/* Summary Cards */}
@@ -138,8 +138,8 @@ export default function AllMyListingsPage() {
               <Car className="w-5 h-5 text-blue-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-white">{activeExchangeCount}</div>
-              <p className="text-sm text-neutral-500">
+              <div className="text-3xl font-bold text-gray-900">{activeExchangeCount}</div>
+              <p className="text-sm text-gray-400">
                 {exchangeAccess?.remainingSlots?.exchange ?? 0} slots remaining
               </p>
             </CardContent>
@@ -147,11 +147,11 @@ export default function AllMyListingsPage() {
           <Card className="border-none shadow-lg">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
               <CardTitle className="text-lg font-medium">Marketplace Listings</CardTitle>
-              <Star className="w-5 h-5 text-[#1FA87C]" />
+              <Star className="w-5 h-5 text-amber-600" />
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-white">{activeMarketplaceCount}</div>
-              <p className="text-sm text-neutral-500">
+              <div className="text-3xl font-bold text-gray-900">{activeMarketplaceCount}</div>
+              <p className="text-sm text-gray-400">
                 {marketplaceAccess?.remainingSlots?.marketplace ?? 0} slots remaining
               </p>
             </CardContent>
@@ -174,8 +174,8 @@ export default function AllMyListingsPage() {
           <TabsContent value="exchange">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h2 className="text-2xl font-bold text-white">Vehicle Exchange</h2>
-                <p className="text-neutral-400">List vehicles for swapping</p>
+                <h2 className="text-2xl font-bold text-gray-900">Vehicle Exchange</h2>
+                <p className="text-gray-500">List vehicles for swapping</p>
               </div>
               {!showExchangeForm && (
                 <Button
@@ -190,14 +190,14 @@ export default function AllMyListingsPage() {
             </div>
 
             {!exchangeAccess?.canPerformAction && !showExchangeForm && (
-              <Alert className="mb-6 border-[#26C090]/20 bg-[#26C090]/10">
-                <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
+              <Alert className="mb-6 border-amber-400/20 bg-amber-400/10">
+                <AlertCircle className="w-4 h-4 text-amber-600" />
                 <AlertDescription className="flex items-center justify-between">
                   <span className="text-amber-800">
                     {exchangeAccess?.reason || "You've reached your vehicle limit for Exchange."}
                   </span>
                   <Link to={createPageUrl("Pricing")}>
-                    <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] ml-4">
+                    <Button size="sm" className="bg-gray-900 hover:bg-black ml-4">
                       Upgrade Plan
                       <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>
@@ -235,8 +235,8 @@ export default function AllMyListingsPage() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <Car className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-white mb-3">No Exchange Vehicles</h3>
-                  <p className="text-neutral-400 mb-6">Start listing vehicles for swap</p>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">No Exchange Vehicles</h3>
+                  <p className="text-gray-500 mb-6">Start listing vehicles for swap</p>
                   <Button onClick={() => setShowExchangeForm(true)} className="bg-blue-600 hover:bg-blue-700">
                     <Plus className="w-5 h-5 mr-2" />
                     List Your First Vehicle
@@ -253,13 +253,13 @@ export default function AllMyListingsPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleEditExchange(vehicle)}
-                        className="bg-[#1F1F1F]"
+                        className="bg-gray-50"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
                       </Button>
                       <Link to={`${createPageUrl("VehicleDetails")}?id=${vehicle.id}`}>
-                        <Button variant="outline" size="sm" className="bg-[#1F1F1F]">
+                        <Button variant="outline" size="sm" className="bg-gray-50">
                           <Eye className="w-4 h-4 mr-1" />
                           View
                         </Button>
@@ -268,7 +268,7 @@ export default function AllMyListingsPage() {
                     <div className="absolute top-4 right-4">
                       <Badge className={
                         vehicle.status === 'active' ? 'bg-emerald-500' :
-                        vehicle.status === 'pending_verification' ? 'bg-[#26C090]' :
+                        vehicle.status === 'pending_verification' ? 'bg-gray-900' :
                         vehicle.status === 'swapped' ? 'bg-blue-500' :
                         'bg-slate-500'
                       }>
@@ -285,14 +285,14 @@ export default function AllMyListingsPage() {
           <TabsContent value="marketplace">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h2 className="text-2xl font-bold text-white">Premium Marketplace</h2>
-                <p className="text-neutral-400">List vehicles for sale</p>
+                <h2 className="text-2xl font-bold text-gray-900">Premium Marketplace</h2>
+                <p className="text-gray-500">List vehicles for sale</p>
               </div>
               {!showMarketplaceForm && (
                 <Button
                   onClick={() => setShowMarketplaceForm(true)}
                   disabled={!marketplaceAccess?.canPerformAction}
-                  className="bg-[#26C090] hover:bg-[#1FA87C]"
+                  className="bg-gray-900 hover:bg-black"
                 >
                   <Plus className="w-4 h-4 mr-2" />
                   Add Marketplace Vehicle
@@ -301,14 +301,14 @@ export default function AllMyListingsPage() {
             </div>
 
             {!marketplaceAccess?.canPerformAction && !showMarketplaceForm && (
-              <Alert className="mb-6 border-[#26C090]/20 bg-[#26C090]/10">
-                <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
+              <Alert className="mb-6 border-amber-400/20 bg-amber-400/10">
+                <AlertCircle className="w-4 h-4 text-amber-600" />
                 <AlertDescription className="flex items-center justify-between">
                   <span className="text-amber-800">
                     {marketplaceAccess?.reason || "You've reached your vehicle limit for Marketplace."}
                   </span>
                   <Link to={createPageUrl("Pricing")}>
-                    <Button size="sm" className="bg-[#26C090] hover:bg-[#1FA87C] ml-4">
+                    <Button size="sm" className="bg-gray-900 hover:bg-black ml-4">
                       Upgrade Plan
                       <ArrowRight className="w-4 h-4 ml-1" />
                     </Button>
@@ -346,9 +346,9 @@ export default function AllMyListingsPage() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <Star className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-2xl font-bold text-white mb-3">No Marketplace Vehicles</h3>
-                  <p className="text-neutral-400 mb-6">Start listing vehicles for sale</p>
-                  <Button onClick={() => setShowMarketplaceForm(true)} className="bg-[#26C090] hover:bg-[#1FA87C]">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-3">No Marketplace Vehicles</h3>
+                  <p className="text-gray-500 mb-6">Start listing vehicles for sale</p>
+                  <Button onClick={() => setShowMarketplaceForm(true)} className="bg-gray-900 hover:bg-black">
                     <Plus className="w-5 h-5 mr-2" />
                     List Your First Vehicle
                   </Button>
@@ -364,13 +364,13 @@ export default function AllMyListingsPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleEditMarketplace(vehicle)}
-                        className="bg-[#1F1F1F]"
+                        className="bg-gray-50"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
                       </Button>
                       <Link to={`${createPageUrl("MarketplaceVehicleDetails")}?id=${vehicle.id}`}>
-                        <Button variant="outline" size="sm" className="bg-[#1F1F1F]">
+                        <Button variant="outline" size="sm" className="bg-gray-50">
                           <Eye className="w-4 h-4 mr-1" />
                           View
                         </Button>
@@ -379,7 +379,7 @@ export default function AllMyListingsPage() {
                     <div className="absolute top-4 right-4">
                       <Badge className={
                         vehicle.status === 'active' ? 'bg-emerald-500' :
-                        vehicle.status === 'pending_verification' ? 'bg-[#26C090]' :
+                        vehicle.status === 'pending_verification' ? 'bg-gray-900' :
                         vehicle.status === 'sold' ? 'bg-blue-500' :
                         'bg-slate-500'
                       }>

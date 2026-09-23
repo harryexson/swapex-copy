@@ -65,7 +65,7 @@ export default function LoginScreen() {
 
       <Pressable style={styles.button} onPress={handleSubmit} disabled={loading}>
         {loading ? (
-          <ActivityIndicator color={colors.accentText} />
+          <ActivityIndicator color={colors.primaryText} />
         ) : (
           <Text style={styles.buttonText}>Sign In to SwapeX</Text>
         )}
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   field: { marginBottom: 16 },
   label: { color: colors.textSecondary, fontSize: 12, fontWeight: "600", marginBottom: 6 },
   input: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceAlt,
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: radii.md,
@@ -95,14 +95,14 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
   },
   button: {
-    backgroundColor: colors.accent,
+    backgroundColor: colors.primary,
     borderRadius: radii.md,
     paddingVertical: 16,
     alignItems: "center",
     marginTop: 8,
   },
-  buttonText: { color: colors.accentText, fontWeight: "800", fontSize: 15 },
-  link: { color: colors.accent, textAlign: "center", marginTop: 20, fontSize: 12, fontWeight: "600" },
+  buttonText: { color: colors.primaryText, fontWeight: "800", fontSize: 15 },
+  link: { color: colors.accentStrong, textAlign: "center", marginTop: 20, fontSize: 12, fontWeight: "600" },
   errorBox: {
     backgroundColor: "rgba(244,63,94,0.12)",
     borderWidth: 1,

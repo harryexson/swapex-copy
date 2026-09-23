@@ -63,11 +63,11 @@ export default function ProfileEditor({ user, onSave, onCancel }) {
             <div className="relative">
               <Avatar className="w-24 h-24">
                 <AvatarImage src={formData.profile_photo} />
-                <AvatarFallback className="bg-gradient-to-br from-[#26C090] to-[#1FA87C] text-white text-3xl">
+                <AvatarFallback className="bg-gradient-to-br from-amber-400 to-amber-600 text-gray-900 text-3xl">
                   {formData.full_name?.[0]?.toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
-              <label className="absolute bottom-0 right-0 bg-[#26C090] text-black p-2 rounded-full cursor-pointer hover:bg-[#1FA87C] transition-colors">
+              <label className="absolute bottom-0 right-0 bg-gray-900 text-white p-2 rounded-full cursor-pointer hover:bg-black transition-colors">
                 <input
                   type="file"
                   accept="image/*"
@@ -233,7 +233,7 @@ export default function ProfileEditor({ user, onSave, onCancel }) {
             <Button 
               type="submit" 
               disabled={saving || uploading}
-              className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]"
+              className="flex-1 bg-gray-900 hover:bg-black"
             >
               {saving ? (
                 <Loader2 className="w-4 h-4 mr-2 animate-spin" />

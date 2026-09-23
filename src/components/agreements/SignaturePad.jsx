@@ -83,7 +83,7 @@ export default function SignaturePad({ onSave, existingSignature }) {
 
   return (
     <div className="space-y-3">
-      <Card className="border-2 border-dashed border-slate-300 hover:border-[#26C090] transition-colors">
+      <Card className="border-2 border-dashed border-slate-300 hover:border-amber-400 transition-colors">
         <div className="p-4">
           <canvas
             ref={canvasRef}

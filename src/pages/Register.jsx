@@ -87,7 +87,7 @@ export default function RegisterPage() {
                 Click the link to activate your account.
               </p>
               <Link to="/Login">
-                <Button className="w-full bg-[#26C090] hover:bg-[#1FA87C]">
+                <Button className="w-full bg-gray-900 hover:bg-black">
                   Go to Login
                 </Button>
               </Link>
@@ -112,7 +112,7 @@ export default function RegisterPage() {
             alt={BRAND_NAME}
             className="w-16 h-16 object-contain mx-auto mb-4 bg-white/10 rounded-2xl p-2 backdrop-blur-sm"
           />
-          <h1 className="text-3xl font-bold text-white mb-2">Join {BRAND_NAME}</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Join {BRAND_NAME}</h1>
           <p className="text-slate-300">Create your free account</p>
         </div>
 
@@ -213,7 +213,7 @@ export default function RegisterPage() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#26C090] hover:bg-[#1FA87C] py-6 text-lg mt-2"
+                className="w-full bg-gray-900 hover:bg-black py-6 text-lg mt-2"
               >
                 {loading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
                 Create Account
@@ -244,7 +244,7 @@ export default function RegisterPage() {
 
             <p className="text-center text-sm text-slate-600 mt-6">
               Already have an account?{" "}
-              <Link to="/Login" className="text-[#1FA87C] hover:text-[#1FA87C] font-semibold">
+              <Link to="/Login" className="text-amber-600 hover:text-amber-600 font-semibold">
                 Sign In
               </Link>
             </p>

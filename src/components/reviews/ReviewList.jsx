@@ -22,7 +22,7 @@ export default function ReviewList({ reviews }) {
         <Star
           key={star}
           className={`w-4 h-4 ${
-            star <= rating ? 'fill-[#26C090] text-[#26C090]' : 'text-slate-300'
+            star <= rating ? 'fill-amber-400 text-amber-500' : 'text-slate-300'
           }`}
         />
       ))}

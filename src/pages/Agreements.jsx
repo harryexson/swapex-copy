@@ -30,23 +30,23 @@ export default function AgreementsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Swap Agreements</h1>
-          <p className="text-neutral-400 text-lg">View and manage your vehicle swap contracts and bills of sale</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Swap Agreements</h1>
+          <p className="text-gray-500 text-lg">View and manage your vehicle swap contracts and bills of sale</p>
         </div>
 
         {agreements.length === 0 ? (
           <Card className="border-none shadow-lg">
             <CardContent className="p-16 text-center">
               <FileText className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-white mb-2">No Agreements Yet</h3>
-              <p className="text-neutral-400 mb-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">No Agreements Yet</h3>
+              <p className="text-gray-500 mb-6">
                 Once you accept a swap offer, legal agreements will be generated here
               </p>
               <Link to={createPageUrl("Browse")}>
-                <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+                <Button className="bg-gray-900 hover:bg-black">
                   Browse Vehicles
                 </Button>
               </Link>
@@ -62,7 +62,7 @@ export default function AgreementsPage() {
                       <CardTitle className="text-xl mb-2">
                         Swap Agreement #{agreement.id.slice(0, 8)}
                       </CardTitle>
-                      <p className="text-sm text-neutral-500">
+                      <p className="text-sm text-gray-400">
                         Created {format(new Date(agreement.created_date), 'MMMM d, yyyy')}
                       </p>
                     </div>
@@ -80,9 +80,9 @@ export default function AgreementsPage() {
                 <CardContent className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <h4 className="font-semibold text-white mb-2">Party 1</h4>
-                      <p className="text-neutral-400">{agreement.party_1_name}</p>
-                      <p className="text-sm text-neutral-500">{agreement.party_1_email}</p>
+                      <h4 className="font-semibold text-gray-900 mb-2">Party 1</h4>
+                      <p className="text-gray-500">{agreement.party_1_name}</p>
+                      <p className="text-sm text-gray-400">{agreement.party_1_email}</p>
                       {agreement.party_1_signed && (
                         <Badge variant="outline" className="mt-2 text-emerald-700 border-emerald-200">
                           Signed {format(new Date(agreement.party_1_signed_at), 'MMM d, yyyy')}
@@ -90,9 +90,9 @@ export default function AgreementsPage() {
                       )}
                     </div>
                     <div>
-                      <h4 className="font-semibold text-white mb-2">Party 2</h4>
-                      <p className="text-neutral-400">{agreement.party_2_name}</p>
-                      <p className="text-sm text-neutral-500">{agreement.party_2_email}</p>
+                      <h4 className="font-semibold text-gray-900 mb-2">Party 2</h4>
+                      <p className="text-gray-500">{agreement.party_2_name}</p>
+                      <p className="text-sm text-gray-400">{agreement.party_2_email}</p>
                       {agreement.party_2_signed && (
                         <Badge variant="outline" className="mt-2 text-emerald-700 border-emerald-200">
                           Signed {format(new Date(agreement.party_2_signed_at), 'MMM d, yyyy')}

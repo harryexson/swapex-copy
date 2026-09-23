@@ -1,41 +1,41 @@
 // Mirrors src/index.css + tailwind.config.js (web) so the RN app and
-// web app read as the same brand: warm-neutral dark theme, emerald accent.
+// web app read as the same brand: light theme, black primary CTA, gold accent.
 export const colors = {
-  background: "#161616",
-  deep: "#070707",
-  surface: "#0F0F0F", // recessed (inputs, wells)
-  surfaceAlt: "#1F1F1F", // card base
-  surfaceElevated: "#242424", // elevated / hover
+  background: "#ffffff",
+  deep: "#111111",
+  surface: "#ffffff", // cards
+  surfaceAlt: "#f5f5f6", // recessed (inputs, wells)
+  surfaceElevated: "#f0f0f1", // hover/pressed
 
-  warmSurface1: "#1B100A",
-  warmSurface2: "#281D17",
-  warmSurface3: "#281F1A",
-  warmSurface4: "#382E29",
+  border: "#e5e7eb",
+  borderSoft: "#f0f0f1",
+  borderStrong: "#d1d5db",
 
-  border: "rgba(255,255,255,0.10)",
-  borderSoft: "rgba(255,255,255,0.06)",
-  borderStrong: "rgba(255,255,255,0.10)",
+  textPrimary: "#111111",
+  textSecondary: "#6b7280",
+  textMuted: "#9ca3af",
 
-  textPrimary: "#ffffff",
-  textSecondary: "#a3a3a3",
-  textMuted: "#737373",
+  // Primary CTA convention (black pill buttons, active nav/filter states)
+  primary: "#111111",
+  primaryText: "#ffffff",
 
-  accent: "#26C090",
-  accentStrong: "#34D6A0", // hover/lighter
-  accentSoft: "rgba(38, 192, 144, 0.12)",
-  accentText: "#070707", // dark text on accent
+  // Accent convention (ratings, links, badges, highlight circles)
+  accent: "#f59e0b",
+  accentStrong: "#d97706", // hover/pressed
+  accentSoft: "rgba(245, 158, 11, 0.12)",
+  accentText: "#111111", // dark text on accent
 
   actionBlue: "#1d64f2",
-  success: "#26C090",
-  danger: "#f43f5e",
+  success: "#10b981",
+  danger: "#ef4444",
   warning: "#f59e0b",
 
   white: "#ffffff",
 };
 
 export const gradients = {
-  hero: ["#1F1F1F", "#161616", "#070707"] as const,
-  accent: ["#26C090", "#1FA87C", "#26C090"] as const,
+  hero: ["#ffffff", "#fafafa", "#ffffff"] as const,
+  accent: ["#f59e0b", "#d97706", "#f59e0b"] as const,
 };
 
 export const radii = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 };

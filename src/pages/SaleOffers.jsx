@@ -118,82 +118,82 @@ export default function SaleOffersPage() {
     }, [offer]);
 
     return (
-      <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
+      <Card className="border-gray-200 bg-gray-50 backdrop-blur shadow-lg">
         <CardContent className="p-6">
           <div className="flex items-start justify-between mb-4">
             <div>
               <Badge className={
-                offer.status === 'pending' ? 'bg-[#26C090] text-black' :
+                offer.status === 'pending' ? 'bg-gray-900 text-white' :
                 offer.status === 'accepted' ? 'bg-emerald-500 text-white' :
-                'bg-slate-600 text-white'
+                'bg-slate-600 text-gray-900'
               }>
                 {offer.status}
               </Badge>
-              <p className="text-sm text-neutral-400 mt-2">
+              <p className="text-sm text-gray-500 mt-2">
                 {new Date(offer.created_date).toLocaleDateString()}
               </p>
             </div>
             {offer.status === 'pending' ? (
-              <Clock className="w-5 h-5 text-[#26C090]" />
+              <Clock className="w-5 h-5 text-amber-500" />
             ) : offer.status === 'accepted' ? (
-              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
             ) : (
-              <XCircle className="w-5 h-5 text-neutral-400" />
+              <XCircle className="w-5 h-5 text-gray-500" />
             )}
           </div>
 
           <div className="space-y-4">
             {vehicle && (
               <div>
-                <p className="font-bold text-white text-lg">
+                <p className="font-bold text-gray-900 text-lg">
                   {vehicle.year} {vehicle.make} {vehicle.model}
                 </p>
-                <p className="text-neutral-400">Asking: ${vehicle.asking_price?.toLocaleString()}</p>
+                <p className="text-gray-500">Asking: ${vehicle.asking_price?.toLocaleString()}</p>
               </div>
             )}
 
-            <div className="border-t border-white/10 pt-4">
-              <p className="text-sm font-medium text-neutral-400 mb-1">Offer Amount:</p>
-              <p className="text-2xl font-bold text-[#26C090]">
+            <div className="border-t border-gray-200 pt-4">
+              <p className="text-sm font-medium text-gray-500 mb-1">Offer Amount:</p>
+              <p className="text-2xl font-bold text-amber-500">
                 ${offer.offer_amount?.toLocaleString()}
               </p>
             </div>
 
-            <div className="border-t border-white/10 pt-4">
-              <p className="text-sm font-medium text-neutral-400 mb-2">Message:</p>
-              <p className="text-neutral-400">{offer.message}</p>
+            <div className="border-t border-gray-200 pt-4">
+              <p className="text-sm font-medium text-gray-500 mb-2">Message:</p>
+              <p className="text-gray-500">{offer.message}</p>
             </div>
 
             {offer.response_message && (
-              <div className="border-t border-white/10 pt-4">
-                <p className="text-sm font-medium text-neutral-400 mb-2">Response:</p>
-                <p className="text-neutral-400">{offer.response_message}</p>
+              <div className="border-t border-gray-200 pt-4">
+                <p className="text-sm font-medium text-gray-500 mb-2">Response:</p>
+                <p className="text-gray-500">{offer.response_message}</p>
               </div>
             )}
 
             {isSeller && offer.status === 'pending' && (
               selectedOffer?.id === offer.id ? (
-                <div className="border-t border-white/10 pt-4 space-y-4">
+                <div className="border-t border-gray-200 pt-4 space-y-4">
                   <div>
-                    <Label className="text-neutral-400">Counter Offer Amount</Label>
+                    <Label className="text-gray-500">Counter Offer Amount</Label>
                     <div className="relative mt-1">
-                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-400">$</span>
+                      <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-500">$</span>
                       <Input
                         type="number"
                         value={counterOffer}
                         onChange={(e) => setCounterOffer(e.target.value)}
                         placeholder="Enter amount"
-                        className="pl-8 bg-[#1F1F1F] border-white/10 text-white"
+                        className="pl-8 bg-gray-50 border-gray-200 text-gray-900"
                       />
                     </div>
                   </div>
                   <div>
-                    <Label className="text-neutral-400">Response Message</Label>
+                    <Label className="text-gray-500">Response Message</Label>
                     <Textarea
                       value={responseMessage}
                       onChange={(e) => setResponseMessage(e.target.value)}
                       placeholder="Optional message..."
-                      className="mt-1 bg-[#1F1F1F] border-white/10 text-white"
+                      className="mt-1 bg-gray-50 border-gray-200 text-gray-900"
                       rows={3}
                     />
                   </div>
@@ -201,14 +201,14 @@ export default function SaleOffersPage() {
                     <Button
                       variant="outline"
                       onClick={() => setSelectedOffer(null)}
-                      className="flex-1 border-white/10 text-white"
+                      className="flex-1 border-gray-200 text-gray-900"
                     >
                       Cancel
                     </Button>
                     <Button
                       onClick={() => handleCounterOffer(offer)}
                       disabled={respondToOfferMutation.isPending}
-                      className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]"
+                      className="flex-1 bg-gray-900 hover:bg-black"
                     >
                       Send Counter
                     </Button>
@@ -237,7 +237,7 @@ export default function SaleOffersPage() {
                     variant="outline"
                     onClick={() => setSelectedOffer(offer)}
                     disabled={respondToOfferMutation.isPending}
-                    className="flex-1 border-white/10 text-white hover:bg-[#242424]"
+                    className="flex-1 border-gray-200 text-gray-900 hover:bg-gray-100"
                   >
                     <DollarSign className="w-4 h-4 mr-2" />
                     Counter Offer
@@ -256,7 +256,7 @@ export default function SaleOffersPage() {
 
             {offer.status === 'accepted' && (
               <Alert className="border-emerald-500 bg-emerald-900/20">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <AlertDescription className="text-emerald-300">
                   Offer accepted! Check Sale Agreements to complete the transaction.
                 </AlertDescription>
@@ -269,19 +269,19 @@ export default function SaleOffersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Sale Offers</h1>
-          <p className="text-neutral-400 text-lg">Manage your buying and selling negotiations</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Sale Offers</h1>
+          <p className="text-gray-500 text-lg">Manage your buying and selling negotiations</p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-8 bg-[#1F1F1F] backdrop-blur shadow-lg">
-            <TabsTrigger value="received" className="px-8 data-[state=active]:bg-[#26C090] data-[state=active]:text-black">
+          <TabsList className="mb-8 bg-gray-50 backdrop-blur shadow-lg">
+            <TabsTrigger value="received" className="px-8 data-[state=active]:bg-gray-900 data-[state=active]:text-white">
               Received ({receivedOffers.length})
             </TabsTrigger>
-            <TabsTrigger value="sent" className="px-8 data-[state=active]:bg-[#26C090] data-[state=active]:text-black">
+            <TabsTrigger value="sent" className="px-8 data-[state=active]:bg-gray-900 data-[state=active]:text-white">
               Sent ({sentOffers.length})
             </TabsTrigger>
           </TabsList>
@@ -289,14 +289,14 @@ export default function SaleOffersPage() {
           <TabsContent value="received">
             {receivedLoading ? (
               <div className="grid md:grid-cols-2 gap-6">
-                {[1, 2].map(i => <Skeleton key={i} className="h-96 bg-[#242424]" />)}
+                {[1, 2].map(i => <Skeleton key={i} className="h-96 bg-gray-100" />)}
               </div>
             ) : receivedOffers.length === 0 ? (
-              <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
+              <Card className="border-gray-200 bg-gray-50 backdrop-blur shadow-lg">
                 <CardContent className="p-16 text-center">
                   <FileText className="w-16 h-16 text-slate-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">No Offers Received</h3>
-                  <p className="text-neutral-400">When buyers are interested in your vehicles, offers will appear here</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">No Offers Received</h3>
+                  <p className="text-gray-500">When buyers are interested in your vehicles, offers will appear here</p>
                 </CardContent>
               </Card>
             ) : (
@@ -311,14 +311,14 @@ export default function SaleOffersPage() {
           <TabsContent value="sent">
             {sentLoading ? (
               <div className="grid md:grid-cols-2 gap-6">
-                {[1, 2].map(i => <Skeleton key={i} className="h-96 bg-[#242424]" />)}
+                {[1, 2].map(i => <Skeleton key={i} className="h-96 bg-gray-100" />)}
               </div>
             ) : sentOffers.length === 0 ? (
-              <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
+              <Card className="border-gray-200 bg-gray-50 backdrop-blur shadow-lg">
                 <CardContent className="p-16 text-center">
                   <FileText className="w-16 h-16 text-slate-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">No Offers Sent</h3>
-                  <p className="text-neutral-400">Browse the marketplace and make your first offer</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">No Offers Sent</h3>
+                  <p className="text-gray-500">Browse the marketplace and make your first offer</p>
                 </CardContent>
               </Card>
             ) : (

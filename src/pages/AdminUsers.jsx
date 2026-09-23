@@ -112,18 +112,18 @@ You now have full access to your account.`,
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">User Management</h1>
-          <p className="text-neutral-400 text-lg">Manage user accounts and permissions</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">User Management</h1>
+          <p className="text-gray-500 text-lg">Manage user accounts and permissions</p>
         </div>
 
         <Card className="border-none shadow-lg mb-6">
           <CardContent className="p-6">
             <div className="flex gap-4">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-500 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
                   placeholder="Search by name or email..."
                   value={searchTerm}
@@ -153,11 +153,11 @@ You now have full access to your account.`,
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-lg font-bold text-white">{targetUser.full_name || 'Unnamed User'}</h3>
+                      <h3 className="text-lg font-bold text-gray-900">{targetUser.full_name || 'Unnamed User'}</h3>
                       <Badge className={
                         targetUser.account_status === 'active' ? 'bg-emerald-100 text-emerald-800' :
                         targetUser.account_status === 'suspended' ? 'bg-red-100 text-red-800' :
-                        'bg-[#242424] text-neutral-200'
+                        'bg-gray-100 text-neutral-200'
                       }>
                         {targetUser.account_status || 'active'}
                       </Badge>
@@ -168,24 +168,24 @@ You now have full access to your account.`,
                         </Badge>
                       )}
                     </div>
-                    <p className="text-neutral-400 mb-3">{targetUser.email}</p>
+                    <p className="text-gray-500 mb-3">{targetUser.email}</p>
                     
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                       <div>
-                        <p className="text-neutral-500">Exchange</p>
-                        <p className="font-medium text-white">{targetUser.membership_status || 'None'}</p>
+                        <p className="text-gray-400">Exchange</p>
+                        <p className="font-medium text-gray-900">{targetUser.membership_status || 'None'}</p>
                       </div>
                       <div>
-                        <p className="text-neutral-500">Marketplace</p>
-                        <p className="font-medium text-white">{targetUser.marketplace_membership_status || 'None'}</p>
+                        <p className="text-gray-400">Marketplace</p>
+                        <p className="font-medium text-gray-900">{targetUser.marketplace_membership_status || 'None'}</p>
                       </div>
                       <div>
-                        <p className="text-neutral-500">Customer ID (Exchange)</p>
-                        <p className="font-medium text-white">{targetUser.customer_id_exchange || 'N/A'}</p>
+                        <p className="text-gray-400">Customer ID (Exchange)</p>
+                        <p className="font-medium text-gray-900">{targetUser.customer_id_exchange || 'N/A'}</p>
                       </div>
                       <div>
-                        <p className="text-neutral-500">Customer ID (Marketplace)</p>
-                        <p className="font-medium text-white">{targetUser.customer_id_marketplace || 'N/A'}</p>
+                        <p className="text-gray-400">Customer ID (Marketplace)</p>
+                        <p className="font-medium text-gray-900">{targetUser.customer_id_marketplace || 'N/A'}</p>
                       </div>
                     </div>
 

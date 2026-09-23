@@ -93,15 +93,15 @@ export default function VehicleHistoryReportModal({
           <div className="space-y-6 pt-4">
             
             {/* Top Score Hub */}
-            <div className="bg-slate-950 text-white rounded-[24px] p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="bg-slate-950 text-gray-900 rounded-[24px] p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="space-y-1 text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <Award className="w-5 h-5 text-[#26C090]" />
+                  <Award className="w-5 h-5 text-amber-500" />
                   <span className="text-sm font-bold uppercase tracking-wider text-slate-300">
                     Parity Safety & Title Score
                   </span>
                 </div>
-                <div className="text-3xl sm:text-4xl font-black text-white">
+                <div className="text-3xl sm:text-4xl font-black text-gray-900">
                   {report.safetyScore} / 100
                 </div>
                 <p className="text-xs text-slate-400">
@@ -112,15 +112,15 @@ export default function VehicleHistoryReportModal({
               <div className="flex items-center gap-4 text-center">
                 <div className="bg-slate-900 px-4 py-3 rounded-2xl border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Owners</span>
-                  <span className="text-lg font-black text-emerald-400">{report.ownershipHistory.ownersCount}</span>
+                  <span className="text-lg font-black text-emerald-600">{report.ownershipHistory.ownersCount}</span>
                 </div>
                 <div className="bg-slate-900 px-4 py-3 rounded-2xl border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Accidents</span>
-                  <span className="text-lg font-black text-emerald-400">{report.accidentHistory.accidentsReported}</span>
+                  <span className="text-lg font-black text-emerald-600">{report.accidentHistory.accidentsReported}</span>
                 </div>
                 <div className="bg-slate-900 px-4 py-3 rounded-2xl border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Recalls</span>
-                  <span className="text-lg font-black text-emerald-400">0</span>
+                  <span className="text-lg font-black text-emerald-600">0</span>
                 </div>
               </div>
             </div>

@@ -208,28 +208,28 @@ export default function BrowsePage() {
   const paginatedVehicles = filteredVehicles.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   return (
-    <div className="min-h-screen bg-[#161616] text-white p-4 sm:p-8 space-y-8">
+    <div className="min-h-screen bg-white text-gray-900 p-4 sm:p-8 space-y-8">
       <div className="max-w-7xl mx-auto space-y-8">
 
         {/* Page Hero Header */}
-        <div className="relative p-6 sm:p-10 bg-gradient-to-br from-white/[0.06] via-white/[0.03] to-transparent backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#26C090]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="relative p-6 sm:p-10 bg-gradient-to-br from-gray-50 via-white to-transparent backdrop-blur-xl border border-gray-200 rounded-3xl overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
           
           <div className="relative z-10 max-w-3xl space-y-3">
             <div className="flex items-center gap-2">
-              <Badge className="bg-[#26C090] text-gray-900 font-black px-3 py-1">
+              <Badge className="bg-gray-900 text-white font-black px-3 py-1">
                 <Repeat className="w-3.5 h-3.5 mr-1" /> DEDICATED CAR EXCHANGE
               </Badge>
-              <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-xs">
+              <Badge className="bg-emerald-500/10 text-emerald-700 border-emerald-500/30 text-xs">
                 Bonded Escrow Protected
               </Badge>
             </div>
             
-            <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight">
               Vehicle-to-Vehicle Exchange Marketplace
             </h1>
             
-            <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
+            <p className="text-gray-500 text-sm sm:text-base leading-relaxed">
               Trade your car directly with verified owners. Discover matching swap partners, lock in agreed cash parity, and execute digital legally binding contracts.
             </p>
           </div>
@@ -248,13 +248,13 @@ export default function BrowsePage() {
 
           <div className="lg:col-span-4 flex items-center gap-3">
             <Select value={sortBy} onValueChange={(val) => setSortBy(val)}>
-              <SelectTrigger className="bg-[#1F1F1F] border-white/10 text-white rounded-2xl py-5 text-xs font-semibold">
+              <SelectTrigger className="bg-gray-50 border-gray-200 text-gray-900 rounded-2xl py-5 text-xs font-semibold">
                 <div className="flex items-center gap-2">
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#26C090]" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-amber-500" />
                   <SelectValue placeholder="Sort By" />
                 </div>
               </SelectTrigger>
-              <SelectContent className="bg-[#0F0F0F] border-white/10 text-white">
+              <SelectContent className="bg-white border-gray-200 text-gray-900">
                 <SelectItem value="date_newest">Newest Swaps First</SelectItem>
                 <SelectItem value="price_high">Highest Swap Value</SelectItem>
                 <SelectItem value="price_low">Lowest Swap Value</SelectItem>
@@ -264,7 +264,7 @@ export default function BrowsePage() {
             </Select>
 
             <Link to="/AllMyListings">
-              <Button className="bg-[#26C090] hover:bg-[#1FA87C] text-gray-900 font-bold text-xs py-5 rounded-2xl whitespace-nowrap shadow-md shadow-[#26C090]/20">
+              <Button className="bg-gray-900 hover:bg-black text-white font-bold text-xs py-5 rounded-2xl whitespace-nowrap shadow-md shadow-gray-900/20">
                 + List My Vehicle
               </Button>
             </Link>
@@ -287,25 +287,25 @@ export default function BrowsePage() {
 
           {/* Vehicle Grid & Pagination */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="flex items-center justify-between text-xs text-neutral-500 border-b border-white/10 pb-3">
-              <span>Showing <strong className="text-white">{filteredVehicles.length}</strong> available vehicle swaps</span>
+            <div className="flex items-center justify-between text-xs text-gray-400 border-b border-gray-200 pb-3">
+              <span>Showing <strong className="text-gray-900">{filteredVehicles.length}</strong> available vehicle swaps</span>
               <span>Page {currentPage} of {totalPages}</span>
             </div>
 
             {isLoading ? (
               <div className="grid sm:grid-cols-2 gap-6">
                 {[1, 2, 3, 4].map(i => (
-                  <Skeleton key={i} className="h-96 rounded-3xl bg-[#1F1F1F]" />
+                  <Skeleton key={i} className="h-96 rounded-3xl bg-gray-50" />
                 ))}
               </div>
             ) : paginatedVehicles.length === 0 ? (
-              <div className="p-16 bg-[#1F1F1F] border border-white/10 rounded-3xl text-center space-y-4">
-                <Repeat className="w-12 h-12 text-white/10 mx-auto" />
-                <h3 className="text-xl font-bold text-white">No Matching Swap Listings Found</h3>
-                <p className="text-xs text-neutral-500 max-w-md mx-auto">
+              <div className="p-16 bg-gray-50 border border-gray-200 rounded-3xl text-center space-y-4">
+                <Repeat className="w-12 h-12 text-gray-900/10 mx-auto" />
+                <h3 className="text-xl font-bold text-gray-900">No Matching Swap Listings Found</h3>
+                <p className="text-xs text-gray-400 max-w-md mx-auto">
                   Try adjusting your make/model or distance criteria, or reset all filters to explore the entire active exchange garage.
                 </p>
-                <Button onClick={handleResetFilters} className="bg-[#26C090] hover:bg-[#1FA87C] text-gray-900 font-bold text-xs">
+                <Button onClick={handleResetFilters} className="bg-gray-900 hover:bg-black text-white font-bold text-xs">
                   Reset All Filters
                 </Button>
               </div>
@@ -319,13 +319,13 @@ export default function BrowsePage() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 pt-6 border-t border-white/10">
+              <div className="flex items-center justify-center gap-2 pt-6 border-t border-gray-200">
                 <Button
                   variant="outline"
                   size="sm"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                  className="border-white/10 text-neutral-400 hover:text-white rounded-xl"
+                  className="border-gray-200 text-gray-500 hover:text-gray-900 rounded-xl"
                 >
                   Previous
                 </Button>
@@ -336,8 +336,8 @@ export default function BrowsePage() {
                     onClick={() => setCurrentPage(pg)}
                     className={`rounded-xl font-bold text-xs h-9 w-9 ${
                       currentPage === pg 
-                        ? 'bg-[#26C090] text-gray-900' 
-                        : 'bg-[#1F1F1F] border border-white/10 text-neutral-500 hover:text-white'
+                        ? 'bg-gray-900 text-white' 
+                        : 'bg-gray-50 border border-gray-200 text-gray-400 hover:text-gray-900'
                     }`}
                   >
                     {pg}
@@ -348,7 +348,7 @@ export default function BrowsePage() {
                   size="sm"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                  className="border-white/10 text-neutral-400 hover:text-white rounded-xl"
+                  className="border-gray-200 text-gray-500 hover:text-gray-900 rounded-xl"
                 >
                   Next
                 </Button>

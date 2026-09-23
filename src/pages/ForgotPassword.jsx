@@ -88,9 +88,9 @@ export default function ForgotPasswordPage() {
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-3 mb-3">
             <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 p-2" />
-            <span className="text-2xl font-bold text-white tracking-wide">{BRAND_NAME}</span>
+            <span className="text-2xl font-bold text-gray-900 tracking-wide">{BRAND_NAME}</span>
           </Link>
-          <h1 className="text-2xl font-extrabold text-white">Reset Your Password</h1>
+          <h1 className="text-2xl font-extrabold text-gray-900">Reset Your Password</h1>
           <p className="text-slate-400 text-xs mt-1">Recover secure access to your SwapeX garage and messages.</p>
         </div>
 
@@ -115,17 +115,17 @@ export default function ForgotPasswordPage() {
                       placeholder="you@email.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                      className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                     />
                   </div>
                 </div>
 
-                <Button type="submit" disabled={loading} className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
+                <Button type="submit" disabled={loading} className="w-full bg-gray-900 hover:bg-black text-white font-bold py-5 rounded-xl">
                   {loading ? "Sending..." : "Send Verification Code"}
                 </Button>
 
                 <div className="text-center pt-2">
-                  <Link to="/Login" className="inline-flex items-center text-xs text-slate-400 hover:text-white">
+                  <Link to="/Login" className="inline-flex items-center text-xs text-slate-400 hover:text-gray-900">
                     <ArrowLeft className="w-3.5 h-3.5 mr-1" /> Back to Login
                   </Link>
                 </div>
@@ -136,8 +136,8 @@ export default function ForgotPasswordPage() {
             {step === 2 && (
               <form onSubmit={handleVerifyCode} className="space-y-4">
                 <div className="text-center mb-4">
-                  <KeyRound className="w-10 h-10 text-[#26C090] mx-auto mb-2" />
-                  <p className="text-xs text-slate-400">Enter the 6-digit code sent to <span className="text-white font-medium">{email}</span></p>
+                  <KeyRound className="w-10 h-10 text-amber-500 mx-auto mb-2" />
+                  <p className="text-xs text-slate-400">Enter the 6-digit code sent to <span className="text-gray-900 font-medium">{email}</span></p>
                 </div>
 
                 <div>
@@ -149,20 +149,20 @@ export default function ForgotPasswordPage() {
                     placeholder="739102"
                     value={verificationCode}
                     onChange={(e) => setVerificationCode(e.target.value)}
-                    className="bg-slate-950 border-slate-800 text-center tracking-[0.5em] text-xl font-mono text-[#26C090] py-5 rounded-xl"
+                    className="bg-slate-950 border-slate-800 text-center tracking-[0.5em] text-xl font-mono text-amber-500 py-5 rounded-xl"
                   />
                 </div>
 
                 <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-center">
-                  <p className="text-[11px] text-slate-400">💡 Demo bypass code: <span className="font-mono text-[#26C090] font-bold">739102</span></p>
+                  <p className="text-[11px] text-slate-400">💡 Demo bypass code: <span className="font-mono text-amber-500 font-bold">739102</span></p>
                 </div>
 
-                <Button type="submit" className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
+                <Button type="submit" className="w-full bg-gray-900 hover:bg-black text-white font-bold py-5 rounded-xl">
                   Verify Code
                 </Button>
 
                 <div className="text-center pt-2">
-                  <button type="button" onClick={() => setStep(1)} className="text-xs text-slate-400 hover:text-white">
+                  <button type="button" onClick={() => setStep(1)} className="text-xs text-slate-400 hover:text-gray-900">
                     Resend Code or Change Email
                   </button>
                 </div>
@@ -182,7 +182,7 @@ export default function ForgotPasswordPage() {
                       placeholder="••••••••"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                      className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                     />
                   </div>
                 </div>
@@ -197,12 +197,12 @@ export default function ForgotPasswordPage() {
                       placeholder="••••••••"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                      className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                     />
                   </div>
                 </div>
 
-                <Button type="submit" disabled={loading} className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
+                <Button type="submit" disabled={loading} className="w-full bg-gray-900 hover:bg-black text-white font-bold py-5 rounded-xl">
                   {loading ? "Updating Password..." : "Update Password & Login"}
                 </Button>
               </form>

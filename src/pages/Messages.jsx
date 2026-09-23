@@ -182,11 +182,11 @@ export default function MessagesPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Messages</h1>
-          <p className="text-neutral-400 text-lg">Real-time chat with your swap and sale partners</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Messages</h1>
+          <p className="text-gray-500 text-lg">Real-time chat with your swap and sale partners</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 h-[calc(100vh-200px)] min-h-[600px]">
@@ -198,7 +198,7 @@ export default function MessagesPage() {
                 <Badge>{conversations.length}</Badge>
               </CardTitle>
               <div className="relative mt-3">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <Input
                   placeholder="Search conversations..."
                   value={searchTerm}
@@ -210,8 +210,8 @@ export default function MessagesPage() {
             <CardContent className="p-0 flex-1 overflow-hidden">
               <ScrollArea className="h-full">
                 {filteredConversations.length === 0 ? (
-                  <div className="p-8 text-center text-neutral-500">
-                    <MessageSquare className="w-12 h-12 mx-auto mb-3 text-neutral-400" />
+                  <div className="p-8 text-center text-gray-400">
+                    <MessageSquare className="w-12 h-12 mx-auto mb-3 text-gray-500" />
                     <p>No conversations found</p>
                     <p className="text-sm mt-1">Start chatting from a vehicle listing or offer</p>
                   </div>
@@ -225,25 +225,25 @@ export default function MessagesPage() {
                         <button
                           key={conversation.id}
                           onClick={() => setSelectedConversation(conversation)}
-                          className={`w-full text-left p-4 hover:bg-[#242424] transition-colors border-b border-white/10 ${
-                            isSelected ? 'bg-[#26C090]/10 border-l-4 border-l-[#26C090]' : ''
+                          className={`w-full text-left p-4 hover:bg-gray-100 transition-colors border-b border-gray-200 ${
+                            isSelected ? 'bg-amber-400/10 border-l-4 border-l-amber-500' : ''
                           }`}
                         >
                           <div className="flex items-start gap-3">
-                            <div className="w-10 h-10 bg-gradient-to-br from-[#26C090] to-[#1FA87C] rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold">
+                            <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center flex-shrink-0 text-gray-900 font-bold">
                               {conversation.otherUserEmail?.[0]?.toUpperCase() || 'U'}
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between mb-1">
-                                <p className={`font-medium text-white truncate ${unreadCount > 0 ? 'font-bold' : ''}`}>
+                                <p className={`font-medium text-gray-900 truncate ${unreadCount > 0 ? 'font-bold' : ''}`}>
                                   {conversation.otherUserEmail}
                                 </p>
-                                <span className="text-xs text-neutral-500 flex-shrink-0">
+                                <span className="text-xs text-gray-400 flex-shrink-0">
                                   {formatLastMessageTime(conversation.lastMessageTime)}
                                 </span>
                               </div>
                               <div className="flex items-center justify-between">
-                                <p className={`text-sm truncate ${unreadCount > 0 ? 'text-white font-medium' : 'text-neutral-500'}`}>
+                                <p className={`text-sm truncate ${unreadCount > 0 ? 'text-gray-900 font-medium' : 'text-gray-400'}`}>
                                   {getLastMessagePreview(conversation)}
                                 </p>
                                 <div className="flex items-center gap-2 flex-shrink-0 ml-2">
@@ -252,7 +252,7 @@ export default function MessagesPage() {
                                     {getTypeLabel(conversation.type)}
                                   </Badge>
                                   {unreadCount > 0 && (
-                                    <Badge className="bg-[#26C090] text-black text-xs min-w-[20px] h-5 flex items-center justify-center">
+                                    <Badge className="bg-gray-900 text-white text-xs min-w-[20px] h-5 flex items-center justify-center">
                                       {unreadCount}
                                     </Badge>
                                   )}
@@ -274,16 +274,16 @@ export default function MessagesPage() {
             {!selectedConversation ? (
               <CardContent className="p-16 text-center flex items-center justify-center h-full">
                 <div>
-                  <MessageSquare className="w-16 h-16 text-neutral-400 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">Select a Conversation</h3>
-                  <p className="text-neutral-400">Choose a conversation from the list to start messaging</p>
+                  <MessageSquare className="w-16 h-16 text-gray-500 mx-auto mb-4" />
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Select a Conversation</h3>
+                  <p className="text-gray-500">Choose a conversation from the list to start messaging</p>
                 </div>
               </CardContent>
             ) : (
               <>
                 <CardHeader className="border-b flex-shrink-0">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-[#26C090] to-[#1FA87C] rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="w-10 h-10 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-gray-900 font-bold">
                       {selectedConversation.otherUserEmail?.[0]?.toUpperCase() || 'U'}
                     </div>
                     <div className="flex-1">

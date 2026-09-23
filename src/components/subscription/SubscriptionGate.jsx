@@ -51,7 +51,7 @@ export default function SubscriptionGate({
     <Card className="border-amber-200 bg-amber-50">
       <CardContent className="p-6 text-center">
         <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-          <Lock className="w-6 h-6 text-[#1FA87C]" />
+          <Lock className="w-6 h-6 text-amber-600" />
         </div>
         <h3 className="text-lg font-bold text-slate-900 mb-2">
           {platform === 'exchange' ? 'Exchange Access Required' : 'Marketplace Access Required'}
@@ -65,7 +65,7 @@ export default function SubscriptionGate({
           </p>
         )}
         <Link to={createPageUrl("Pricing")}>
-          <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+          <Button className="bg-gray-900 hover:bg-black">
             View Plans
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>

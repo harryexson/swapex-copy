@@ -72,14 +72,14 @@ export default function AdminDisputes() {
       mediation: "bg-indigo-100 text-indigo-800",
       resolved: "bg-emerald-100 text-emerald-800",
       escalated: "bg-red-100 text-red-800",
-      closed: "bg-[#242424] text-neutral-200",
+      closed: "bg-gray-100 text-neutral-200",
     };
     return <Badge className={styles[status] || styles.open}>{status?.replace(/_/g, ' ')}</Badge>;
   };
 
   const getSeverityBadge = (severity) => {
     const styles = {
-      low: "bg-[#242424] text-neutral-400",
+      low: "bg-gray-100 text-gray-500",
       medium: "bg-amber-100 text-amber-700",
       high: "bg-orange-100 text-orange-700",
       critical: "bg-red-100 text-red-700",
@@ -127,15 +127,15 @@ export default function AdminDisputes() {
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-              <Scale className="w-8 h-8 text-[#1FA87C]" />
+            <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+              <Scale className="w-8 h-8 text-amber-600" />
               Dispute Resolution Center
             </h1>
-            <p className="text-neutral-400 mt-1">Manage and resolve user conflicts</p>
+            <p className="text-gray-500 mt-1">Manage and resolve user conflicts</p>
           </div>
         </div>
 
@@ -152,14 +152,14 @@ export default function AdminDisputes() {
               </div>
             </CardContent>
           </Card>
-          <Card className="border-none shadow-lg bg-[#26C090]/10">
+          <Card className="border-none shadow-lg bg-amber-400/10">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-[#1FA87C] font-medium">Under Review</p>
+                  <p className="text-sm text-amber-600 font-medium">Under Review</p>
                   <p className="text-3xl font-bold text-amber-900">{stats.underReview}</p>
                 </div>
-                <Clock className="w-10 h-10 text-[#26C090]" />
+                <Clock className="w-10 h-10 text-amber-500" />
               </div>
             </CardContent>
           </Card>
@@ -192,7 +192,7 @@ export default function AdminDisputes() {
           <CardContent className="p-4">
             <div className="flex gap-4 items-center">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <Input
                   placeholder="Search by title, user email, or dispute number..."
                   value={searchTerm}
@@ -232,7 +232,7 @@ export default function AdminDisputes() {
                     {[1,2,3].map(i => <Skeleton key={i} className="h-24" />)}
                   </div>
                 ) : filteredDisputes.length === 0 ? (
-                  <div className="text-center py-12 text-neutral-500">
+                  <div className="text-center py-12 text-gray-400">
                     <Scale className="w-12 h-12 mx-auto mb-4 opacity-50" />
                     <p>No disputes found</p>
                   </div>
@@ -245,21 +245,21 @@ export default function AdminDisputes() {
                           onClick={() => setSelectedDispute(dispute)}
                           className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                             selectedDispute?.id === dispute.id 
-                              ? 'border-[#26C090] bg-[#26C090]/10' 
-                              : 'border-white/10 hover:border-white/10 bg-[#1F1F1F]'
+                              ? 'border-amber-400 bg-amber-400/10' 
+                              : 'border-gray-200 hover:border-gray-200 bg-gray-50'
                           }`}
                         >
                           <div className="flex items-start justify-between mb-2">
                             <div>
-                              <p className="font-semibold text-white">{dispute.title}</p>
-                              <p className="text-xs text-neutral-500 font-mono">{dispute.dispute_number || dispute.id?.slice(0,8)}</p>
+                              <p className="font-semibold text-gray-900">{dispute.title}</p>
+                              <p className="text-xs text-gray-400 font-mono">{dispute.dispute_number || dispute.id?.slice(0,8)}</p>
                             </div>
                             <div className="flex gap-2">
                               {getSeverityBadge(dispute.severity)}
                               {getStatusBadge(dispute.status)}
                             </div>
                           </div>
-                          <div className="flex items-center gap-4 text-sm text-neutral-400">
+                          <div className="flex items-center gap-4 text-sm text-gray-500">
                             <span className="flex items-center gap-1">
                               <User className="w-3 h-3" />
                               {dispute.reporter_email?.split('@')[0]}
@@ -268,7 +268,7 @@ export default function AdminDisputes() {
                             <span>{dispute.reported_user_email?.split('@')[0]}</span>
                             <Badge variant="outline" className="ml-auto">{dispute.category?.replace(/_/g, ' ')}</Badge>
                           </div>
-                          <p className="text-xs text-neutral-500 mt-2">
+                          <p className="text-xs text-gray-400 mt-2">
                             {new Date(dispute.created_date).toLocaleDateString()}
                             {dispute.assigned_to && ` • Assigned to ${dispute.assigned_to.split('@')[0]}`}
                           </p>
@@ -294,7 +294,7 @@ export default function AdminDisputes() {
                 <CardContent className="p-6">
                   <div className="space-y-4">
                     <div>
-                      <h3 className="font-bold text-white text-lg">{selectedDispute.title}</h3>
+                      <h3 className="font-bold text-gray-900 text-lg">{selectedDispute.title}</h3>
                       <div className="flex gap-2 mt-2">
                         {getSeverityBadge(selectedDispute.severity)}
                         <Badge variant="outline">{selectedDispute.transaction_type}</Badge>
@@ -302,27 +302,27 @@ export default function AdminDisputes() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4 p-4 bg-[#161616] rounded-lg">
+                    <div className="grid grid-cols-2 gap-4 p-4 bg-white rounded-lg">
                       <div>
-                        <p className="text-xs text-neutral-500">Reporter</p>
+                        <p className="text-xs text-gray-400">Reporter</p>
                         <p className="font-medium text-sm">{selectedDispute.reporter_email}</p>
                       </div>
                       <div>
-                        <p className="text-xs text-neutral-500">Reported User</p>
+                        <p className="text-xs text-gray-400">Reported User</p>
                         <p className="font-medium text-sm">{selectedDispute.reported_user_email}</p>
                       </div>
                     </div>
 
                     <div>
-                      <p className="text-xs text-neutral-500 mb-1">Description</p>
-                      <p className="text-sm text-neutral-400 bg-[#161616] p-3 rounded-lg">
+                      <p className="text-xs text-gray-400 mb-1">Description</p>
+                      <p className="text-sm text-gray-500 bg-white p-3 rounded-lg">
                         {selectedDispute.description}
                       </p>
                     </div>
 
                     {selectedDispute.evidence?.length > 0 && (
                       <div>
-                        <p className="text-xs text-neutral-500 mb-2">Evidence ({selectedDispute.evidence.length} files)</p>
+                        <p className="text-xs text-gray-400 mb-2">Evidence ({selectedDispute.evidence.length} files)</p>
                         <div className="flex flex-wrap gap-2">
                           {selectedDispute.evidence.map((e, i) => (
                             <a key={i} href={e.url} target="_blank" rel="noreferrer" className="text-blue-600 text-sm underline">
@@ -335,12 +335,12 @@ export default function AdminDisputes() {
 
                     {selectedDispute.timeline?.length > 0 && (
                       <div>
-                        <p className="text-xs text-neutral-500 mb-2">Timeline</p>
+                        <p className="text-xs text-gray-400 mb-2">Timeline</p>
                         <div className="space-y-2 max-h-40 overflow-y-auto">
                           {selectedDispute.timeline.map((t, i) => (
-                            <div key={i} className="text-xs p-2 bg-[#161616] rounded">
+                            <div key={i} className="text-xs p-2 bg-white rounded">
                               <p className="font-medium">{t.action}</p>
-                              <p className="text-neutral-500">{new Date(t.timestamp).toLocaleString()}</p>
+                              <p className="text-gray-400">{new Date(t.timestamp).toLocaleString()}</p>
                             </div>
                           ))}
                         </div>
@@ -379,7 +379,7 @@ export default function AdminDisputes() {
               </Card>
             ) : (
               <Card className="border-none shadow-lg">
-                <CardContent className="p-12 text-center text-neutral-500">
+                <CardContent className="p-12 text-center text-gray-400">
                   <Eye className="w-12 h-12 mx-auto mb-4 opacity-50" />
                   <p>Select a dispute to view details</p>
                 </CardContent>

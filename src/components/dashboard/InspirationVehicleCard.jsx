@@ -127,7 +127,7 @@ export default function InspirationVehicleCard({
       transition={{ duration: 0.25 }}
       className="h-full"
     >
-      <div className="bg-[#1F1F1F] rounded-[28px] p-4 sm:p-5 border border-white/10 shadow-[0_4px_25px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.09)] transition-all duration-300 flex flex-col justify-between h-full group">
+      <div className="bg-gray-50 rounded-[28px] p-4 sm:p-5 border border-gray-200 shadow-[0_4px_25px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.09)] transition-all duration-300 flex flex-col justify-between h-full group">
         
         {/* Top: Image Section with Pagination & Badges */}
         <div>
@@ -158,7 +158,7 @@ export default function InspirationVehicleCard({
                   Verified
                 </Badge>
               ) : (
-                <Badge className="bg-[#1F1F1F]/90 hover:bg-[#1F1F1F] text-white backdrop-blur-sm border-none font-semibold text-xs px-2.5 py-0.5 rounded-full shadow-sm">
+                <Badge className="bg-gray-50/90 hover:bg-gray-50 text-gray-900 backdrop-blur-sm border-none font-semibold text-xs px-2.5 py-0.5 rounded-full shadow-sm">
                   {vehicle.year}
                 </Badge>
               )}
@@ -169,14 +169,14 @@ export default function InspirationVehicleCard({
               <div className="opacity-0 group-hover/img:opacity-100 transition-opacity duration-200">
                 <button
                   onClick={prevPhoto}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#1F1F1F]/80 hover:bg-[#1F1F1F] text-neutral-400 shadow-md flex items-center justify-center backdrop-blur-sm transition-all"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gray-50/80 hover:bg-gray-50 text-gray-500 shadow-md flex items-center justify-center backdrop-blur-sm transition-all"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={nextPhoto}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#1F1F1F]/80 hover:bg-[#1F1F1F] text-neutral-400 shadow-md flex items-center justify-center backdrop-blur-sm transition-all"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-gray-50/80 hover:bg-gray-50 text-gray-500 shadow-md flex items-center justify-center backdrop-blur-sm transition-all"
                   aria-label="Next image"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -197,8 +197,8 @@ export default function InspirationVehicleCard({
                     }}
                     className={`h-1.5 rounded-full transition-all duration-300 ${
                       activePhotoIndex === idx 
-                        ? "w-4 bg-[#1F1F1F]" 
-                        : "w-1.5 bg-[#1F1F1F]/50 hover:bg-[#1F1F1F]/80"
+                        ? "w-4 bg-gray-50" 
+                        : "w-1.5 bg-gray-50/50 hover:bg-gray-50/80"
                     }`}
                     aria-label={`Go to slide ${idx + 1}`}
                   />
@@ -209,12 +209,12 @@ export default function InspirationVehicleCard({
 
           {/* Title & Trim Info */}
           <div className="mt-4">
-            <Link to={detailUrl} className="block group-hover:text-[#1FA87C] transition-colors">
-              <h3 className="text-xl font-bold text-white leading-tight">
+            <Link to={detailUrl} className="block group-hover:text-amber-600 transition-colors">
+              <h3 className="text-xl font-bold text-gray-900 leading-tight">
                 {vehicle.year} {vehicle.make} {vehicle.model}
               </h3>
             </Link>
-            <p className="text-xs text-neutral-500 font-medium mt-0.5 capitalize">
+            <p className="text-xs text-gray-400 font-medium mt-0.5 capitalize">
               {trimOrBody}
             </p>
           </div>
@@ -226,7 +226,7 @@ export default function InspirationVehicleCard({
               className={`flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-lg transition-all ${
                 inCompare 
                   ? "bg-blue-50 text-blue-700 border border-blue-200" 
-                  : "text-neutral-400 hover:text-white hover:bg-[#242424]"
+                  : "text-gray-500 hover:text-gray-900 hover:bg-gray-100"
               }`}
             >
               {inCompare ? (
@@ -247,7 +247,7 @@ export default function InspirationVehicleCard({
               className={`p-1.5 rounded-full transition-all ${
                 localFavorited 
                   ? "text-rose-500 bg-rose-50 hover:bg-rose-100" 
-                  : "text-neutral-500 hover:text-neutral-400 hover:bg-[#242424]"
+                  : "text-gray-400 hover:text-gray-500 hover:bg-gray-100"
               }`}
               aria-label="Toggle Wishlist"
             >
@@ -256,21 +256,21 @@ export default function InspirationVehicleCard({
           </div>
 
           {/* Specs Bar (clean rounded grey container) */}
-          <div className="mt-3.5 bg-[#1F1F1F] border border-white/10 rounded-xl px-3 py-2.5 grid grid-cols-3 gap-2 text-center text-neutral-400">
+          <div className="mt-3.5 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 grid grid-cols-3 gap-2 text-center text-gray-500">
             <div className="flex flex-col items-center justify-center gap-1">
-              <Fuel className="w-3.5 h-3.5 text-neutral-500" />
+              <Fuel className="w-3.5 h-3.5 text-gray-400" />
               <span className="text-[11px] font-medium capitalize truncate w-full">
                 {fuelType}
               </span>
             </div>
-            <div className="flex flex-col items-center justify-center gap-1 border-x border-white/10">
-              <Settings2 className="w-3.5 h-3.5 text-neutral-500" />
+            <div className="flex flex-col items-center justify-center gap-1 border-x border-gray-200">
+              <Settings2 className="w-3.5 h-3.5 text-gray-400" />
               <span className="text-[11px] font-medium capitalize truncate w-full">
                 {transmission}
               </span>
             </div>
             <div className="flex flex-col items-center justify-center gap-1">
-              <Users className="w-3.5 h-3.5 text-neutral-500" />
+              <Users className="w-3.5 h-3.5 text-gray-400" />
               <span className="text-[11px] font-medium truncate w-full">
                 {seats}
               </span>
@@ -279,44 +279,44 @@ export default function InspirationVehicleCard({
         </div>
 
         {/* Bottom Section: Pricing & Seller Footer */}
-        <div className="mt-4 pt-3 border-t border-white/10">
+        <div className="mt-4 pt-3 border-t border-gray-200">
           {/* Price & Est. Payment Grid */}
           <div className="grid grid-cols-2 gap-2 mb-3.5">
             <div>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-500 block">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-gray-400 block">
                 LIST PRICE
               </span>
-              <div className="text-xl font-extrabold text-white">
+              <div className="text-xl font-extrabold text-gray-900">
                 ${listPrice.toLocaleString()}
               </div>
-              <span className="text-[11px] text-neutral-500 line-through">
+              <span className="text-[11px] text-gray-400 line-through">
                 MSRP ${msrpPrice.toLocaleString()}
               </span>
             </div>
 
             <div className="text-right">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-500 inline-flex items-center gap-1 justify-end">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-gray-400 inline-flex items-center gap-1 justify-end">
                 EST. PAYMENT
-                <Info className="w-2.5 h-2.5 text-neutral-500" />
+                <Info className="w-2.5 h-2.5 text-gray-400" />
               </span>
-              <div className="text-xl font-extrabold text-white">
+              <div className="text-xl font-extrabold text-gray-900">
                 ${monthlyEst.toLocaleString()}
-                <span className="text-xs font-normal text-neutral-500">/mo</span>
+                <span className="text-xs font-normal text-gray-400">/mo</span>
               </div>
-              <span className="text-[11px] text-neutral-500 font-medium">
+              <span className="text-[11px] text-gray-400 font-medium">
                 {vehicle.type === 'marketplace' ? 'Finance' : 'Swap / Finance'}
               </span>
             </div>
           </div>
 
           {/* Seller / Dealer Info & Location */}
-          <div className="space-y-1 text-xs text-neutral-500">
+          <div className="space-y-1 text-xs text-gray-400">
             <div className="flex items-center gap-1.5 truncate">
-              <Building2 className="w-3.5 h-3.5 text-neutral-500 flex-shrink-0" />
-              <span className="font-medium text-neutral-400 truncate">{sellerName}</span>
+              <Building2 className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
+              <span className="font-medium text-gray-500 truncate">{sellerName}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[11px] text-neutral-500">
-              <MapPin className="w-3.5 h-3.5 text-neutral-500 flex-shrink-0" />
+            <div className="flex items-center gap-1.5 text-[11px] text-gray-400">
+              <MapPin className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
               <span>{locationCity} ({distanceMiles})</span>
             </div>
           </div>
@@ -324,7 +324,7 @@ export default function InspirationVehicleCard({
           {/* View Details / Action Button */}
           <div className="mt-3.5">
             <Link to={detailUrl}>
-              <Button className="w-full bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-xl text-xs font-semibold py-2.5 flex items-center justify-center gap-2 transition-colors">
+              <Button className="w-full bg-gray-900 hover:bg-black text-white rounded-xl text-xs font-semibold py-2.5 flex items-center justify-center gap-2 transition-colors">
                 <span>View Listing & Swap Options</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Button>

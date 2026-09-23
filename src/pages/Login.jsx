@@ -51,7 +51,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 selection:bg-[#26C090] selection:text-black">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 selection:bg-amber-400 selection:text-gray-900">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -64,11 +64,11 @@ export default function LoginPage() {
             <img
               src={SWAPEX_LOGO_URL}
               alt={BRAND_NAME}
-              className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 p-2 group-hover:border-[#26C090] transition-colors"
+              className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 p-2 group-hover:border-amber-400 transition-colors"
             />
-            <span className="text-2xl font-black text-white tracking-wide">{BRAND_NAME}</span>
+            <span className="text-2xl font-black text-gray-900 tracking-wide">{BRAND_NAME}</span>
           </Link>
-          <h1 className="text-2xl font-extrabold text-white">Sign In to Your Garage</h1>
+          <h1 className="text-2xl font-extrabold text-gray-900">Sign In to Your Garage</h1>
           <p className="text-slate-400 text-xs mt-1">Access verified swaps, sales, escrow agreements, and messages.</p>
         </div>
 
@@ -76,8 +76,8 @@ export default function LoginPage() {
         {import.meta.env.DEV && (
           <div className="mb-6 bg-slate-900/80 border border-slate-800 p-4 rounded-2xl">
             <div className="flex items-center gap-2 mb-2.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#26C090]" />
-              <span className="text-xs font-bold text-white uppercase tracking-wider">Quick Demo 1-Click Login (Dev Only)</span>
+              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+              <span className="text-xs font-bold text-gray-900 uppercase tracking-wider">Quick Demo 1-Click Login (Dev Only)</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {INITIAL_USERS.map((u) => (
@@ -85,10 +85,10 @@ export default function LoginPage() {
                   key={u.id}
                   type="button"
                   onClick={() => handleDemoLogin(u)}
-                  className="text-left p-2.5 bg-slate-950/80 hover:bg-[#26C090]/10 border border-slate-800 hover:border-[#26C090]/40 rounded-xl transition-all"
+                  className="text-left p-2.5 bg-slate-950/80 hover:bg-amber-400/10 border border-slate-800 hover:border-amber-400/40 rounded-xl transition-all"
                 >
-                  <p className="text-xs font-bold text-white truncate">{u.full_name}</p>
-                  <p className="text-[10px] text-[#26C090] font-medium truncate">{u.membership_plan}</p>
+                  <p className="text-xs font-bold text-gray-900 truncate">{u.full_name}</p>
+                  <p className="text-[10px] text-amber-500 font-medium truncate">{u.membership_plan}</p>
                 </button>
               ))}
             </div>
@@ -116,7 +116,7 @@ export default function LoginPage() {
                     placeholder="email@swapex.com or username"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                    className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                   />
                 </div>
               </div>
@@ -131,7 +131,7 @@ export default function LoginPage() {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="bg-slate-950 border-slate-800 pl-10 pr-10 text-white py-5 rounded-xl"
+                    className="bg-slate-950 border-slate-800 pl-10 pr-10 text-gray-900 py-5 rounded-xl"
                   />
                   <button
                     type="button"
@@ -148,12 +148,12 @@ export default function LoginPage() {
                   <Checkbox 
                     checked={rememberMe} 
                     onCheckedChange={setRememberMe}
-                    className="border-slate-700 data-[state=checked]:bg-[#26C090] data-[state=checked]:text-slate-950" 
+                    className="border-slate-700 data-[state=checked]:bg-gray-900 data-[state=checked]:text-white" 
                   />
                   <span>Remember Me</span>
                 </label>
 
-                <Link to="/ForgotPassword" className="text-[#26C090] hover:underline font-semibold">
+                <Link to="/ForgotPassword" className="text-amber-500 hover:underline font-semibold">
                   Forgot Password?
                 </Link>
               </div>
@@ -161,7 +161,7 @@ export default function LoginPage() {
               <Button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-6 rounded-xl text-base shadow-lg shadow-[#26C090]/20"
+                className="w-full bg-gray-900 hover:bg-black text-white font-bold py-6 rounded-xl text-base shadow-lg shadow-gray-900/20"
               >
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Sign In to SwapeX"}
               </Button>
@@ -170,7 +170,7 @@ export default function LoginPage() {
             <div className="mt-6 pt-6 border-t border-slate-800 text-center">
               <p className="text-xs text-slate-400">
                 New to SwapeX?{" "}
-                <Link to="/FreeTrial" className="text-[#26C090] hover:underline font-bold">
+                <Link to="/FreeTrial" className="text-amber-500 hover:underline font-bold">
                   Start 14-Day Free Trial
                 </Link>
               </p>

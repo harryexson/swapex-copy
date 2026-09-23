@@ -81,33 +81,33 @@ export default function AdminVehicleVerification() {
       <CardContent className="p-6">
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-white mb-2">
+            <h3 className="text-xl font-bold text-gray-900 mb-2">
               {vehicle.year} {vehicle.make} {vehicle.model}
             </h3>
             <div className="grid grid-cols-2 gap-4 text-sm mb-4">
               <div>
-                <p className="text-neutral-500">VIN</p>
-                <p className="font-medium text-white">{vehicle.vin}</p>
+                <p className="text-gray-400">VIN</p>
+                <p className="font-medium text-gray-900">{vehicle.vin}</p>
               </div>
               <div>
-                <p className="text-neutral-500">Owner</p>
-                <p className="font-medium text-white">{vehicle.created_by}</p>
+                <p className="text-gray-400">Owner</p>
+                <p className="font-medium text-gray-900">{vehicle.created_by}</p>
               </div>
               <div>
-                <p className="text-neutral-500">Mileage</p>
-                <p className="font-medium text-white">{vehicle.mileage?.toLocaleString()} mi</p>
+                <p className="text-gray-400">Mileage</p>
+                <p className="font-medium text-gray-900">{vehicle.mileage?.toLocaleString()} mi</p>
               </div>
               <div>
-                <p className="text-neutral-500">Asking/Est. Value</p>
-                <p className="font-medium text-white">
+                <p className="text-gray-400">Asking/Est. Value</p>
+                <p className="font-medium text-gray-900">
                   ${(vehicle.asking_price || vehicle.estimated_value)?.toLocaleString()}
                 </p>
               </div>
             </div>
 
             {vehicle.disclosures && (
-              <div className="bg-[#161616] rounded-lg p-4 mb-4">
-                <p className="font-medium text-white mb-2">Owner Disclosures:</p>
+              <div className="bg-white rounded-lg p-4 mb-4">
+                <p className="font-medium text-gray-900 mb-2">Owner Disclosures:</p>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div className="flex items-center gap-2">
                     {vehicle.disclosures.accidents ? (
@@ -154,7 +154,7 @@ export default function AdminVehicleVerification() {
                     <h4 className="font-bold text-lg mb-2">
                       {vehicle.year} {vehicle.make} {vehicle.model}
                     </h4>
-                    <p className="text-sm text-neutral-400">VIN: {vehicle.vin}</p>
+                    <p className="text-sm text-gray-500">VIN: {vehicle.vin}</p>
                   </div>
 
                   <div>
@@ -235,11 +235,11 @@ export default function AdminVehicleVerification() {
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Vehicle Verification</h1>
-          <p className="text-neutral-400 text-lg">Review and approve pending vehicle listings</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Vehicle Verification</h1>
+          <p className="text-gray-500 text-lg">Review and approve pending vehicle listings</p>
         </div>
 
         <Tabs defaultValue="exchange">
@@ -247,13 +247,13 @@ export default function AdminVehicleVerification() {
             <TabsTrigger value="exchange">
               Exchange Platform
               {exchangeVehicles.length > 0 && (
-                <Badge className="ml-2 bg-[#26C090]">{exchangeVehicles.length}</Badge>
+                <Badge className="ml-2 bg-gray-900">{exchangeVehicles.length}</Badge>
               )}
             </TabsTrigger>
             <TabsTrigger value="marketplace">
               Premium Marketplace
               {marketplaceVehicles.length > 0 && (
-                <Badge className="ml-2 bg-[#26C090]">{marketplaceVehicles.length}</Badge>
+                <Badge className="ml-2 bg-gray-900">{marketplaceVehicles.length}</Badge>
               )}
             </TabsTrigger>
           </TabsList>
@@ -263,8 +263,8 @@ export default function AdminVehicleVerification() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">All Caught Up!</h3>
-                  <p className="text-neutral-400">No vehicles pending verification</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">All Caught Up!</h3>
+                  <p className="text-gray-500">No vehicles pending verification</p>
                 </CardContent>
               </Card>
             ) : (
@@ -281,8 +281,8 @@ export default function AdminVehicleVerification() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">All Caught Up!</h3>
-                  <p className="text-neutral-400">No vehicles pending verification</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">All Caught Up!</h3>
+                  <p className="text-gray-500">No vehicles pending verification</p>
                 </CardContent>
               </Card>
             ) : (

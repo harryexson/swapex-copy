@@ -116,7 +116,7 @@ export default function MatchSuggestions({ showTitle = true, limit = 6 }) {
 
             {/* Swap Arrow */}
             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-              <div className="w-12 h-12 bg-[#26C090] rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <div className="w-12 h-12 bg-gray-900 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                 <ArrowRight className="w-6 h-6 text-white transform rotate-90" />
               </div>
             </div>
@@ -162,7 +162,7 @@ export default function MatchSuggestions({ showTitle = true, limit = 6 }) {
             {/* Owner Info */}
             <div className="flex items-center justify-between pt-4 border-t">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 bg-gradient-to-br from-[#26C090] to-[#1FA87C] rounded-full flex items-center justify-center">
+                <div className="w-8 h-8 bg-gradient-to-br from-amber-400 to-amber-600 rounded-full flex items-center justify-center">
                   <span className="text-white font-semibold text-sm">
                     {match.their_vehicle.owner_name?.[0]?.toUpperCase()}
                   </span>
@@ -172,7 +172,7 @@ export default function MatchSuggestions({ showTitle = true, limit = 6 }) {
                     {match.their_vehicle.owner_name}
                   </p>
                   <div className="flex items-center gap-1">
-                    <Star className="w-3 h-3 text-[#26C090] fill-[#26C090]" />
+                    <Star className="w-3 h-3 text-amber-500 fill-amber-400" />
                     <span className="text-xs text-slate-600">
                       {match.their_vehicle.owner_rating?.toFixed(1)} ({match.their_vehicle.owner_reviews_count})
                     </span>
@@ -214,7 +214,7 @@ export default function MatchSuggestions({ showTitle = true, limit = 6 }) {
                 to={`${createPageUrl("VehicleDetails")}?id=${match.their_vehicle.id}`}
                 className="flex-1"
               >
-                <Button className="w-full bg-[#26C090] hover:bg-[#1FA87C]">
+                <Button className="w-full bg-gray-900 hover:bg-black">
                   Make Offer
                 </Button>
               </Link>
@@ -266,7 +266,7 @@ export default function MatchSuggestions({ showTitle = true, limit = 6 }) {
           </p>
           <div className="flex gap-3 justify-center">
             <Link to={createPageUrl("MyVehicles")}>
-              <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+              <Button className="bg-gray-900 hover:bg-black">
                 List a Vehicle
               </Button>
             </Link>
@@ -287,7 +287,7 @@ export default function MatchSuggestions({ showTitle = true, limit = 6 }) {
         <div className="flex items-start justify-between">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-              <Sparkles className="w-6 h-6 text-[#26C090]" />
+              <Sparkles className="w-6 h-6 text-amber-500" />
               Smart Match Suggestions
             </h2>
             <p className="text-slate-600">
@@ -357,7 +357,7 @@ export default function MatchSuggestions({ showTitle = true, limit = 6 }) {
           <span className="text-slate-600">Great (60-79%)</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-[#26C090] rounded-full"></div>
+          <div className="w-3 h-3 bg-gray-900 rounded-full"></div>
           <span className="text-slate-600">Good (40-59%)</span>
         </div>
       </div>

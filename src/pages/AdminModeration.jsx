@@ -101,7 +101,7 @@ export default function AdminModeration() {
       pending: "bg-blue-100 text-blue-800",
       investigating: "bg-amber-100 text-amber-800",
       confirmed: "bg-red-100 text-red-800",
-      dismissed: "bg-[#242424] text-neutral-200",
+      dismissed: "bg-gray-100 text-neutral-200",
       actioned: "bg-emerald-100 text-emerald-800",
     };
     return <Badge className={styles[status] || styles.pending}>{status}</Badge>;
@@ -160,19 +160,19 @@ export default function AdminModeration() {
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-              <Shield className="w-8 h-8 text-[#1FA87C]" />
+            <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+              <Shield className="w-8 h-8 text-amber-600" />
               User Moderation
             </h1>
-            <p className="text-neutral-400 mt-1">Flag and moderate user accounts for community safety</p>
+            <p className="text-gray-500 mt-1">Flag and moderate user accounts for community safety</p>
           </div>
           <Dialog open={showFlagDialog} onOpenChange={setShowFlagDialog}>
             <DialogTrigger asChild>
-              <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+              <Button className="bg-gray-900 hover:bg-black">
                 <Plus className="w-4 h-4 mr-2" />
                 Create Flag
               </Button>
@@ -203,14 +203,14 @@ export default function AdminModeration() {
               </div>
             </CardContent>
           </Card>
-          <Card className="border-none shadow-lg bg-[#26C090]/10">
+          <Card className="border-none shadow-lg bg-amber-400/10">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-[#1FA87C] font-medium">Investigating</p>
+                  <p className="text-sm text-amber-600 font-medium">Investigating</p>
                   <p className="text-3xl font-bold text-amber-900">{stats.investigating}</p>
                 </div>
-                <Eye className="w-10 h-10 text-[#26C090]" />
+                <Eye className="w-10 h-10 text-amber-500" />
               </div>
             </CardContent>
           </Card>
@@ -250,7 +250,7 @@ export default function AdminModeration() {
               <CardContent className="p-4">
                 <div className="flex gap-4 items-center">
                   <div className="flex-1 relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                     <Input
                       placeholder="Search by user email or reason..."
                       value={searchTerm}
@@ -305,7 +305,7 @@ export default function AdminModeration() {
                         {[1,2,3].map(i => <Skeleton key={i} className="h-20" />)}
                       </div>
                     ) : filteredFlags.length === 0 ? (
-                      <div className="text-center py-12 text-neutral-500">
+                      <div className="text-center py-12 text-gray-400">
                         <Flag className="w-12 h-12 mx-auto mb-4 opacity-50" />
                         <p>No flags found</p>
                       </div>
@@ -318,8 +318,8 @@ export default function AdminModeration() {
                               onClick={() => setSelectedFlag(flag)}
                               className={`p-4 rounded-xl border-2 cursor-pointer transition-all ${
                                 selectedFlag?.id === flag.id 
-                                  ? 'border-[#26C090] bg-[#26C090]/10' 
-                                  : 'border-white/10 hover:border-white/10 bg-[#1F1F1F]'
+                                  ? 'border-amber-400 bg-amber-400/10' 
+                                  : 'border-gray-200 hover:border-gray-200 bg-gray-50'
                               }`}
                             >
                               <div className="flex items-start justify-between mb-2">
@@ -332,8 +332,8 @@ export default function AdminModeration() {
                                   {getStatusBadge(flag.status)}
                                 </div>
                               </div>
-                              <p className="text-sm text-neutral-400 mb-2">{flag.reason?.slice(0, 100)}...</p>
-                              <div className="flex items-center justify-between text-xs text-neutral-500">
+                              <p className="text-sm text-gray-500 mb-2">{flag.reason?.slice(0, 100)}...</p>
+                              <div className="flex items-center justify-between text-xs text-gray-400">
                                 <Badge variant="outline">{flag.flag_type?.replace(/_/g, ' ')}</Badge>
                                 <span>{new Date(flag.created_date).toLocaleDateString()}</span>
                               </div>
@@ -357,9 +357,9 @@ export default function AdminModeration() {
                       </div>
                     </CardHeader>
                     <CardContent className="p-6 space-y-4">
-                      <div className="p-4 bg-[#161616] rounded-lg">
+                      <div className="p-4 bg-white rounded-lg">
                         <div className="flex items-center gap-2 mb-2">
-                          <User className="w-4 h-4 text-neutral-500" />
+                          <User className="w-4 h-4 text-gray-400" />
                           <span className="font-medium">{selectedFlag.flagged_user_email}</span>
                         </div>
                         <div className="flex gap-2">
@@ -369,17 +369,17 @@ export default function AdminModeration() {
                       </div>
 
                       <div>
-                        <p className="text-xs text-neutral-500 mb-1">Reason</p>
-                        <p className="text-sm text-neutral-400 bg-[#161616] p-3 rounded-lg">{selectedFlag.reason}</p>
+                        <p className="text-xs text-gray-400 mb-1">Reason</p>
+                        <p className="text-sm text-gray-500 bg-white p-3 rounded-lg">{selectedFlag.reason}</p>
                       </div>
 
                       <div className="grid grid-cols-2 gap-4 text-sm">
                         <div>
-                          <p className="text-xs text-neutral-500">Reported By</p>
+                          <p className="text-xs text-gray-400">Reported By</p>
                           <p className="font-medium">{selectedFlag.reporter_email || 'System'}</p>
                         </div>
                         <div>
-                          <p className="text-xs text-neutral-500">Date</p>
+                          <p className="text-xs text-gray-400">Date</p>
                           <p className="font-medium">{new Date(selectedFlag.created_date).toLocaleDateString()}</p>
                         </div>
                       </div>
@@ -421,7 +421,7 @@ export default function AdminModeration() {
                   </Card>
                 ) : (
                   <Card className="border-none shadow-lg">
-                    <CardContent className="p-12 text-center text-neutral-500">
+                    <CardContent className="p-12 text-center text-gray-400">
                       <Eye className="w-12 h-12 mx-auto mb-4 opacity-50" />
                       <p>Select a flag to view details</p>
                     </CardContent>
@@ -438,14 +438,14 @@ export default function AdminModeration() {
               </CardHeader>
               <CardContent>
                 {flaggedUsers.length === 0 ? (
-                  <div className="text-center py-12 text-neutral-500">
+                  <div className="text-center py-12 text-gray-400">
                     <User className="w-12 h-12 mx-auto mb-4 opacity-50" />
                     <p>No flagged users</p>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     {flaggedUsers.map(u => (
-                      <div key={u.email} className="p-4 bg-[#1F1F1F] rounded-xl border border-white/10">
+                      <div key={u.email} className="p-4 bg-gray-50 rounded-xl border border-gray-200">
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
@@ -453,7 +453,7 @@ export default function AdminModeration() {
                             </div>
                             <div>
                               <p className="font-medium">{u.email}</p>
-                              <p className="text-xs text-neutral-500">{u.count} flag(s)</p>
+                              <p className="text-xs text-gray-400">{u.count} flag(s)</p>
                             </div>
                           </div>
                           {getSeverityBadge(u.severity)}
@@ -560,7 +560,7 @@ function CreateFlagForm({ users, adminEmail, onSubmit }) {
       <Button 
         onClick={() => onSubmit(form)} 
         disabled={!form.flagged_user_email || !form.flag_type || !form.reason}
-        className="w-full bg-[#26C090] hover:bg-[#1FA87C]"
+        className="w-full bg-gray-900 hover:bg-black"
       >
         Create Flag
       </Button>

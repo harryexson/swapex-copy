@@ -30,27 +30,27 @@ export default function SaleAgreementsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Sale Agreements</h1>
-          <p className="text-neutral-400 text-lg">View and manage your vehicle sale contracts</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Sale Agreements</h1>
+          <p className="text-gray-500 text-lg">View and manage your vehicle sale contracts</p>
         </div>
 
         {isLoading ? (
           <div className="text-center py-16">
-            <p className="text-neutral-400">Loading agreements...</p>
+            <p className="text-gray-500">Loading agreements...</p>
           </div>
         ) : agreements.length === 0 ? (
-          <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
+          <Card className="border-gray-200 bg-gray-50 backdrop-blur shadow-lg">
             <CardContent className="p-16 text-center">
               <FileText className="w-16 h-16 text-slate-600 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-white mb-2">No Agreements Yet</h3>
-              <p className="text-neutral-400 mb-6">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">No Agreements Yet</h3>
+              <p className="text-gray-500 mb-6">
                 Once you accept a sale offer, legal agreements will be generated here
               </p>
               <Link to={createPageUrl("MarketplaceBrowse")}>
-                <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+                <Button className="bg-gray-900 hover:bg-black">
                   Browse Marketplace
                 </Button>
               </Link>
@@ -63,21 +63,21 @@ export default function SaleAgreementsPage() {
               const isComplete = agreement.seller_signed && agreement.buyer_signed;
               
               return (
-                <Card key={agreement.id} className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-lg">
+                <Card key={agreement.id} className="border-gray-200 bg-gray-50 backdrop-blur shadow-lg">
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div>
-                        <CardTitle className="text-xl text-white mb-2">
+                        <CardTitle className="text-xl text-gray-900 mb-2">
                           Sale Agreement #{agreement.id.slice(0, 8)}
                         </CardTitle>
-                        <p className="text-sm text-neutral-400">
+                        <p className="text-sm text-gray-500">
                           Created {format(new Date(agreement.created_date), 'MMMM d, yyyy')}
                         </p>
                       </div>
                       <Badge className={
                         agreement.completed ? 'bg-emerald-500 text-white' :
                         isComplete ? 'bg-blue-500 text-white' :
-                        'bg-[#26C090] text-black'
+                        'bg-gray-900 text-white'
                       }>
                         {agreement.completed ? 'Completed' :
                          isComplete ? 'Signed' :
@@ -88,22 +88,22 @@ export default function SaleAgreementsPage() {
                   <CardContent className="space-y-4">
                     <div className="grid md:grid-cols-2 gap-6">
                       <div>
-                        <h4 className="font-semibold text-white mb-2">Seller</h4>
-                        <p className="text-neutral-400">{agreement.seller_name}</p>
-                        <p className="text-sm text-neutral-400">{agreement.seller_email}</p>
+                        <h4 className="font-semibold text-gray-900 mb-2">Seller</h4>
+                        <p className="text-gray-500">{agreement.seller_name}</p>
+                        <p className="text-sm text-gray-500">{agreement.seller_email}</p>
                         {agreement.seller_signed && (
-                          <Badge variant="outline" className="mt-2 text-emerald-400 border-emerald-400">
+                          <Badge variant="outline" className="mt-2 text-emerald-600 border-emerald-400">
                             <CheckCircle2 className="w-3 h-3 mr-1" />
                             Signed {format(new Date(agreement.seller_signed_at), 'MMM d, yyyy')}
                           </Badge>
                         )}
                       </div>
                       <div>
-                        <h4 className="font-semibold text-white mb-2">Buyer</h4>
-                        <p className="text-neutral-400">{agreement.buyer_name}</p>
-                        <p className="text-sm text-neutral-400">{agreement.buyer_email}</p>
+                        <h4 className="font-semibold text-gray-900 mb-2">Buyer</h4>
+                        <p className="text-gray-500">{agreement.buyer_name}</p>
+                        <p className="text-sm text-gray-500">{agreement.buyer_email}</p>
                         {agreement.buyer_signed && (
-                          <Badge variant="outline" className="mt-2 text-emerald-400 border-emerald-400">
+                          <Badge variant="outline" className="mt-2 text-emerald-600 border-emerald-400">
                             <CheckCircle2 className="w-3 h-3 mr-1" />
                             Signed {format(new Date(agreement.buyer_signed_at), 'MMM d, yyyy')}
                           </Badge>
@@ -111,22 +111,22 @@ export default function SaleAgreementsPage() {
                       </div>
                     </div>
 
-                    <div className="bg-[#1F1F1F] rounded-lg p-4">
-                      <p className="text-neutral-400 text-sm mb-1">Sale Price</p>
-                      <p className="text-3xl font-bold text-[#26C090]">
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <p className="text-gray-500 text-sm mb-1">Sale Price</p>
+                      <p className="text-3xl font-bold text-amber-500">
                         ${agreement.sale_price?.toLocaleString()}
                       </p>
                     </div>
 
-                    <div className="flex gap-3 pt-4 border-t border-white/10">
+                    <div className="flex gap-3 pt-4 border-t border-gray-200">
                       <Link to={`${createPageUrl("SaleAgreementDetails")}?id=${agreement.id}`} className="flex-1">
-                        <Button variant="outline" className="w-full border-white/10 text-white hover:bg-[#242424]">
+                        <Button variant="outline" className="w-full border-gray-200 text-gray-900 hover:bg-gray-100">
                           <Eye className="w-4 h-4 mr-2" />
                           View Details
                         </Button>
                       </Link>
                       {agreement.contract_pdf_url && (
-                        <Button variant="outline" asChild className="border-white/10 text-white hover:bg-[#242424]">
+                        <Button variant="outline" asChild className="border-gray-200 text-gray-900 hover:bg-gray-100">
                           <a href={agreement.contract_pdf_url} target="_blank" rel="noopener noreferrer">
                             <Download className="w-4 h-4 mr-2" />
                             Contract
@@ -134,7 +134,7 @@ export default function SaleAgreementsPage() {
                         </Button>
                       )}
                       {agreement.bill_of_sale_pdf_url && (
-                        <Button variant="outline" asChild className="border-white/10 text-white hover:bg-[#242424]">
+                        <Button variant="outline" asChild className="border-gray-200 text-gray-900 hover:bg-gray-100">
                           <a href={agreement.bill_of_sale_pdf_url} target="_blank" rel="noopener noreferrer">
                             <Download className="w-4 h-4 mr-2" />
                             Bill of Sale

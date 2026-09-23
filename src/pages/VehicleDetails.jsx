@@ -138,7 +138,7 @@ export default function VehicleDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#161616] p-8">
+      <div className="min-h-screen bg-white p-8">
         <div className="max-w-6xl mx-auto">
           <Skeleton className="h-96 w-full mb-8 rounded-2xl" />
           <div className="grid md:grid-cols-3 gap-8">
@@ -152,14 +152,14 @@ export default function VehicleDetailsPage() {
 
   if (!vehicle) {
     return (
-      <div className="min-h-screen bg-[#161616] p-8 flex items-center justify-center">
-        <p className="text-neutral-500">Vehicle not found</p>
+      <div className="min-h-screen bg-white p-8 flex items-center justify-center">
+        <p className="text-gray-400">Vehicle not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-6xl mx-auto">
         <Link to={createPageUrl("Browse")}>
           <Button variant="ghost" className="mb-6">
@@ -193,7 +193,7 @@ export default function VehicleDetailsPage() {
             <TabsTrigger value="inspections">
               Inspection Reports
               {inspectionReports.length > 0 && (
-                <Badge className="ml-2 bg-[#26C090] text-black">{inspectionReports.length}</Badge>
+                <Badge className="ml-2 bg-gray-900 text-white">{inspectionReports.length}</Badge>
               )}
             </TabsTrigger>
           </TabsList>
@@ -217,44 +217,44 @@ export default function VehicleDetailsPage() {
                   </div>
                   
                   <CardContent className="p-8">
-                    <h1 className="text-4xl font-bold text-white mb-2">
+                    <h1 className="text-4xl font-bold text-gray-900 mb-2">
                       {vehicle.year} {vehicle.make} {vehicle.model}
                     </h1>
                     
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 my-8">
                       <div>
-                        <div className="flex items-center gap-2 text-neutral-500 mb-1">
+                        <div className="flex items-center gap-2 text-gray-400 mb-1">
                           <Gauge className="w-5 h-5" />
                           <span className="text-sm">Mileage</span>
                         </div>
-                        <p className="text-xl font-bold text-white">
+                        <p className="text-xl font-bold text-gray-900">
                           {vehicle.mileage?.toLocaleString()} mi
                         </p>
                       </div>
                       <div>
-                        <div className="flex items-center gap-2 text-neutral-500 mb-1">
+                        <div className="flex items-center gap-2 text-gray-400 mb-1">
                           <Fuel className="w-5 h-5" />
                           <span className="text-sm">Fuel Type</span>
                         </div>
-                        <p className="text-xl font-bold text-white capitalize">
+                        <p className="text-xl font-bold text-gray-900 capitalize">
                           {vehicle.fuel_type}
                         </p>
                       </div>
                       <div>
-                        <div className="flex items-center gap-2 text-neutral-500 mb-1">
+                        <div className="flex items-center gap-2 text-gray-400 mb-1">
                           <Calendar className="w-5 h-5" />
                           <span className="text-sm">Transmission</span>
                         </div>
-                        <p className="text-xl font-bold text-white capitalize">
+                        <p className="text-xl font-bold text-gray-900 capitalize">
                           {vehicle.transmission}
                         </p>
                       </div>
                       <div>
-                        <div className="flex items-center gap-2 text-neutral-500 mb-1">
+                        <div className="flex items-center gap-2 text-gray-400 mb-1">
                           <MapPin className="w-5 h-5" />
                           <span className="text-sm">Location</span>
                         </div>
-                        <p className="text-xl font-bold text-white">
+                        <p className="text-xl font-bold text-gray-900">
                           {vehicle.location?.city}, {vehicle.location?.state}
                         </p>
                       </div>
@@ -262,58 +262,58 @@ export default function VehicleDetailsPage() {
 
                     <div className="space-y-6">
                       <div>
-                        <h3 className="text-xl font-bold text-white mb-3">Description</h3>
-                        <p className="text-neutral-400 leading-relaxed">
+                        <h3 className="text-xl font-bold text-gray-900 mb-3">Description</h3>
+                        <p className="text-gray-500 leading-relaxed">
                           {vehicle.description || 'No description provided.'}
                         </p>
                       </div>
 
                       <div>
-                        <h3 className="text-xl font-bold text-white mb-3">Details</h3>
+                        <h3 className="text-xl font-bold text-gray-900 mb-3">Details</h3>
                         <div className="grid grid-cols-2 gap-4">
-                          <div className="flex justify-between py-2 border-b border-white/10">
-                            <span className="text-neutral-400">VIN</span>
-                            <span className="font-medium text-white">{vehicle.vin}</span>
+                          <div className="flex justify-between py-2 border-b border-gray-200">
+                            <span className="text-gray-500">VIN</span>
+                            <span className="font-medium text-gray-900">{vehicle.vin}</span>
                           </div>
-                          <div className="flex justify-between py-2 border-b border-white/10">
-                            <span className="text-neutral-400">Color</span>
-                            <span className="font-medium text-white capitalize">{vehicle.color}</span>
+                          <div className="flex justify-between py-2 border-b border-gray-200">
+                            <span className="text-gray-500">Color</span>
+                            <span className="font-medium text-gray-900 capitalize">{vehicle.color}</span>
                           </div>
-                          <div className="flex justify-between py-2 border-b border-white/10">
-                            <span className="text-neutral-400">Body Type</span>
-                            <span className="font-medium text-white capitalize">{vehicle.body_type}</span>
+                          <div className="flex justify-between py-2 border-b border-gray-200">
+                            <span className="text-gray-500">Body Type</span>
+                            <span className="font-medium text-gray-900 capitalize">{vehicle.body_type}</span>
                           </div>
-                          <div className="flex justify-between py-2 border-b border-white/10">
-                            <span className="text-neutral-400">Condition</span>
-                            <span className="font-medium text-white capitalize">{vehicle.condition}</span>
+                          <div className="flex justify-between py-2 border-b border-gray-200">
+                            <span className="text-gray-500">Condition</span>
+                            <span className="font-medium text-gray-900 capitalize">{vehicle.condition}</span>
                           </div>
                         </div>
                       </div>
 
                       {vehicle.warranty_info?.has_warranty && (
                         <div>
-                          <h3 className="text-xl font-bold text-white mb-3 mt-6">Warranty Coverage</h3>
-                          <div className="grid grid-cols-2 gap-4 bg-[#1F1F1F] p-4 rounded-xl">
-                            <div className="flex justify-between py-2 border-b border-white/10">
-                              <span className="text-neutral-400">Type</span>
-                              <span className="font-medium text-white capitalize">{vehicle.warranty_info.warranty_type?.replace('-', ' ')}</span>
+                          <h3 className="text-xl font-bold text-gray-900 mb-3 mt-6">Warranty Coverage</h3>
+                          <div className="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl">
+                            <div className="flex justify-between py-2 border-b border-gray-200">
+                              <span className="text-gray-500">Type</span>
+                              <span className="font-medium text-gray-900 capitalize">{vehicle.warranty_info.warranty_type?.replace('-', ' ')}</span>
                             </div>
-                            <div className="flex justify-between py-2 border-b border-white/10">
-                              <span className="text-neutral-400">Provider</span>
-                              <span className="font-medium text-white">{vehicle.warranty_info.provider || 'N/A'}</span>
+                            <div className="flex justify-between py-2 border-b border-gray-200">
+                              <span className="text-gray-500">Provider</span>
+                              <span className="font-medium text-gray-900">{vehicle.warranty_info.provider || 'N/A'}</span>
                             </div>
-                            <div className="flex justify-between py-2 border-b border-white/10 col-span-2">
-                              <span className="text-neutral-400">Remaining Details</span>
-                              <span className="font-medium text-white">
+                            <div className="flex justify-between py-2 border-b border-gray-200 col-span-2">
+                              <span className="text-gray-500">Remaining Details</span>
+                              <span className="font-medium text-gray-900">
                                 {vehicle.warranty_info.years_remaining ? `${vehicle.warranty_info.years_remaining} years` : ''}
                                 {vehicle.warranty_info.years_remaining && vehicle.warranty_info.mileage_remaining ? ' / ' : ''}
                                 {vehicle.warranty_info.mileage_remaining ? `${parseInt(vehicle.warranty_info.mileage_remaining).toLocaleString()} mi` : ''}
                                 {!vehicle.warranty_info.years_remaining && !vehicle.warranty_info.mileage_remaining ? 'Active' : ''}
                               </span>
                             </div>
-                            <div className="flex justify-between py-2 border-b border-white/10 col-span-2">
-                              <span className="text-neutral-400">Transferable</span>
-                              <span className="font-medium text-white">{vehicle.warranty_info.is_transferable ? 'Yes' : 'No'}</span>
+                            <div className="flex justify-between py-2 border-b border-gray-200 col-span-2">
+                              <span className="text-gray-500">Transferable</span>
+                              <span className="font-medium text-gray-900">{vehicle.warranty_info.is_transferable ? 'Yes' : 'No'}</span>
                             </div>
                           </div>
                         </div>
@@ -322,7 +322,7 @@ export default function VehicleDetailsPage() {
                       <div className="border-t pt-4 mt-6">
                         <div className="flex items-center gap-2 flex-wrap">
                           <Shield className="w-5 h-5 text-emerald-600" />
-                          <span className="font-semibold text-white">Ownership Status:</span>
+                          <span className="font-semibold text-gray-900">Ownership Status:</span>
                           {vehicle.ownership_verified ? (
                             <Badge className="bg-blue-100 text-blue-800 border-none">
                               Verified Owner
@@ -343,15 +343,15 @@ export default function VehicleDetailsPage() {
                 {!isOwner && !showOfferForm ? (
                   <Card className="border-none shadow-lg sticky top-8">
                     <CardContent className="p-6">
-                      <h3 className="text-xl font-bold text-white mb-4">Interested in a Swap?</h3>
-                      <p className="text-neutral-400 mb-6">
+                      <h3 className="text-xl font-bold text-gray-900 mb-4">Interested in a Swap?</h3>
+                      <p className="text-gray-500 mb-6">
                         Make an offer to the owner by selecting one of your listed vehicles.
                       </p>
                       <div className="space-y-3">
                         <Button
                           onClick={() => setShowOfferForm(true)}
                           disabled={myVehicles.length === 0}
-                          className="w-full bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-xl py-6"
+                          className="w-full bg-gray-900 hover:bg-black text-white rounded-xl py-6"
                         >
                           <Send className="w-5 h-5 mr-2" />
                           Make an Offer
@@ -367,7 +367,7 @@ export default function VehicleDetailsPage() {
                         />
                       </div>
                       {myVehicles.length === 0 && (
-                        <p className="text-sm text-neutral-500 mt-3 text-center">
+                        <p className="text-sm text-gray-400 mt-3 text-center">
                           You need to list a vehicle first to make an offer
                         </p>
                       )}
@@ -376,8 +376,8 @@ export default function VehicleDetailsPage() {
                 ) : isOwner ? (
                   <Card className="border-none shadow-lg sticky top-8">
                     <CardContent className="p-6">
-                      <h3 className="text-xl font-bold text-white mb-4">Your Vehicle</h3>
-                      <p className="text-neutral-400 mb-6">
+                      <h3 className="text-xl font-bold text-gray-900 mb-4">Your Vehicle</h3>
+                      <p className="text-gray-500 mb-6">
                         This is your vehicle listing. You can add an inspection report to increase buyer confidence.
                       </p>
                       <Dialog open={showInspectionForm} onOpenChange={setShowInspectionForm}>
@@ -405,7 +405,7 @@ export default function VehicleDetailsPage() {
                 ) : showOfferForm ? (
                   <Card className="border-none shadow-lg sticky top-8">
                     <CardContent className="p-6 space-y-4">
-                      <h3 className="text-xl font-bold text-white">Make Your Offer</h3>
+                      <h3 className="text-xl font-bold text-gray-900">Make Your Offer</h3>
                       
                       <div>
                         <Label>Select Your Vehicle</Label>
@@ -448,7 +448,7 @@ export default function VehicleDetailsPage() {
                         <Button
                           onClick={handleSubmitOffer}
                           disabled={createOfferMutation.isPending}
-                          className="flex-1 bg-[#26C090] hover:bg-[#34D6A0] text-black"
+                          className="flex-1 bg-gray-900 hover:bg-black text-white"
                         >
                           {createOfferMutation.isPending ? 'Sending...' : 'Send Offer'}
                         </Button>
@@ -460,12 +460,12 @@ export default function VehicleDetailsPage() {
                 {vehicle.carfax_report_url && (
                   <Card className="border-none shadow-lg">
                     <CardContent className="p-6">
-                      <h3 className="text-lg font-bold text-white mb-3">Vehicle Report</h3>
+                      <h3 className="text-lg font-bold text-gray-900 mb-3">Vehicle Report</h3>
                       <a
                         href={vehicle.carfax_report_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#34D6A0] hover:text-[#1FA87C] underline"
+                        className="text-amber-600 hover:text-amber-600 underline"
                       >
                         View Carfax Report
                       </a>
@@ -481,7 +481,7 @@ export default function VehicleDetailsPage() {
               {vehicle.videos?.promotional_video && (
                 <Card className="border-none shadow-lg">
                   <CardContent className="p-6">
-                    <h3 className="text-lg font-bold text-white mb-3">📹 Promotional Video</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mb-3">📹 Promotional Video</h3>
                     <video 
                       src={vehicle.videos.promotional_video} 
                       controls 
@@ -495,7 +495,7 @@ export default function VehicleDetailsPage() {
               {vehicle.videos?.full_walkthrough && (
                 <Card className="border-none shadow-lg">
                   <CardContent className="p-6">
-                    <h3 className="text-lg font-bold text-white mb-3">🎥 Full Walkthrough</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mb-3">🎥 Full Walkthrough</h3>
                     <video 
                       src={vehicle.videos.full_walkthrough} 
                       controls 
@@ -509,7 +509,7 @@ export default function VehicleDetailsPage() {
               {vehicle.videos?.interior_video && (
                 <Card className="border-none shadow-lg">
                   <CardContent className="p-6">
-                    <h3 className="text-lg font-bold text-white mb-3">🚗 Interior Showcase</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mb-3">🚗 Interior Showcase</h3>
                     <video 
                       src={vehicle.videos.interior_video} 
                       controls 
@@ -523,7 +523,7 @@ export default function VehicleDetailsPage() {
               {vehicle.videos?.test_drive && (
                 <Card className="border-none shadow-lg">
                   <CardContent className="p-6">
-                    <h3 className="text-lg font-bold text-white mb-3">🏁 Test Drive</h3>
+                    <h3 className="text-lg font-bold text-gray-900 mb-3">🏁 Test Drive</h3>
                     <video 
                       src={vehicle.videos.test_drive} 
                       controls 
@@ -547,9 +547,9 @@ export default function VehicleDetailsPage() {
             {inspectionReports.length === 0 ? (
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
-                  <FileText className="w-16 h-16 text-neutral-400 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">No Inspection Reports</h3>
-                  <p className="text-neutral-400 mb-6">
+                  <FileText className="w-16 h-16 text-gray-500 mx-auto mb-4" />
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">No Inspection Reports</h3>
+                  <p className="text-gray-500 mb-6">
                     {isOwner 
                       ? 'Add an inspection report to build trust with potential swap partners.'
                       : 'No inspection reports have been added for this vehicle yet.'}
@@ -587,13 +587,13 @@ export default function VehicleDetailsPage() {
                         <CardContent className="p-6">
                           <div className="flex items-start justify-between">
                             <div>
-                              <h3 className="text-lg font-bold text-white mb-2">
+                              <h3 className="text-lg font-bold text-gray-900 mb-2">
                                 Inspection Report #{report.report_number}
                               </h3>
-                              <p className="text-sm text-neutral-400">
+                              <p className="text-sm text-gray-500">
                                 Conducted by {report.inspector_name || report.created_by}
                               </p>
-                              <p className="text-sm text-neutral-500">
+                              <p className="text-sm text-gray-400">
                                 {new Date(report.inspection_date).toLocaleDateString()}
                               </p>
                             </div>

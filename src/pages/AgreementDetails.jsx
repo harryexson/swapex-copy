@@ -294,19 +294,19 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
     : agreement?.party_1_name;
 
   if (isLoading) {
-    return <div className="min-h-screen bg-[#161616] p-8">Loading...</div>;
+    return <div className="min-h-screen bg-white p-8">Loading...</div>;
   }
 
   if (!agreement) {
     return (
-      <div className="min-h-screen bg-[#161616] p-8 flex items-center justify-center">
-        <p className="text-neutral-500">Agreement not found</p>
+      <div className="min-h-screen bg-white p-8 flex items-center justify-center">
+        <p className="text-gray-400">Agreement not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-4xl mx-auto">
         <Link to={createPageUrl("Agreements")}>
           <Button variant="ghost" className="mb-6">
@@ -329,20 +329,20 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
 
             {vehicles && (
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-[#161616] p-6 rounded-xl">
+                <div className="bg-white p-6 rounded-xl">
                   <h3 className="font-semibold text-lg mb-4">Vehicle 1</h3>
                   <div className="space-y-2">
-                    <p className="font-medium text-white">
+                    <p className="font-medium text-gray-900">
                       {vehicles.vehicle1.year} {vehicles.vehicle1.make} {vehicles.vehicle1.model}
                     </p>
-                    <p className="text-sm text-neutral-400">VIN: {vehicles.vehicle1.vin}</p>
-                    <p className="text-sm text-neutral-400">Mileage: {vehicles.vehicle1.mileage.toLocaleString()}</p>
-                    <p className="text-lg font-bold text-white mt-4">
+                    <p className="text-sm text-gray-500">VIN: {vehicles.vehicle1.vin}</p>
+                    <p className="text-sm text-gray-500">Mileage: {vehicles.vehicle1.mileage.toLocaleString()}</p>
+                    <p className="text-lg font-bold text-gray-900 mt-4">
                       ${agreement.terms?.vehicle_1_value?.toLocaleString()}
                     </p>
                   </div>
                   <div className="mt-4 pt-4 border-t">
-                    <p className="text-sm font-medium text-neutral-400">Owner: {agreement.party_1_name}</p>
+                    <p className="text-sm font-medium text-gray-500">Owner: {agreement.party_1_name}</p>
                     {agreement.party_1_signed && (
                       <div className="flex items-center gap-2 mt-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -352,20 +352,20 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                   </div>
                 </div>
 
-                <div className="bg-[#161616] p-6 rounded-xl">
+                <div className="bg-white p-6 rounded-xl">
                   <h3 className="font-semibold text-lg mb-4">Vehicle 2</h3>
                   <div className="space-y-2">
-                    <p className="font-medium text-white">
+                    <p className="font-medium text-gray-900">
                       {vehicles.vehicle2.year} {vehicles.vehicle2.make} {vehicles.vehicle2.model}
                     </p>
-                    <p className="text-sm text-neutral-400">VIN: {vehicles.vehicle2.vin}</p>
-                    <p className="text-sm text-neutral-400">Mileage: {vehicles.vehicle2.mileage.toLocaleString()}</p>
-                    <p className="text-lg font-bold text-white mt-4">
+                    <p className="text-sm text-gray-500">VIN: {vehicles.vehicle2.vin}</p>
+                    <p className="text-sm text-gray-500">Mileage: {vehicles.vehicle2.mileage.toLocaleString()}</p>
+                    <p className="text-lg font-bold text-gray-900 mt-4">
                       ${agreement.terms?.vehicle_2_value?.toLocaleString()}
                     </p>
                   </div>
                   <div className="mt-4 pt-4 border-t">
-                    <p className="text-sm font-medium text-neutral-400">Owner: {agreement.party_2_name}</p>
+                    <p className="text-sm font-medium text-gray-500">Owner: {agreement.party_2_name}</p>
                     {agreement.party_2_signed && (
                       <div className="flex items-center gap-2 mt-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
@@ -378,8 +378,8 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
             )}
 
             {agreement.terms?.cash_adjustment && agreement.terms.cash_adjustment > 0 && (
-              <Alert className="border-[#26C090]/20 bg-[#26C090]/10">
-                <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
+              <Alert className="border-amber-400/20 bg-amber-400/10">
+                <AlertCircle className="w-4 h-4 text-amber-600" />
                 <AlertDescription className="text-amber-800">
                   <strong>Cash Adjustment:</strong> ${agreement.terms.cash_adjustment.toLocaleString()} 
                   to be paid by {agreement.terms.cash_payer === 'offerer' ? agreement.party_1_name : agreement.party_2_name}
@@ -390,7 +390,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
             {agreement.terms?.swap_date && (
               <div>
                 <Label>Swap Date</Label>
-                <p className="text-white font-medium mt-1">
+                <p className="text-gray-900 font-medium mt-1">
                   {format(new Date(agreement.terms.swap_date), 'MMMM d, yyyy')}
                 </p>
               </div>
@@ -399,14 +399,14 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
             {agreement.terms?.swap_location && (
               <div>
                 <Label>Swap Location</Label>
-                <p className="text-white font-medium mt-1">{agreement.terms.swap_location}</p>
+                <p className="text-gray-900 font-medium mt-1">{agreement.terms.swap_location}</p>
               </div>
             )}
 
             {canSign && (
               <Dialog open={showSignDialog} onOpenChange={setShowSignDialog}>
                 <DialogTrigger asChild>
-                  <Button className="w-full bg-[#26C090] hover:bg-[#1FA87C] py-6">
+                  <Button className="w-full bg-gray-900 hover:bg-black py-6">
                     <FileSignature className="w-5 h-5 mr-2" />
                     Sign Agreement Digitally
                   </Button>
@@ -426,9 +426,9 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                     </Alert>
 
                     <div className="space-y-3">
-                      <h3 className="font-semibold text-white">Required Acknowledgments</h3>
+                      <h3 className="font-semibold text-gray-900">Required Acknowledgments</h3>
                       
-                      <label htmlFor="acknowledgment-as-is" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#161616]">
+                      <label htmlFor="acknowledgment-as-is" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-white">
                         <Checkbox
                           id="acknowledgment-as-is"
                           checked={acknowledgments.as_is}
@@ -436,13 +436,13 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                         />
                         <div>
                           <p className="font-medium text-sm">AS-IS Condition</p>
-                          <p className="text-xs text-neutral-400">
+                          <p className="text-xs text-gray-500">
                             I acknowledge that both vehicles are exchanged in "AS-IS" condition with no warranties.
                           </p>
                         </div>
                       </label>
 
-                      <label htmlFor="acknowledgment-title-transfer" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#161616]">
+                      <label htmlFor="acknowledgment-title-transfer" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-white">
                         <Checkbox
                           id="acknowledgment-title-transfer"
                           checked={acknowledgments.title_transfer}
@@ -450,13 +450,13 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                         />
                         <div>
                           <p className="font-medium text-sm">Title Transfer</p>
-                          <p className="text-xs text-neutral-400">
+                          <p className="text-xs text-gray-500">
                             I acknowledge my responsibility to properly transfer the vehicle title according to state law.
                           </p>
                         </div>
                       </label>
 
-                      <label htmlFor="acknowledgment-liability" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#161616]">
+                      <label htmlFor="acknowledgment-liability" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-white">
                         <Checkbox
                           id="acknowledgment-liability"
                           checked={acknowledgments.liability}
@@ -464,13 +464,13 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                         />
                         <div>
                           <p className="font-medium text-sm">Liability</p>
-                          <p className="text-xs text-neutral-400">
+                          <p className="text-xs text-gray-500">
                             I agree to indemnify and hold harmless the other party from any claims arising after the swap date.
                           </p>
                         </div>
                       </label>
 
-                      <label htmlFor="acknowledgment-inspection" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-[#161616]">
+                      <label htmlFor="acknowledgment-inspection" className="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:bg-white">
                         <Checkbox
                           id="acknowledgment-inspection"
                           checked={acknowledgments.inspection}
@@ -478,7 +478,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                         />
                         <div>
                           <p className="font-medium text-sm">Inspection Opportunity</p>
-                          <p className="text-xs text-neutral-400">
+                          <p className="text-xs text-gray-500">
                             I acknowledge that I had the opportunity to inspect the other vehicle before signing this agreement.
                           </p>
                         </div>
@@ -486,7 +486,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-white mb-3">Your Digital Signature</h3>
+                      <h3 className="font-semibold text-gray-900 mb-3">Your Digital Signature</h3>
                       <SignaturePad
                         onSave={setSignature}
                         existingSignature={signature}
@@ -557,7 +557,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
           <Card className="border-none shadow-xl mb-6">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Star className="w-5 h-5 text-[#26C090]" />
+                <Star className="w-5 h-5 text-amber-500" />
                 Transaction Review
               </CardTitle>
             </CardHeader>
@@ -571,12 +571,12 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                 </Alert>
               ) : canReview ? (
                 <div>
-                  <p className="text-neutral-400 mb-4">
+                  <p className="text-gray-500 mb-4">
                     Help build trust in our community by reviewing your experience with {counterpartyName}
                   </p>
                   <Dialog open={showReviewDialog} onOpenChange={setShowReviewDialog}>
                     <DialogTrigger asChild>
-                      <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+                      <Button className="bg-gray-900 hover:bg-black">
                         <Star className="w-4 h-4 mr-2" />
                         Write a Review
                       </Button>
@@ -594,7 +594,7 @@ Party 2: ${agreement.party_2_signature ? '[Digitally Signed]' : '_______________
                   </Dialog>
                 </div>
               ) : (
-                <p className="text-neutral-400">
+                <p className="text-gray-500">
                   Reviews can be submitted after the swap is completed.
                 </p>
               )}

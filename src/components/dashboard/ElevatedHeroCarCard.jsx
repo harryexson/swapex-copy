@@ -27,7 +27,7 @@ export default function ElevatedHeroCarCard({
       transition={{ duration: 0.25 }}
       className="w-full"
     >
-      <div className="bg-[#1F1F1F] rounded-[32px] p-6 sm:p-7 border border-white/10/80 shadow-[0_10px_35px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group">
+      <div className="bg-gray-50 rounded-[32px] p-6 sm:p-7 border border-gray-200/80 shadow-[0_10px_35px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col justify-between group">
         
         {/* Card Header: Category + Rating & Specs Stack */}
         <div className="flex items-start justify-between gap-3">
@@ -36,25 +36,25 @@ export default function ElevatedHeroCarCard({
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="text-xs">🚗</span>
-              <span className="text-sm font-extrabold text-white capitalize">
+              <span className="text-sm font-extrabold text-gray-900 capitalize">
                 {category}
               </span>
             </div>
-            <div className="flex items-center gap-1 text-xs font-semibold text-neutral-500">
-              <Star className="w-3.5 h-3.5 text-[#26C090] fill-[#26C090]" />
-              <span className="font-bold text-white">{rating}</span>
-              <span className="text-neutral-500">({trips} Trips)</span>
+            <div className="flex items-center gap-1 text-xs font-semibold text-gray-400">
+              <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
+              <span className="font-bold text-gray-900">{rating}</span>
+              <span className="text-gray-400">({trips} Trips)</span>
             </div>
           </div>
 
           {/* Right: Specs (Seats & Transmission) */}
-          <div className="text-right space-y-1 text-xs text-neutral-500 font-medium">
+          <div className="text-right space-y-1 text-xs text-gray-400 font-medium">
             <div className="flex items-center justify-end gap-1.5">
-              <Users className="w-3.5 h-3.5 text-neutral-500" />
+              <Users className="w-3.5 h-3.5 text-gray-400" />
               <span>{seats}</span>
             </div>
             <div className="flex items-center justify-end gap-1.5">
-              <Settings2 className="w-3.5 h-3.5 text-neutral-500" />
+              <Settings2 className="w-3.5 h-3.5 text-gray-400" />
               <span className="capitalize">{transmission}</span>
             </div>
           </div>
@@ -77,18 +77,18 @@ export default function ElevatedHeroCarCard({
         </div>
 
         {/* Card Footer: Bold Price & Black Pill CTA Button */}
-        <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+        <div className="pt-4 border-t border-gray-200 flex items-center justify-between gap-3">
           <div>
-            <div className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <div className="text-2xl sm:text-3xl font-black text-gray-900 tracking-tight">
               ${price.toLocaleString()}
             </div>
-            <span className="text-[11px] text-neutral-500 font-medium block">
+            <span className="text-[11px] text-gray-400 font-medium block">
               {vehicle.type === 'swap' ? 'Swap Parity Value' : 'Outright Purchase'}
             </span>
           </div>
 
           <Link to={`${createPageUrl(vehicle.type === 'marketplace' ? "MarketplaceVehicleDetails" : "VehicleDetails")}?id=${vehicle.id}`}>
-            <Button className="bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-full px-6 py-6 font-bold text-xs shadow-md flex items-center gap-2 transition-colors">
+            <Button className="bg-gray-900 hover:bg-black text-white rounded-full px-6 py-6 font-bold text-xs shadow-md flex items-center gap-2 transition-colors">
               <span>Make an Offer</span>
               <span>🏎️</span>
             </Button>

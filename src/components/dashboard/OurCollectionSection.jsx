@@ -76,10 +76,10 @@ export default function OurCollectionSection({ selectedMarketplace = "all" }) {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">
             Our Collection
           </h3>
-          <p className="text-xs text-neutral-500 font-medium mt-0.5">
+          <p className="text-xs text-gray-400 font-medium mt-0.5">
             Curated vehicle silhouettes ready for instant swap verification & direct inquiries
           </p>
         </div>
@@ -103,20 +103,20 @@ export default function OurCollectionSection({ selectedMarketplace = "all" }) {
             whileHover={{ y: -3 }}
             className="h-full"
           >
-            <div className="bg-white/[0.04] rounded-3xl p-5 border border-white/10 shadow-[0_4px_25px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] transition-all duration-300 flex flex-col justify-between h-full group">
+            <div className="bg-gray-50 rounded-3xl p-5 border border-gray-200 shadow-[0_4px_25px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] transition-all duration-300 flex flex-col justify-between h-full group">
               
               {/* Top: Name & Generation */}
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h4 className="text-base font-extrabold text-white group-hover:text-[#3B66FF] transition-colors leading-tight">
+                    <h4 className="text-base font-extrabold text-gray-900 group-hover:text-[#3B66FF] transition-colors leading-tight">
                       {car.name}
                     </h4>
-                    <p className="text-xs text-neutral-500 font-medium mt-0.5">
+                    <p className="text-xs text-gray-400 font-medium mt-0.5">
                       {car.generation}
                     </p>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/[0.06] text-neutral-400">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
                     {car.channel === 'swap' ? 'Swap' : car.channel === 'sale' ? 'Sale' : 'Drive'}
                   </span>
                 </div>
@@ -132,18 +132,18 @@ export default function OurCollectionSection({ selectedMarketplace = "all" }) {
               </div>
 
               {/* Bottom: Micro Specs & Rates */}
-              <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-neutral-500">
+              <div className="pt-3 border-t border-gray-200 flex items-center justify-between text-xs text-gray-400">
                 {/* Spec Icons */}
-                <div className="flex items-center gap-2 text-[11px] font-medium text-neutral-400">
+                <div className="flex items-center gap-2 text-[11px] font-medium text-gray-500">
                   <span className="flex items-center gap-0.5">
-                    <Users className="w-3 h-3 text-neutral-500" />
+                    <Users className="w-3 h-3 text-gray-400" />
                     {car.seats}
                   </span>
                   <span className="flex items-center gap-0.5">
-                    <Settings className="w-3 h-3 text-neutral-500" />
+                    <Settings className="w-3 h-3 text-gray-400" />
                     {car.gearbox}.
                   </span>
-                  <span className="flex items-center gap-0.5 text-neutral-500">
+                  <span className="flex items-center gap-0.5 text-gray-400">
                     <Gauge className="w-3 h-3" />
                     {car.mileageAllowance}
                   </span>
@@ -151,10 +151,10 @@ export default function OurCollectionSection({ selectedMarketplace = "all" }) {
 
                 {/* Rate */}
                 <div className="text-right">
-                  <span className="text-sm font-black text-white">
+                  <span className="text-sm font-black text-gray-900">
                     {car.rate}
                   </span>
-                  <span className="text-[10px] text-neutral-500 font-medium">
+                  <span className="text-[10px] text-gray-400 font-medium">
                     {car.rateUnit}
                   </span>
                 </div>

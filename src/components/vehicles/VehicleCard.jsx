@@ -88,11 +88,11 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
       transition={{ duration: 0.3 }}
       className="h-full"
     >
-      <Card className="bg-[#1F1F1F] backdrop-blur-xl border border-white/10 hover:border-[#26C090]/50 hover:shadow-lg text-white rounded-2xl overflow-hidden shadow-sm transition-all duration-300 flex flex-col justify-between h-full group">
+      <Card className="bg-gray-50 backdrop-blur-xl border border-gray-200 hover:border-amber-400/50 hover:shadow-lg text-gray-900 rounded-2xl overflow-hidden shadow-sm transition-all duration-300 flex flex-col justify-between h-full group">
 
         {/* Photo Container */}
         <div>
-          <div className="relative h-56 overflow-hidden bg-[#1F1F1F]">
+          <div className="relative h-56 overflow-hidden bg-gray-50">
             <img
               src={primaryPhoto}
               alt={`${vehicle.year} ${vehicle.make} ${vehicle.model}`}
@@ -101,7 +101,7 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
 
             {/* Top Bar Badges */}
             <div className="absolute top-3 left-3 flex gap-1.5 flex-wrap">
-              <Badge className="bg-[#26C090] text-gray-900 font-bold border-none text-[11px] shadow-sm">
+              <Badge className="bg-gray-900 text-white font-bold border-none text-[11px] shadow-sm">
                 🔄 Swap Offer
               </Badge>
               {vehicle.carfax_verified && (
@@ -117,7 +117,7 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
                 type="button"
                 onClick={toggleSave}
                 className={`p-2 rounded-full shadow-sm backdrop-blur-md transition-all ${
-                  isSaved ? 'bg-red-500 text-white' : 'bg-[#070707]/85 text-neutral-400 hover:text-white'
+                  isSaved ? 'bg-red-500 text-white' : 'bg-white/90 text-gray-500 hover:text-gray-900'
                 }`}
                 title="Save vehicle"
               >
@@ -132,7 +132,7 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
                 {vehicle.swap_status || 'Available for Swap'}
               </span>
               <span className="text-white/90 flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#34D6A0]" />
+                <MapPin className="w-3.5 h-3.5 text-amber-400" />
                 {vehicle.distance_miles ? `${vehicle.distance_miles} mi away` : 'Detroit, MI'}
               </span>
             </div>
@@ -142,59 +142,59 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
           <CardContent className="p-5 space-y-4">
             {/* Offered Vehicle Header */}
             <div>
-              <span className="text-[10px] text-neutral-500 uppercase font-bold tracking-wider block">Vehicle Offered</span>
-              <h3 className="text-xl font-extrabold text-white group-hover:text-[#26C090] transition-colors">
+              <span className="text-[10px] text-gray-400 uppercase font-bold tracking-wider block">Vehicle Offered</span>
+              <h3 className="text-xl font-extrabold text-gray-900 group-hover:text-amber-500 transition-colors">
                 {vehicle.year} {vehicle.make} {vehicle.model}
               </h3>
-              <p className="text-xs text-neutral-500">{vehicle.trim || vehicle.body_type} • {vehicle.horsepower || 500} HP</p>
+              <p className="text-xs text-gray-400">{vehicle.trim || vehicle.body_type} • {vehicle.horsepower || 500} HP</p>
             </div>
 
             {/* Specs Grid */}
-            <div className="grid grid-cols-2 gap-2 text-xs text-neutral-400 bg-[#1F1F1F] p-3 rounded-xl border border-white/10">
+            <div className="grid grid-cols-2 gap-2 text-xs text-gray-500 bg-gray-50 p-3 rounded-xl border border-gray-200">
               <div className="flex items-center gap-1.5">
-                <Gauge className="w-3.5 h-3.5 text-[#26C090]" />
+                <Gauge className="w-3.5 h-3.5 text-amber-500" />
                 <span>{vehicle.mileage ? `${vehicle.mileage.toLocaleString()} mi` : '3,800 mi'}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-[#26C090]" />
+                <Calendar className="w-3.5 h-3.5 text-amber-500" />
                 <span className="capitalize">{vehicle.transmission || 'Automatic'}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Fuel className="w-3.5 h-3.5 text-[#26C090]" />
+                <Fuel className="w-3.5 h-3.5 text-amber-500" />
                 <span className="capitalize">{vehicle.fuel_type || 'Gasoline'}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <User className="w-3.5 h-3.5 text-[#26C090]" />
+                <User className="w-3.5 h-3.5 text-amber-500" />
                 <span className="truncate">{vehicle.created_by ? vehicle.created_by.split('@')[0] : 'Alex S.'}</span>
               </div>
             </div>
 
             {/* Target Wanted Section */}
-            <div className="p-3 bg-[#26C090]/10 border border-[#26C090]/20 rounded-xl space-y-1">
+            <div className="p-3 bg-amber-400/10 border border-amber-400/20 rounded-xl space-y-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[10px] font-bold uppercase text-[#34D6A0] flex items-center gap-1">
+                <span className="text-[10px] font-bold uppercase text-amber-600 flex items-center gap-1">
                   <Repeat className="w-3 h-3" /> Wants in Exchange
                 </span>
-                <Badge variant="outline" className="text-[10px] border-[#26C090]/30 text-[#34D6A0] py-0 bg-transparent">
+                <Badge variant="outline" className="text-[10px] border-amber-400/30 text-amber-600 py-0 bg-transparent">
                   {vehicle.swap_type || 'Direct Swap'}
                 </Badge>
               </div>
-              <p className="text-xs font-bold text-white truncate">
+              <p className="text-xs font-bold text-gray-900 truncate">
                 {vehicle.target_make || 'Porsche / Ferrari / Audi'} {vehicle.target_model ? `(${vehicle.target_model})` : ''}
               </p>
             </div>
 
             {/* Valuation & Cash Difference */}
-            <div className="flex items-center justify-between border-t border-white/10 pt-3">
+            <div className="flex items-center justify-between border-t border-gray-200 pt-3">
               <div>
-                <span className="text-[10px] text-neutral-500 font-bold uppercase block">Swap Value</span>
-                <span className="text-lg font-black text-white">
+                <span className="text-[10px] text-gray-400 font-bold uppercase block">Swap Value</span>
+                <span className="text-lg font-black text-gray-900">
                   ${(vehicle.estimated_value || 195000).toLocaleString()}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-neutral-500 font-bold uppercase block">Cash Difference</span>
-                <span className="text-sm font-extrabold text-[#26C090] font-mono">
+                <span className="text-[10px] text-gray-400 font-bold uppercase block">Cash Difference</span>
+                <span className="text-sm font-extrabold text-amber-500 font-mono">
                   {vehicle.cash_difference > 0 ? `±$${vehicle.cash_difference.toLocaleString()}` : '$0 (Even Swap)'}
                 </span>
               </div>
@@ -210,8 +210,8 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
             variant="outline"
             size="sm"
             onClick={() => addToCompare(vehicle)}
-            className={`border-white/10 text-xs rounded-lg ${
-              inCompare ? 'bg-[#26C090]/15 text-[#34D6A0] border-[#26C090]/30' : 'text-neutral-400 hover:bg-white/10'
+            className={`border-gray-200 text-xs rounded-lg ${
+              inCompare ? 'bg-gray-900/15 text-amber-600 border-amber-400/30' : 'text-gray-500 hover:bg-white/10'
             }`}
             title="Add to Compare Matrix"
           >
@@ -225,7 +225,7 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
               type="button"
               variant="outline"
               size="sm"
-              className="w-full border-white/10 text-neutral-400 hover:text-white hover:bg-white/10 text-xs rounded-lg"
+              className="w-full border-gray-200 text-gray-500 hover:text-gray-900 hover:bg-white/10 text-xs rounded-lg"
             >
               <MessageSquare className="w-3.5 h-3.5 mr-1" /> Chat
             </Button>
@@ -234,32 +234,32 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
           {/* Request Swap Modal */}
           <Dialog open={swapModalOpen} onOpenChange={setSwapModalOpen}>
             <DialogTrigger asChild>
-              <Button size="sm" className="bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold text-xs rounded-lg shadow-sm">
+              <Button size="sm" className="bg-gray-900 hover:bg-black text-white font-bold text-xs rounded-lg shadow-sm">
                 <Repeat className="w-3.5 h-3.5 mr-1" /> Swap
               </Button>
             </DialogTrigger>
 
-            <DialogContent className="bg-[#0F0F0F] border-white/10 text-white max-w-lg rounded-2xl p-6">
+            <DialogContent className="bg-white border-gray-200 text-gray-900 max-w-lg rounded-2xl p-6">
               <DialogHeader>
-                <DialogTitle className="text-xl font-bold text-white flex items-center gap-2">
-                  <Repeat className="w-5 h-5 text-[#26C090]" />
+                <DialogTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                  <Repeat className="w-5 h-5 text-amber-500" />
                   Propose Vehicle Swap
                 </DialogTitle>
               </DialogHeader>
 
               <form onSubmit={handleSendSwapProposal} className="space-y-4 pt-2">
-                <div className="p-3 bg-[#1F1F1F] rounded-xl border border-white/10">
-                  <span className="text-[10px] text-neutral-500 font-bold uppercase block">Targeting Vehicle</span>
-                  <p className="font-bold text-white text-sm">{vehicle.year} {vehicle.make} {vehicle.model}</p>
-                  <p className="text-xs text-[#26C090] font-mono mt-0.5">Est. Value: ${(vehicle.estimated_value || 195000).toLocaleString()}</p>
+                <div className="p-3 bg-gray-50 rounded-xl border border-gray-200">
+                  <span className="text-[10px] text-gray-400 font-bold uppercase block">Targeting Vehicle</span>
+                  <p className="font-bold text-gray-900 text-sm">{vehicle.year} {vehicle.make} {vehicle.model}</p>
+                  <p className="text-xs text-amber-500 font-mono mt-0.5">Est. Value: ${(vehicle.estimated_value || 195000).toLocaleString()}</p>
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold text-neutral-400">Select Vehicle to Offer from Your Garage</Label>
+                  <Label className="text-xs font-semibold text-gray-500">Select Vehicle to Offer from Your Garage</Label>
                   <select
                     value={selectedUserCar}
                     onChange={(e) => setSelectedUserCar(e.target.value)}
-                    className="w-full bg-[#1F1F1F] border border-white/10 rounded-lg p-3 text-white text-xs mt-1.5 focus:border-[#26C090]"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-lg p-3 text-gray-900 text-xs mt-1.5 focus:border-amber-400"
                   >
                     <option value="my-gtr">2024 Nissan GT-R Nismo ($135,000)</option>
                     <option value="my-m4">2024 BMW M4 Competition ($86,000)</option>
@@ -269,32 +269,32 @@ export default function VehicleCard({ vehicle, userVehicles = [] }) {
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold text-neutral-400">Proposed Cash Difference ($) via Escrow</Label>
+                  <Label className="text-xs font-semibold text-gray-500">Proposed Cash Difference ($) via Escrow</Label>
                   <Input
                     type="number"
                     placeholder="e.g. 15000"
                     value={cashOffer}
                     onChange={(e) => setCashOffer(e.target.value)}
-                    className="bg-[#1F1F1F] border-white/10 text-white mt-1.5"
+                    className="bg-gray-50 border-gray-200 text-gray-900 mt-1.5"
                   />
-                  <p className="text-[10px] text-neutral-500 mt-1">Funds will be locked into bonded escrow only upon mutual contract signing.</p>
+                  <p className="text-[10px] text-gray-400 mt-1">Funds will be locked into bonded escrow only upon mutual contract signing.</p>
                 </div>
 
                 <div>
-                  <Label className="text-xs font-semibold text-neutral-400">Trade Conditions & Notes</Label>
+                  <Label className="text-xs font-semibold text-gray-500">Trade Conditions & Notes</Label>
                   <Textarea
                     rows={3}
                     placeholder="Include details about your maintenance records, inspection timeline, or transport preferences..."
                     value={swapNotes}
                     onChange={(e) => setSwapNotes(e.target.value)}
-                    className="bg-[#1F1F1F] border-white/10 text-white text-xs mt-1.5"
+                    className="bg-gray-50 border-gray-200 text-gray-900 text-xs mt-1.5"
                   />
                 </div>
 
                 <Button
                   type="submit"
                   disabled={submittingSwap}
-                  className="w-full bg-[#26C090] hover:bg-[#34D6A0] text-black font-bold py-5 rounded-lg shadow-sm"
+                  className="w-full bg-gray-900 hover:bg-black text-white font-bold py-5 rounded-lg shadow-sm"
                 >
                   {submittingSwap ? "Submitting Proposal..." : "Send Formal Swap Proposal"}
                 </Button>

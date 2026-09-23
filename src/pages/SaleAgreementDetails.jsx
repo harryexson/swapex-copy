@@ -72,9 +72,9 @@ export default function SaleAgreementDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#161616] p-8">
+      <div className="min-h-screen bg-white p-8">
         <div className="max-w-4xl mx-auto">
-          <p className="text-neutral-400 text-center">Loading...</p>
+          <p className="text-gray-500 text-center">Loading...</p>
         </div>
       </div>
     );
@@ -82,25 +82,25 @@ export default function SaleAgreementDetailsPage() {
 
   if (!agreement) {
     return (
-      <div className="min-h-screen bg-[#161616] p-8 flex items-center justify-center">
-        <p className="text-neutral-400">Agreement not found</p>
+      <div className="min-h-screen bg-white p-8 flex items-center justify-center">
+        <p className="text-gray-500">Agreement not found</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-4xl mx-auto">
         <Link to={createPageUrl("SaleAgreements")}>
-          <Button variant="ghost" className="mb-6 text-neutral-400 hover:text-white">
+          <Button variant="ghost" className="mb-6 text-gray-500 hover:text-gray-900">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Agreements
           </Button>
         </Link>
 
-        <Card className="border-white/10 bg-[#1F1F1F] backdrop-blur shadow-xl mb-6">
+        <Card className="border-gray-200 bg-gray-50 backdrop-blur shadow-xl mb-6">
           <CardHeader>
-            <CardTitle className="text-2xl text-white">Sale Agreement Details</CardTitle>
+            <CardTitle className="text-2xl text-gray-900">Sale Agreement Details</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             {error && (
@@ -111,15 +111,15 @@ export default function SaleAgreementDetailsPage() {
             )}
 
             {vehicle && (
-              <div className="bg-[#1F1F1F] rounded-xl p-6">
-                <h3 className="font-semibold text-lg mb-4 text-white">Vehicle</h3>
+              <div className="bg-gray-50 rounded-xl p-6">
+                <h3 className="font-semibold text-lg mb-4 text-gray-900">Vehicle</h3>
                 <div className="space-y-2">
-                  <p className="font-medium text-white text-xl">
+                  <p className="font-medium text-gray-900 text-xl">
                     {vehicle.year} {vehicle.make} {vehicle.model}
                   </p>
-                  <p className="text-sm text-neutral-400">VIN: {vehicle.vin}</p>
-                  <p className="text-sm text-neutral-400">Mileage: {vehicle.mileage.toLocaleString()}</p>
-                  <p className="text-2xl font-bold text-[#26C090] mt-4">
+                  <p className="text-sm text-gray-500">VIN: {vehicle.vin}</p>
+                  <p className="text-sm text-gray-500">Mileage: {vehicle.mileage.toLocaleString()}</p>
+                  <p className="text-2xl font-bold text-amber-500 mt-4">
                     ${agreement.sale_price?.toLocaleString()}
                   </p>
                 </div>
@@ -127,29 +127,29 @@ export default function SaleAgreementDetailsPage() {
             )}
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-[#1F1F1F] rounded-xl p-6">
-                <h3 className="font-semibold text-lg mb-4 text-white">Seller</h3>
+              <div className="bg-gray-50 rounded-xl p-6">
+                <h3 className="font-semibold text-lg mb-4 text-gray-900">Seller</h3>
                 <div className="space-y-2">
-                  <p className="text-neutral-400">{agreement.seller_name}</p>
-                  <p className="text-sm text-neutral-400">{agreement.seller_email}</p>
+                  <p className="text-gray-500">{agreement.seller_name}</p>
+                  <p className="text-sm text-gray-500">{agreement.seller_email}</p>
                   {agreement.seller_signed && (
                     <div className="flex items-center gap-2 mt-4">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      <span className="text-sm text-emerald-400">Signed</span>
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <span className="text-sm text-emerald-600">Signed</span>
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="bg-[#1F1F1F] rounded-xl p-6">
-                <h3 className="font-semibold text-lg mb-4 text-white">Buyer</h3>
+              <div className="bg-gray-50 rounded-xl p-6">
+                <h3 className="font-semibold text-lg mb-4 text-gray-900">Buyer</h3>
                 <div className="space-y-2">
-                  <p className="text-neutral-400">{agreement.buyer_name}</p>
-                  <p className="text-sm text-neutral-400">{agreement.buyer_email}</p>
+                  <p className="text-gray-500">{agreement.buyer_name}</p>
+                  <p className="text-sm text-gray-500">{agreement.buyer_email}</p>
                   {agreement.buyer_signed && (
                     <div className="flex items-center gap-2 mt-4">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      <span className="text-sm text-emerald-400">Signed</span>
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                      <span className="text-sm text-emerald-600">Signed</span>
                     </div>
                   )}
                 </div>
@@ -158,8 +158,8 @@ export default function SaleAgreementDetailsPage() {
 
             {agreement.sale_date && (
               <div>
-                <Label className="text-neutral-400">Sale Date</Label>
-                <p className="text-white font-medium mt-1">
+                <Label className="text-gray-500">Sale Date</Label>
+                <p className="text-gray-900 font-medium mt-1">
                   {format(new Date(agreement.sale_date), 'MMMM d, yyyy')}
                 </p>
               </div>
@@ -167,35 +167,35 @@ export default function SaleAgreementDetailsPage() {
 
             {agreement.sale_location && (
               <div>
-                <Label className="text-neutral-400">Meeting Location</Label>
-                <p className="text-white font-medium mt-1">{agreement.sale_location}</p>
+                <Label className="text-gray-500">Meeting Location</Label>
+                <p className="text-gray-900 font-medium mt-1">{agreement.sale_location}</p>
               </div>
             )}
 
             {canSign && (
-              <Card className="border-2 border-[#26C090] bg-[#1F1F1F]">
+              <Card className="border-2 border-amber-400 bg-gray-50">
                 <CardContent className="pt-6">
-                  <h3 className="font-semibold text-lg mb-4 text-white">Sign Agreement</h3>
-                  <Alert className="mb-4 bg-[#242424] border-white/10">
-                    <AlertCircle className="w-4 h-4 text-[#26C090]" />
-                    <AlertDescription className="text-neutral-400">
+                  <h3 className="font-semibold text-lg mb-4 text-gray-900">Sign Agreement</h3>
+                  <Alert className="mb-4 bg-gray-100 border-gray-200">
+                    <AlertCircle className="w-4 h-4 text-amber-500" />
+                    <AlertDescription className="text-gray-500">
                       By signing, you agree to all terms and conditions of this vehicle sale agreement. 
                       This is a legally binding contract.
                     </AlertDescription>
                   </Alert>
                   <div>
-                    <Label className="text-neutral-400">Type Your Full Name to Sign</Label>
+                    <Label className="text-gray-500">Type Your Full Name to Sign</Label>
                     <Input
                       value={signature}
                       onChange={(e) => setSignature(e.target.value)}
                       placeholder="Type your full legal name"
-                      className="mt-1 mb-4 bg-[#1F1F1F] border-white/10 text-white"
+                      className="mt-1 mb-4 bg-gray-50 border-gray-200 text-gray-900"
                     />
                   </div>
                   <Button
                     onClick={() => signAgreementMutation.mutate()}
                     disabled={!signature || signAgreementMutation.isPending}
-                    className="w-full bg-[#26C090] hover:bg-[#1FA87C]"
+                    className="w-full bg-gray-900 hover:bg-black"
                   >
                     {signAgreementMutation.isPending ? 'Signing...' : 'Sign Agreement'}
                   </Button>
@@ -205,19 +205,19 @@ export default function SaleAgreementDetailsPage() {
 
             {agreement.seller_signed && agreement.buyer_signed && (
               <Alert className="border-emerald-500 bg-emerald-900/20">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                 <AlertDescription className="text-emerald-300">
                   <strong>Agreement Fully Executed</strong> - All parties have signed. Documents are ready for download.
                 </AlertDescription>
               </Alert>
             )}
 
-            <div className="flex gap-3 pt-4 border-t border-white/10">
-              <Button variant="outline" className="flex-1 border-white/10 text-white hover:bg-[#242424]">
+            <div className="flex gap-3 pt-4 border-t border-gray-200">
+              <Button variant="outline" className="flex-1 border-gray-200 text-gray-900 hover:bg-gray-100">
                 <Download className="w-4 h-4 mr-2" />
                 Download Contract
               </Button>
-              <Button variant="outline" className="flex-1 border-white/10 text-white hover:bg-[#242424]">
+              <Button variant="outline" className="flex-1 border-gray-200 text-gray-900 hover:bg-gray-100">
                 <Download className="w-4 h-4 mr-2" />
                 Download Bill of Sale
               </Button>

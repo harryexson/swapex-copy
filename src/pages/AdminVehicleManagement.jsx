@@ -145,11 +145,11 @@ export default function AdminVehicleManagement() {
       pending_verification: 'bg-amber-100 text-amber-800',
       rejected: 'bg-red-100 text-red-800',
       flagged: 'bg-orange-100 text-orange-800',
-      inactive: 'bg-[#242424] text-neutral-200',
+      inactive: 'bg-gray-100 text-neutral-200',
       sold: 'bg-blue-100 text-blue-800',
-      draft: 'bg-[#242424] text-neutral-200',
+      draft: 'bg-gray-100 text-neutral-200',
     };
-    return colors[status] || 'bg-[#242424] text-neutral-200';
+    return colors[status] || 'bg-gray-100 text-neutral-200';
   };
 
   const VehicleCard = ({ vehicle }) => (
@@ -158,7 +158,7 @@ export default function AdminVehicleManagement() {
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-3">
-              <h3 className="text-xl font-bold text-white">
+              <h3 className="text-xl font-bold text-gray-900">
                 {vehicle.year} {vehicle.make} {vehicle.model}
               </h3>
               <Badge className={getStatusColor(vehicle.status)}>
@@ -174,26 +174,26 @@ export default function AdminVehicleManagement() {
             
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-sm mb-4">
               <div>
-                <p className="text-neutral-500 text-xs">VIN</p>
-                <p className="font-mono text-white font-medium">{vehicle.vin}</p>
+                <p className="text-gray-400 text-xs">VIN</p>
+                <p className="font-mono text-gray-900 font-medium">{vehicle.vin}</p>
               </div>
               <div>
-                <p className="text-neutral-500 text-xs">Owner</p>
-                <p className="font-medium text-white">{vehicle.created_by}</p>
+                <p className="text-gray-400 text-xs">Owner</p>
+                <p className="font-medium text-gray-900">{vehicle.created_by}</p>
               </div>
               <div>
-                <p className="text-neutral-500 text-xs">Mileage</p>
-                <p className="font-medium text-white">{vehicle.mileage?.toLocaleString()} mi</p>
+                <p className="text-gray-400 text-xs">Mileage</p>
+                <p className="font-medium text-gray-900">{vehicle.mileage?.toLocaleString()} mi</p>
               </div>
               <div>
-                <p className="text-neutral-500 text-xs">Value</p>
-                <p className="font-medium text-white">
+                <p className="text-gray-400 text-xs">Value</p>
+                <p className="font-medium text-gray-900">
                   ${(vehicle.asking_price || vehicle.estimated_value)?.toLocaleString()}
                 </p>
               </div>
             </div>
 
-            <div className="text-xs text-neutral-500">
+            <div className="text-xs text-gray-400">
               Listed: {new Date(vehicle.created_date).toLocaleDateString()}
               {vehicle.ownership_verification?.verified_at && (
                 <span className="ml-4">
@@ -251,11 +251,11 @@ export default function AdminVehicleManagement() {
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Vehicle Management</h1>
-          <p className="text-neutral-400 text-lg">Manage all vehicle listings across platforms</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Vehicle Management</h1>
+          <p className="text-gray-500 text-lg">Manage all vehicle listings across platforms</p>
         </div>
 
         <Tabs value={platform} onValueChange={setPlatform}>
@@ -273,7 +273,7 @@ export default function AdminVehicleManagement() {
           <div className="mb-6 flex gap-4 flex-wrap">
             <div className="flex-1 min-w-[300px]">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <Input
                   placeholder="Search by make, model, VIN, or owner..."
                   value={searchTerm}
@@ -304,8 +304,8 @@ export default function AdminVehicleManagement() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <Car className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">No Vehicles Found</h3>
-                  <p className="text-neutral-400">Try adjusting your filters</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">No Vehicles Found</h3>
+                  <p className="text-gray-500">Try adjusting your filters</p>
                 </CardContent>
               </Card>
             ) : (
@@ -322,8 +322,8 @@ export default function AdminVehicleManagement() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <Car className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">No Vehicles Found</h3>
-                  <p className="text-neutral-400">Try adjusting your filters</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">No Vehicles Found</h3>
+                  <p className="text-gray-500">Try adjusting your filters</p>
                 </CardContent>
               </Card>
             ) : (
@@ -341,13 +341,13 @@ export default function AdminVehicleManagement() {
           <DialogContent className="max-w-2xl">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <Edit className="w-5 h-5 text-[#26C090]" />
+                <Edit className="w-5 h-5 text-amber-500" />
                 Edit Core Vehicle Information
               </DialogTitle>
             </DialogHeader>
             
-            <Alert className="border-[#26C090]/20 bg-[#26C090]/10">
-              <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
+            <Alert className="border-amber-400/20 bg-amber-400/10">
+              <AlertCircle className="w-4 h-4 text-amber-600" />
               <AlertDescription className="text-amber-800">
                 <strong>Admin Override:</strong> You are editing locked vehicle information. This should only be done with proper verification documents.
               </AlertDescription>
@@ -413,7 +413,7 @@ export default function AdminVehicleManagement() {
                 <Button
                   onClick={handleEditCoreInfo}
                   disabled={updateVehicleMutation.isPending}
-                  className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]"
+                  className="flex-1 bg-gray-900 hover:bg-black"
                 >
                   <Save className="w-4 h-4 mr-2" />
                   Save Changes
@@ -435,8 +435,8 @@ export default function AdminVehicleManagement() {
                   <h4 className="font-bold text-lg mb-2">
                     {selectedVehicle.year} {selectedVehicle.make} {selectedVehicle.model}
                   </h4>
-                  <p className="text-sm text-neutral-400">VIN: {selectedVehicle.vin}</p>
-                  <p className="text-sm text-neutral-400">Owner: {selectedVehicle.created_by}</p>
+                  <p className="text-sm text-gray-500">VIN: {selectedVehicle.vin}</p>
+                  <p className="text-sm text-gray-500">Owner: {selectedVehicle.created_by}</p>
                 </div>
               )}
 

@@ -45,9 +45,9 @@ export default function ResetPasswordPage() {
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-3 mb-3">
             <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 p-2" />
-            <span className="text-2xl font-bold text-white tracking-wide">{BRAND_NAME}</span>
+            <span className="text-2xl font-bold text-gray-900 tracking-wide">{BRAND_NAME}</span>
           </Link>
-          <h1 className="text-2xl font-extrabold text-white">Create New Password</h1>
+          <h1 className="text-2xl font-extrabold text-gray-900">Create New Password</h1>
           <p className="text-slate-400 text-xs mt-1">Enter your new password below.</p>
         </div>
 
@@ -64,7 +64,7 @@ export default function ResetPasswordPage() {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                    className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                   />
                 </div>
               </div>
@@ -79,17 +79,17 @@ export default function ResetPasswordPage() {
                     placeholder="••••••••"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                    className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                   />
                 </div>
               </div>
 
-              <Button type="submit" disabled={loading} className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
+              <Button type="submit" disabled={loading} className="w-full bg-gray-900 hover:bg-black text-white font-bold py-5 rounded-xl">
                 {loading ? "Updating..." : "Save Password & Login"}
               </Button>
 
               <div className="text-center pt-2">
-                <Link to="/Login" className="inline-flex items-center text-xs text-slate-400 hover:text-white">
+                <Link to="/Login" className="inline-flex items-center text-xs text-slate-400 hover:text-gray-900">
                   <ArrowLeft className="w-3.5 h-3.5 mr-1" /> Back to Login
                 </Link>
               </div>

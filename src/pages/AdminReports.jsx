@@ -264,15 +264,15 @@ export default function AdminReports() {
   const isLoading = loadingVehicles;
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white flex items-center gap-3">
-              <FileBarChart className="w-8 h-8 text-[#1FA87C]" />
+            <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+              <FileBarChart className="w-8 h-8 text-amber-600" />
               Platform Analytics
             </h1>
-            <p className="text-neutral-400 mt-1">Custom reports on platform activity and metrics</p>
+            <p className="text-gray-500 mt-1">Custom reports on platform activity and metrics</p>
           </div>
           <div className="flex items-center gap-4">
             <Select value={dateRange} onValueChange={setDateRange}>
@@ -305,14 +305,14 @@ export default function AdminReports() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-neutral-400">Total Vehicles</p>
-                      <p className="text-3xl font-bold text-white">{metrics.totalVehicles}</p>
+                      <p className="text-sm text-gray-500">Total Vehicles</p>
+                      <p className="text-3xl font-bold text-gray-900">{metrics.totalVehicles}</p>
                       <p className="text-xs text-emerald-600 flex items-center mt-1">
                         <ArrowUpRight className="w-3 h-3 mr-1" />
                         +{metrics.recentVehicles} this period
                       </p>
                     </div>
-                    <Car className="w-10 h-10 text-[#26C090]" />
+                    <Car className="w-10 h-10 text-amber-500" />
                   </div>
                 </CardContent>
               </Card>
@@ -321,9 +321,9 @@ export default function AdminReports() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-neutral-400">Swap Success Rate</p>
-                      <p className="text-3xl font-bold text-white">{metrics.swapSuccessRate}%</p>
-                      <p className="text-xs text-neutral-500 mt-1">
+                      <p className="text-sm text-gray-500">Swap Success Rate</p>
+                      <p className="text-3xl font-bold text-gray-900">{metrics.swapSuccessRate}%</p>
+                      <p className="text-xs text-gray-400 mt-1">
                         {metrics.completedSwaps} completed swaps
                       </p>
                     </div>
@@ -336,8 +336,8 @@ export default function AdminReports() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-neutral-400">Total Users</p>
-                      <p className="text-3xl font-bold text-white">{metrics.totalUsers}</p>
+                      <p className="text-sm text-gray-500">Total Users</p>
+                      <p className="text-3xl font-bold text-gray-900">{metrics.totalUsers}</p>
                       <p className="text-xs text-emerald-600 flex items-center mt-1">
                         <ArrowUpRight className="w-3 h-3 mr-1" />
                         +{metrics.recentUsers} this period
@@ -352,9 +352,9 @@ export default function AdminReports() {
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-neutral-400">User Engagement</p>
-                      <p className="text-3xl font-bold text-white">{metrics.engagementRate}%</p>
-                      <p className="text-xs text-neutral-500 mt-1">
+                      <p className="text-sm text-gray-500">User Engagement</p>
+                      <p className="text-3xl font-bold text-gray-900">{metrics.engagementRate}%</p>
+                      <p className="text-xs text-gray-400 mt-1">
                         {metrics.activeUsers} active users
                       </p>
                     </div>
@@ -425,7 +425,7 @@ export default function AdminReports() {
 
                 {/* Secondary Stats */}
                 <div className="grid grid-cols-4 gap-4">
-                  <Card className="border-none shadow-lg bg-[#26C090]/10">
+                  <Card className="border-none shadow-lg bg-amber-400/10">
                     <CardContent className="p-6 text-center">
                       <p className="text-sm text-amber-700">Avg Rating</p>
                       <p className="text-3xl font-bold text-amber-900">{metrics.avgRating} ⭐</p>
@@ -479,29 +479,29 @@ export default function AdminReports() {
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Exchange Vehicles</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Exchange Vehicles</span>
                           <Badge className="bg-amber-100 text-amber-800">{vehicles.length}</Badge>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Marketplace Vehicles</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Marketplace Vehicles</span>
                           <Badge className="bg-blue-100 text-blue-800">{vehiclesForSale.length}</Badge>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Active Listings</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Active Listings</span>
                           <Badge className="bg-emerald-100 text-emerald-800">
                             {vehicles.filter(v => v.status === 'active').length + vehiclesForSale.filter(v => v.status === 'active').length}
                           </Badge>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Pending Verification</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Pending Verification</span>
                           <Badge className="bg-amber-100 text-amber-800">
                             {vehicles.filter(v => v.status === 'pending_verification').length + vehiclesForSale.filter(v => v.status === 'pending_verification').length}
                           </Badge>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Avg Estimated Value</span>
-                          <Badge className="bg-[#242424] text-neutral-200">
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Avg Estimated Value</span>
+                          <Badge className="bg-gray-100 text-neutral-200">
                             ${(vehicles.reduce((sum, v) => sum + (v.estimated_value || 0), 0) / (vehicles.length || 1)).toFixed(0)}
                           </Badge>
                         </div>
@@ -555,7 +555,7 @@ export default function AdminReports() {
                           <p className="text-sm text-blue-700 mb-1">Completed Sales</p>
                           <p className="text-2xl font-bold text-blue-900">{metrics.completedSales}</p>
                         </div>
-                        <div className="p-4 bg-[#26C090]/10 rounded-lg">
+                        <div className="p-4 bg-amber-400/10 rounded-lg">
                           <p className="text-sm text-amber-700 mb-1">Pending Offers</p>
                           <p className="text-2xl font-bold text-amber-900">
                             {swapOffers.filter(o => o.status === 'pending').length + saleOffers.filter(o => o.status === 'pending').length}
@@ -602,28 +602,28 @@ export default function AdminReports() {
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Total Users</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Total Users</span>
                           <Badge className="bg-white/10 text-neutral-200">{users.length}</Badge>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Admin Users</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Admin Users</span>
                           <Badge className="bg-purple-100 text-purple-800">{users.filter(u => u.role === 'admin').length}</Badge>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Active Exchange Members</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Active Exchange Members</span>
                           <Badge className="bg-amber-100 text-amber-800">
                             {users.filter(u => u.membership_status === 'active').length}
                           </Badge>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Active Marketplace Members</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Active Marketplace Members</span>
                           <Badge className="bg-blue-100 text-blue-800">
                             {users.filter(u => u.marketplace_membership_status === 'active').length}
                           </Badge>
                         </div>
-                        <div className="flex justify-between items-center p-4 bg-[#161616] rounded-lg">
-                          <span className="text-neutral-400">Users with Listings</span>
+                        <div className="flex justify-between items-center p-4 bg-white rounded-lg">
+                          <span className="text-gray-500">Users with Listings</span>
                           <Badge className="bg-emerald-100 text-emerald-800">{metrics.activeUsers}</Badge>
                         </div>
                       </div>

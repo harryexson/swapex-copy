@@ -224,7 +224,7 @@ export default function OffersPage() {
         accepted: { className: 'bg-emerald-100 text-emerald-800', icon: CheckCircle2 },
         declined: { className: 'bg-red-100 text-red-800', icon: XCircle },
         countered: { className: 'bg-blue-100 text-blue-800', icon: RefreshCw },
-        withdrawn: { className: 'bg-[#242424] text-neutral-200', icon: Ban },
+        withdrawn: { className: 'bg-gray-100 text-neutral-200', icon: Ban },
         completed: { className: 'bg-emerald-100 text-emerald-800', icon: CheckCircle2 },
       };
       return statusConfig[offer.status] || statusConfig.pending;
@@ -241,31 +241,31 @@ export default function OffersPage() {
               <Badge className={statusConfig.className}>
                 {offer.status === 'countered' ? 'Counter Offer' : offer.status}
               </Badge>
-              <p className="text-sm text-neutral-500 mt-2">
+              <p className="text-sm text-gray-400 mt-2">
                 {new Date(offer.created_date).toLocaleDateString()}
               </p>
             </div>
             <StatusIcon className={`w-5 h-5 ${
-              offer.status === 'pending' ? 'text-[#26C090]' :
+              offer.status === 'pending' ? 'text-amber-500' :
               offer.status === 'accepted' ? 'text-emerald-500' :
               offer.status === 'countered' ? 'text-blue-500' :
               offer.status === 'declined' ? 'text-red-500' :
-              'text-neutral-500'
+              'text-gray-400'
             }`} />
           </div>
 
           <div className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-neutral-400 mb-1">
+              <p className="text-sm font-medium text-gray-500 mb-1">
                 {isReceived ? 'They offer:' : 'You offered:'}
               </p>
               {vehicles.offered && (
                 <div>
-                  <p className="font-bold text-white">
+                  <p className="font-bold text-gray-900">
                     {vehicles.offered.year} {vehicles.offered.make} {vehicles.offered.model}
                   </p>
                   {vehicles.offered.estimated_value && (
-                    <p className="text-sm text-neutral-400">
+                    <p className="text-sm text-gray-500">
                       Estimated value: ${vehicles.offered.estimated_value.toLocaleString()}
                     </p>
                   )}
@@ -273,17 +273,17 @@ export default function OffersPage() {
               )}
             </div>
 
-            <div className="border-t border-white/10 pt-4">
-              <p className="text-sm font-medium text-neutral-400 mb-1">
+            <div className="border-t border-gray-200 pt-4">
+              <p className="text-sm font-medium text-gray-500 mb-1">
                 {isReceived ? 'For your:' : 'For their:'}
               </p>
               {vehicles.requested && (
                 <div>
-                  <p className="font-bold text-white">
+                  <p className="font-bold text-gray-900">
                     {vehicles.requested.year} {vehicles.requested.make} {vehicles.requested.model}
                   </p>
                   {vehicles.requested.estimated_value && (
-                    <p className="text-sm text-neutral-400">
+                    <p className="text-sm text-gray-500">
                       Estimated value: ${vehicles.requested.estimated_value.toLocaleString()}
                     </p>
                   )}
@@ -293,7 +293,7 @@ export default function OffersPage() {
 
             {/* Counter offer terms display */}
             {offer.status === 'countered' && offer.terms?.cash_adjustment && (
-              <div className="border-t border-white/10 pt-4">
+              <div className="border-t border-gray-200 pt-4">
                 <div className="bg-blue-50 p-4 rounded-lg">
                   <p className="text-sm font-medium text-blue-800 mb-1">Counter Offer Terms:</p>
                   <p className="text-lg font-bold text-blue-900">
@@ -306,15 +306,15 @@ export default function OffersPage() {
               </div>
             )}
 
-            <div className="border-t border-white/10 pt-4">
-              <p className="text-sm font-medium text-neutral-400 mb-2">Message:</p>
-              <p className="text-neutral-400">{offer.message}</p>
+            <div className="border-t border-gray-200 pt-4">
+              <p className="text-sm font-medium text-gray-500 mb-2">Message:</p>
+              <p className="text-gray-500">{offer.message}</p>
             </div>
 
             {offer.response_message && (
-              <div className="border-t border-white/10 pt-4">
-                <p className="text-sm font-medium text-neutral-400 mb-2">Response:</p>
-                <p className="text-neutral-400">{offer.response_message}</p>
+              <div className="border-t border-gray-200 pt-4">
+                <p className="text-sm font-medium text-gray-500 mb-2">Response:</p>
+                <p className="text-gray-500">{offer.response_message}</p>
               </div>
             )}
 
@@ -368,7 +368,7 @@ export default function OffersPage() {
                     setShowCancelDialog(true);
                   }}
                   disabled={respondToOfferMutation.isPending}
-                  className="w-full border-white/10 text-neutral-400 hover:bg-[#161616]"
+                  className="w-full border-gray-200 text-gray-500 hover:bg-white"
                 >
                   <Ban className="w-4 h-4 mr-2" />
                   Cancel Offer
@@ -394,7 +394,7 @@ export default function OffersPage() {
                     setShowCancelDialog(true);
                   }}
                   disabled={respondToOfferMutation.isPending}
-                  className="w-full border-white/10 text-neutral-400 hover:bg-[#161616]"
+                  className="w-full border-gray-200 text-gray-500 hover:bg-white"
                 >
                   <Ban className="w-4 h-4 mr-2" />
                   Withdraw Offer
@@ -416,11 +416,11 @@ export default function OffersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-white mb-2">Swap Offers</h1>
-          <p className="text-neutral-400 text-lg">Manage incoming and outgoing swap proposals</p>
+          <h1 className="text-4xl font-bold text-gray-900 mb-2">Swap Offers</h1>
+          <p className="text-gray-500 text-lg">Manage incoming and outgoing swap proposals</p>
         </div>
 
         {/* Agreement Wizard Dialog */}
@@ -452,7 +452,7 @@ export default function OffersPage() {
               <DialogTitle>Decline Offer</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
-              <p className="text-neutral-400">
+              <p className="text-gray-500">
                 Are you sure you want to decline this offer? You can optionally provide a reason.
               </p>
               <div>
@@ -488,7 +488,7 @@ export default function OffersPage() {
               <DialogTitle>Make a Counter Offer</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
-              <p className="text-neutral-400">
+              <p className="text-gray-500">
                 Propose different terms for this swap. You can request a cash adjustment if the values don't match.
               </p>
               <div>
@@ -500,7 +500,7 @@ export default function OffersPage() {
                   placeholder="e.g., 2000 (positive = they pay you)"
                   className="mt-1"
                 />
-                <p className="text-xs text-neutral-500 mt-1">
+                <p className="text-xs text-gray-400 mt-1">
                   Enter a positive number if they should pay you, negative if you'll pay them
                 </p>
               </div>
@@ -538,7 +538,7 @@ export default function OffersPage() {
               <DialogTitle>Cancel Offer</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
-              <p className="text-neutral-400">
+              <p className="text-gray-500">
                 Are you sure you want to withdraw this offer? This action cannot be undone.
               </p>
             </div>
@@ -558,7 +558,7 @@ export default function OffersPage() {
         </Dialog>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-8 bg-[#1F1F1F] shadow-md">
+          <TabsList className="mb-8 bg-gray-50 shadow-md">
             <TabsTrigger value="received" className="px-8">
               Received ({receivedOffers.length})
             </TabsTrigger>
@@ -576,8 +576,8 @@ export default function OffersPage() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <FileText className="w-16 h-16 text-neutral-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">No Offers Received</h3>
-                  <p className="text-neutral-400">When someone is interested in your vehicles, offers will appear here</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">No Offers Received</h3>
+                  <p className="text-gray-500">When someone is interested in your vehicles, offers will appear here</p>
                 </CardContent>
               </Card>
             ) : (
@@ -598,8 +598,8 @@ export default function OffersPage() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <FileText className="w-16 h-16 text-neutral-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">No Offers Sent</h3>
-                  <p className="text-neutral-400">Browse vehicles and make your first swap offer</p>
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">No Offers Sent</h3>
+                  <p className="text-gray-500">Browse vehicles and make your first swap offer</p>
                 </CardContent>
               </Card>
             ) : (

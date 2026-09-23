@@ -73,7 +73,7 @@ export default function PricingScreen() {
             disabled={checkingOut === plan.plan_id}
           >
             {checkingOut === plan.plan_id ? (
-              <ActivityIndicator color={colors.accentText} />
+              <ActivityIndicator color={colors.primaryText} />
             ) : (
               <Text style={styles.subscribeText}>Get Started</Text>
             )}
@@ -116,11 +116,11 @@ const styles = StyleSheet.create({
   featureRow: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 8 },
   featureText: { color: colors.textSecondary, fontSize: 12, flex: 1 },
   subscribeButton: {
-    backgroundColor: colors.accent,
+    backgroundColor: colors.primary,
     borderRadius: radii.md,
     paddingVertical: 14,
     alignItems: "center",
     marginTop: 8,
   },
-  subscribeText: { color: colors.accentText, fontWeight: "800", fontSize: 13 },
+  subscribeText: { color: colors.primaryText, fontWeight: "800", fontSize: 13 },
 });

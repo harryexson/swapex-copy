@@ -374,15 +374,15 @@ export default function Dashboard() {
   const fullName = user?.full_name || "Donna Freeman";
 
   return (
-    <div className="min-h-screen bg-[#161616] text-white pb-28">
+    <div className="min-h-screen bg-white text-gray-900 pb-28">
       
       {/* ─── 1. TOP PROFILE & QUICK HUB HEADER (Matching Screen 1 Inspiration) ─── */}
-      <div className="bg-[#070707]/85 backdrop-blur-xl border-b border-white/10 sticky top-0 z-40 shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
+      <div className="bg-white/90 backdrop-blur-xl border-b border-gray-200 sticky top-0 z-40 shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
           
           {/* User Avatar + Location */}
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-white/10 shadow-sm bg-[#26C090] text-black flex items-center justify-center font-bold">
+            <div className="w-11 h-11 rounded-full overflow-hidden border-2 border-gray-200 shadow-sm bg-gray-900 text-white flex items-center justify-center font-bold">
               <img 
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" 
                 alt={fullName}
@@ -393,11 +393,11 @@ export default function Dashboard() {
               />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-extrabold text-white leading-tight">
+              <h2 className="text-sm sm:text-base font-extrabold text-gray-900 leading-tight">
                 {fullName}
               </h2>
-              <p className="text-xs text-neutral-500 font-semibold flex items-center gap-1 mt-0.5">
-                <MapPin className="w-3 h-3 text-neutral-500" />
+              <p className="text-xs text-gray-400 font-semibold flex items-center gap-1 mt-0.5">
+                <MapPin className="w-3 h-3 text-gray-400" />
                 <span>{currentLocation}</span>
               </p>
             </div>
@@ -410,7 +410,7 @@ export default function Dashboard() {
               className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all ${
                 activeCategoryTab === "saved"
                   ? "bg-rose-50 border-rose-200 text-rose-600"
-                  : "bg-[#1F1F1F] border-white/10 text-neutral-400 hover:bg-[#242424]"
+                  : "bg-gray-50 border-gray-200 text-gray-500 hover:bg-gray-100"
               }`}
               aria-label="Wishlist"
             >
@@ -419,7 +419,7 @@ export default function Dashboard() {
 
             <Link to={createPageUrl("NotificationSettings")}>
               <button
-                className="w-10 h-10 rounded-full bg-[#1F1F1F] border border-white/10 flex items-center justify-center text-neutral-400 hover:bg-[#242424] transition-all relative"
+                className="w-10 h-10 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-all relative"
                 aria-label="Notifications"
               >
                 <Bell className="w-4 h-4" />
@@ -430,7 +430,7 @@ export default function Dashboard() {
             </Link>
 
             <Link to={createPageUrl("MyVehicles")} className="hidden sm:block">
-              <Button size="sm" className="bg-[#26C090] hover:bg-[#34D6A0] text-black rounded-full text-xs font-bold px-4 h-10 shadow-sm">
+              <Button size="sm" className="bg-gray-900 hover:bg-black text-white rounded-full text-xs font-bold px-4 h-10 shadow-sm">
                 <Plus className="w-3.5 h-3.5 mr-1" />
                 List Vehicle
               </Button>
@@ -446,18 +446,18 @@ export default function Dashboard() {
         {/* ─── 2. SEARCH & FILTER QUICK BAR (Screen 1 Pill Bar) ─── */}
         <div className="flex items-center gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
             <Input
               placeholder="Search make, model, category, or features..."
               value={searchKeyword}
               onChange={(e) => setSearchKeyword(e.target.value)}
-              className="h-12 pl-11 pr-4 rounded-full bg-[#1F1F1F] border-white/10 shadow-sm text-sm font-medium text-white focus:ring-[#26C090]"
+              className="h-12 pl-11 pr-4 rounded-full bg-gray-50 border-gray-200 shadow-sm text-sm font-medium text-gray-900 focus:ring-amber-400"
             />
           </div>
 
           <button
             onClick={() => setShowSortFilterDrawer(true)}
-            className="h-12 px-4 rounded-full bg-[#1F1F1F] border border-white/10 shadow-sm hover:bg-[#242424] flex items-center justify-center text-neutral-400 transition-all gap-2"
+            className="h-12 px-4 rounded-full bg-gray-50 border border-gray-200 shadow-sm hover:bg-gray-100 flex items-center justify-center text-gray-500 transition-all gap-2"
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span className="text-xs font-bold hidden sm:inline">Filter</span>
@@ -492,7 +492,7 @@ export default function Dashboard() {
                 className={`flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
                   active
                     ? "bg-blue-600 text-white shadow-md border-blue-600"
-                    : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-white/10 shadow-sm"
+                    : "bg-gray-50 text-gray-500 hover:bg-gray-100 border border-gray-200 shadow-sm"
                 }`}
               >
                 <span>{type.name}</span>
@@ -511,8 +511,8 @@ export default function Dashboard() {
                 onClick={() => setSelectedBrandChip(chip.name)}
                 className={`flex items-center gap-2 text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap transition-all ${
                   active
-                    ? "bg-[#26C090] text-black shadow-md"
-                    : "bg-[#1F1F1F] text-neutral-400 hover:bg-[#242424] border border-white/10 shadow-sm"
+                    ? "bg-gray-900 text-white shadow-md"
+                    : "bg-gray-50 text-gray-500 hover:bg-gray-100 border border-gray-200 shadow-sm"
                 }`}
               >
                 {chip.logo && (
@@ -562,16 +562,16 @@ export default function Dashboard() {
         />
 
         {/* ─── QUICK ESCROW APPOINTMENT & TEST SEED BAR ─── */}
-        <div className="bg-gradient-to-r from-[#1B100A] via-[#281F1A] to-[#382E29] rounded-[28px] p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="bg-gradient-to-r from-gray-900 via-gray-900 to-gray-800 rounded-[28px] p-5 sm:p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#26C090]/20 border border-[#26C090]/30 flex items-center justify-center text-[#26C090] font-bold text-lg">
+            <div className="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-amber-500 font-bold text-lg">
               🛡️
             </div>
             <div>
               <h4 className="text-sm sm:text-base font-extrabold text-white">
                 Book Safe Escrow & 150-Point Parity Inspection
               </h4>
-              <p className="text-xs text-neutral-400">
+              <p className="text-xs text-gray-400">
                 Lock verified appointments with certified inspectors, title parity guarantee & Stripe Escrow.
               </p>
             </div>
@@ -586,13 +586,13 @@ export default function Dashboard() {
                 alert(`Test data seeded successfully! Created ${res.vehiclesCreated} vehicles.`);
                 window.location.reload();
               }}
-              className="rounded-full bg-[#242424] text-neutral-400 border-white/10 hover:bg-[#242424] text-xs font-bold px-4 py-5"
+              className="rounded-full bg-white text-gray-700 border-gray-200 hover:bg-gray-100 text-xs font-bold px-4 py-5"
             >
               ⚡ Seed Test Data
             </Button>
 
             <Link to={createPageUrl("AppointmentBooking")}>
-              <Button className="rounded-full bg-[#26C090] hover:bg-[#26C090] text-slate-950 font-black text-xs px-5 py-5 shadow-md">
+              <Button className="rounded-full bg-amber-400 hover:bg-amber-300 text-gray-900 font-black text-xs px-5 py-5 shadow-md">
                 <span>Book Appointment</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
               </Button>
@@ -624,7 +624,7 @@ export default function Dashboard() {
         {/* ─── 6. HERO CARDS SECTION (Screen 1 Inspiration Style) ─── */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
               <span>⚡</span>
               <span>Featured Luxury Drive & Swaps</span>
             </h3>
@@ -656,10 +656,10 @@ export default function Dashboard() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">
                 Wishlist & Swap Candidates
               </h3>
-              <p className="text-xs text-neutral-500 font-medium">
+              <p className="text-xs text-gray-400 font-medium">
                 Verified luxury automobiles with transparent pricing & parity verification
               </p>
             </div>
@@ -688,9 +688,9 @@ export default function Dashboard() {
         <OurCollectionSection selectedMarketplace={activeMarketplaceChannel} />
 
         {/* ─── 9. FULL CATALOG GRID & COLLAPSIBLE FILTERS ─── */}
-        <div className="space-y-6 pt-4 border-t border-white/10">
+        <div className="space-y-6 pt-4 border-t border-gray-200">
           <div className="flex items-center justify-between">
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900">
               Explore Available Vehicles ({filteredListings.length}+)
             </h3>
             <div className="flex items-center gap-2">

@@ -65,7 +65,7 @@ export default function SubscriptionSuccessPage() {
         className="max-w-lg w-full"
       >
         <Card className="border-none shadow-2xl overflow-hidden">
-          <div className="bg-gradient-to-r from-emerald-500 to-emerald-600 p-8 text-center text-white">
+          <div className="bg-gradient-to-r from-emerald-500 to-emerald-600 p-8 text-center text-gray-900">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
@@ -83,8 +83,8 @@ export default function SubscriptionSuccessPage() {
 
           <CardContent className="p-8 text-center space-y-6">
             {syncing && (
-              <div className="flex items-center justify-center gap-2 text-[#1FA87C]">
-                <div className="w-5 h-5 border-2 border-[#26C090] border-t-transparent rounded-full animate-spin"></div>
+              <div className="flex items-center justify-center gap-2 text-amber-600">
+                <div className="w-5 h-5 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
                 <span>Setting up your subscription...</span>
               </div>
             )}
@@ -113,8 +113,8 @@ export default function SubscriptionSuccessPage() {
               <h3 className="font-semibold text-slate-900 mb-4">What's Next?</h3>
               <ul className="space-y-3 text-left">
                 <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[#26C090]/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#1FA87C] font-bold text-sm">1</span>
+                  <div className="w-6 h-6 bg-amber-400/10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-amber-600 font-bold text-sm">1</span>
                   </div>
                   <span className="text-slate-700">
                     {platform === 'bundle'
@@ -126,8 +126,8 @@ export default function SubscriptionSuccessPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[#26C090]/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#1FA87C] font-bold text-sm">2</span>
+                  <div className="w-6 h-6 bg-amber-400/10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-amber-600 font-bold text-sm">2</span>
                   </div>
                   <span className="text-slate-700">
                     {platform === 'bundle'
@@ -139,8 +139,8 @@ export default function SubscriptionSuccessPage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <div className="w-6 h-6 bg-[#26C090]/10 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-[#1FA87C] font-bold text-sm">3</span>
+                  <div className="w-6 h-6 bg-amber-400/10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <span className="text-amber-600 font-bold text-sm">3</span>
                   </div>
                   <span className="text-slate-700">
                     {platform === 'bundle'
@@ -156,7 +156,7 @@ export default function SubscriptionSuccessPage() {
 
             <div className="flex flex-col gap-3">
               <Link to={platform === 'bundle' ? createPageUrl("AllMyListings") : platform === 'exchange' ? createPageUrl("MyVehicles") : createPageUrl("MyListings")}>
-                <Button className="w-full bg-[#26C090] hover:bg-[#1FA87C] py-6 text-lg">
+                <Button className="w-full bg-gray-900 hover:bg-black py-6 text-lg">
                   <Car className="w-5 h-5 mr-2" />
                   {platform === 'bundle' ? 'Manage All Listings' : 'List Your First Vehicle'}
                   <ArrowRight className="w-5 h-5 ml-2" />

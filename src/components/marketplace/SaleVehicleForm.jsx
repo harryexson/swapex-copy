@@ -167,10 +167,10 @@ export default function SaleVehicleForm({ vehicle, onSave, onCancel, isLoading, 
 
   return (
     <Card className="border-none shadow-xl">
-      <CardHeader className="bg-gradient-to-r from-[#26C090]/10 to-[#1FA87C]/10">
+      <CardHeader className="bg-gradient-to-r from-amber-400/10 to-amber-600/10">
         <CardTitle className="text-2xl flex items-center justify-between">
           <span className="flex items-center gap-2">
-            <Star className="w-6 h-6 text-[#26C090]" />
+            <Star className="w-6 h-6 text-amber-500" />
             {vehicle ? 'Edit Premium Listing' : 'Create Premium Listing'}
           </span>
           <Badge variant={totalPhotos >= requiredPhotos ? "default" : "secondary"} className="text-sm">
@@ -189,7 +189,7 @@ export default function SaleVehicleForm({ vehicle, onSave, onCancel, isLoading, 
         )}
         
         <Alert className="mb-6 border-amber-200 bg-amber-50">
-          <AlertCircle className="w-4 h-4 text-[#1FA87C]" />
+          <AlertCircle className="w-4 h-4 text-amber-600" />
           <AlertDescription className="text-amber-800">
             <strong>Premium Marketplace Standards:</strong> This is an exclusive platform for immaculate vehicles. Please provide comprehensive photos and complete, honest information. Listings that don't meet our quality standards may be removed.
           </AlertDescription>
@@ -468,7 +468,7 @@ export default function SaleVehicleForm({ vehicle, onSave, onCancel, isLoading, 
           {/* Required Disclosures */}
           <div>
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-[#26C090]" />
+              <AlertCircle className="w-5 h-5 text-amber-500" />
               Required Disclosures
             </h3>
             <div className="space-y-4 bg-slate-50 p-6 rounded-xl">
@@ -594,7 +594,7 @@ export default function SaleVehicleForm({ vehicle, onSave, onCancel, isLoading, 
           {/* Photo Upload Section */}
           <div>
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
-              <Camera className="w-5 h-5 text-[#26C090]" />
+              <Camera className="w-5 h-5 text-amber-500" />
               Professional Vehicle Photography (Required)
             </h3>
             
@@ -605,7 +605,7 @@ export default function SaleVehicleForm({ vehicle, onSave, onCancel, isLoading, 
               </div>
               <div className="w-full bg-amber-200 rounded-full h-2">
                 <div 
-                  className="bg-[#26C090] h-2 rounded-full transition-all duration-300"
+                  className="bg-gray-900 h-2 rounded-full transition-all duration-300"
                   style={{ width: `${Math.min(photoProgress, 100)}%` }}
                 />
               </div>
@@ -641,7 +641,7 @@ export default function SaleVehicleForm({ vehicle, onSave, onCancel, isLoading, 
                     />
                     <label
                       htmlFor={`photo-upload-${category}`}
-                      className="flex items-center justify-center gap-2 p-3 border-2 border-dashed border-slate-300 rounded-lg hover:border-[#26C090] cursor-pointer transition-colors"
+                      className="flex items-center justify-center gap-2 p-3 border-2 border-dashed border-slate-300 rounded-lg hover:border-amber-400 cursor-pointer transition-colors"
                     >
                       <Upload className="w-4 h-4" />
                       <span className="text-sm">{uploading ? 'Uploading...' : 'Upload Photos'}</span>
@@ -676,7 +676,7 @@ export default function SaleVehicleForm({ vehicle, onSave, onCancel, isLoading, 
             <Button 
               type="submit" 
               disabled={isLoading || totalPhotos < requiredPhotos}
-              className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]"
+              className="flex-1 bg-gray-900 hover:bg-black"
             >
               {isLoading ? 'Saving...' : (vehicle ? 'Update Listing' : 'Create Premium Listing')}
             </Button>

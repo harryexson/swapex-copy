@@ -274,14 +274,14 @@ export default function ProfilePage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#161616] p-8">
+      <div className="min-h-screen bg-white p-8">
         <Skeleton className="h-64 w-full mb-8" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#161616] p-8">
+    <div className="min-h-screen bg-white p-8">
       <div className="max-w-7xl mx-auto">
         {/* Profile Header */}
         <Card className="border-none shadow-xl mb-8">
@@ -289,13 +289,13 @@ export default function ProfilePage() {
             <div className="flex flex-col md:flex-row items-start gap-6">
               <Avatar className="w-28 h-28">
                 <AvatarImage src={user.profile_photo} />
-                <AvatarFallback className="bg-gradient-to-br from-[#26C090] to-[#1FA87C] text-white text-4xl font-bold">
+                <AvatarFallback className="bg-gradient-to-br from-amber-400 to-amber-600 text-gray-900 text-4xl font-bold">
                   {user.full_name?.[0]?.toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1">
                 <div className="flex items-start justify-between mb-2">
-                  <h1 className="text-3xl font-bold text-white">{user.full_name}</h1>
+                  <h1 className="text-3xl font-bold text-gray-900">{user.full_name}</h1>
                   <Button 
                     variant="outline" 
                     size="sm"
@@ -307,7 +307,7 @@ export default function ProfilePage() {
                   </Button>
                 </div>
 
-                <div className="flex flex-wrap gap-3 text-sm text-neutral-400 mb-4">
+                <div className="flex flex-wrap gap-3 text-sm text-gray-500 mb-4">
                   <span className="flex items-center gap-1">
                     <Mail className="w-4 h-4" />
                     {user.email}
@@ -327,7 +327,7 @@ export default function ProfilePage() {
                 </div>
 
                 {user.bio && (
-                  <p className="text-neutral-400 mb-4 max-w-2xl">{user.bio}</p>
+                  <p className="text-gray-500 mb-4 max-w-2xl">{user.bio}</p>
                 )}
 
                 <div className="flex flex-wrap gap-3 mb-4">
@@ -341,23 +341,23 @@ export default function ProfilePage() {
 
                 <div className="flex flex-wrap gap-6">
                   <div>
-                    <p className="text-2xl font-bold text-white">{user.trading_stats?.total_swaps_completed || 0}</p>
-                    <p className="text-sm text-neutral-400">Swaps</p>
+                    <p className="text-2xl font-bold text-gray-900">{user.trading_stats?.total_swaps_completed || 0}</p>
+                    <p className="text-sm text-gray-500">Swaps</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-white">{user.trading_stats?.total_sales_completed || 0}</p>
-                    <p className="text-sm text-neutral-400">Sales</p>
+                    <p className="text-2xl font-bold text-gray-900">{user.trading_stats?.total_sales_completed || 0}</p>
+                    <p className="text-sm text-gray-500">Sales</p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold text-white">{user.trading_stats?.total_purchases_completed || 0}</p>
-                    <p className="text-sm text-neutral-400">Purchases</p>
+                    <p className="text-2xl font-bold text-gray-900">{user.trading_stats?.total_purchases_completed || 0}</p>
+                    <p className="text-sm text-gray-500">Purchases</p>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Star className="w-5 h-5 text-[#26C090] fill-[#26C090]" />
-                    <p className="text-2xl font-bold text-white">
+                    <Star className="w-5 h-5 text-amber-500 fill-amber-400" />
+                    <p className="text-2xl font-bold text-gray-900">
                       {averageRatings?.overall || '5.0'}
                     </p>
-                    <p className="text-sm text-neutral-400 ml-1">({reviews.length} reviews)</p>
+                    <p className="text-sm text-gray-500 ml-1">({reviews.length} reviews)</p>
                   </div>
                 </div>
 
@@ -387,7 +387,7 @@ export default function ProfilePage() {
         </Dialog>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="mb-8 bg-[#1F1F1F] shadow-md w-full justify-start overflow-x-auto overflow-y-hidden whitespace-nowrap scrollbar-none py-1 h-auto flex-nowrap">
+          <TabsList className="mb-8 bg-gray-50 shadow-md w-full justify-start overflow-x-auto overflow-y-hidden whitespace-nowrap scrollbar-none py-1 h-auto flex-nowrap">
             <TabsTrigger value="overview" className="px-8">
               <User className="w-4 h-4 mr-2" />
               Overview
@@ -428,39 +428,39 @@ export default function ProfilePage() {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <Label>Phone</Label>
-                    <p className="mt-1 text-white">{user.phone || 'Not provided'}</p>
+                    <p className="mt-1 text-gray-900">{user.phone || 'Not provided'}</p>
                   </div>
                   <div>
                     <Label>Location</Label>
-                    <p className="mt-1 text-white">
+                    <p className="mt-1 text-gray-900">
                       {user.location ? `${user.location.city}, ${user.location.state}` : 'Not provided'}
                     </p>
                   </div>
                   <div className="md:col-span-2">
                     <Label>Bio</Label>
-                    <p className="mt-1 text-white">{user.bio || 'No bio added yet'}</p>
+                    <p className="mt-1 text-gray-900">{user.bio || 'No bio added yet'}</p>
                   </div>
                 </div>
 
                 <div className="pt-6 border-t">
-                  <h3 className="text-lg font-semibold text-white mb-4">Account Details</h3>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Account Details</h3>
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-sm text-neutral-400">Exchange Customer ID</p>
-                      <p className="font-mono text-sm text-white">{user.customer_id_exchange || 'Not assigned'}</p>
+                      <p className="text-sm text-gray-500">Exchange Customer ID</p>
+                      <p className="font-mono text-sm text-gray-900">{user.customer_id_exchange || 'Not assigned'}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-neutral-400">Marketplace Customer ID</p>
-                      <p className="font-mono text-sm text-white">{user.customer_id_marketplace || 'Not assigned'}</p>
+                      <p className="text-sm text-gray-500">Marketplace Customer ID</p>
+                      <p className="font-mono text-sm text-gray-900">{user.customer_id_marketplace || 'Not assigned'}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-neutral-400">Member Since</p>
-                      <p className="text-sm text-white">
+                      <p className="text-sm text-gray-500">Member Since</p>
+                      <p className="text-sm text-gray-900">
                         {user.created_date ? new Date(user.created_date).toLocaleDateString() : 'N/A'}
                       </p>
                     </div>
                     <div>
-                      <p className="text-sm text-neutral-400">Account Status</p>
+                      <p className="text-sm text-gray-500">Account Status</p>
                       <Badge className="bg-emerald-100 text-emerald-800">
                         {user.account_status || 'Active'}
                       </Badge>
@@ -469,8 +469,8 @@ export default function ProfilePage() {
                 </div>
 
                 <div className="pt-6 border-t mt-6">
-                  <h3 className="text-lg font-semibold text-white mb-4">Security Settings</h3>
-                  <form onSubmit={handlePasswordChange} className="space-y-4 max-w-md bg-[#161616] p-6 rounded-xl border border-white/10">
+                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Security Settings</h3>
+                  <form onSubmit={handlePasswordChange} className="space-y-4 max-w-md bg-white p-6 rounded-xl border border-gray-200">
                     <div>
                       <Label htmlFor="new-password">New Password</Label>
                       <Input
@@ -479,7 +479,7 @@ export default function ProfilePage() {
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="mt-1 bg-[#1F1F1F]"
+                        className="mt-1 bg-gray-50"
                         required
                       />
                     </div>
@@ -491,7 +491,7 @@ export default function ProfilePage() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="••••••••"
-                        className="mt-1 bg-[#1F1F1F]"
+                        className="mt-1 bg-gray-50"
                         required
                       />
                     </div>
@@ -501,7 +501,7 @@ export default function ProfilePage() {
                     {passwordSuccess && (
                       <p className="text-sm text-emerald-700 bg-emerald-50 p-2 rounded">Password updated successfully!</p>
                     )}
-                    <Button type="submit" disabled={passwordUpdating} className="bg-[#26C090] hover:bg-[#34D6A0] text-black">
+                    <Button type="submit" disabled={passwordUpdating} className="bg-gray-900 hover:bg-black text-white">
                       {passwordUpdating ? 'Updating...' : 'Update Password'}
                     </Button>
                   </form>
@@ -525,32 +525,32 @@ export default function ProfilePage() {
                 <CardContent>
                   <div className="grid md:grid-cols-4 gap-6">
                     <div className="text-center">
-                      <p className="text-4xl font-bold text-white">{averageRatings.overall}</p>
+                      <p className="text-4xl font-bold text-gray-900">{averageRatings.overall}</p>
                       <div className="flex items-center justify-center gap-1 my-2">
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star
                             key={star}
                             className={`w-5 h-5 ${
                               star <= Math.round(parseFloat(averageRatings.overall))
-                                ? 'fill-[#26C090] text-[#26C090]'
+                                ? 'fill-amber-400 text-amber-500'
                                 : 'text-slate-300'
                             }`}
                           />
                         ))}
                       </div>
-                      <p className="text-sm text-neutral-400">Overall Rating</p>
+                      <p className="text-sm text-gray-500">Overall Rating</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-2xl font-bold text-white">{averageRatings.communication}</p>
-                      <p className="text-sm text-neutral-400 mt-2">Communication</p>
+                      <p className="text-2xl font-bold text-gray-900">{averageRatings.communication}</p>
+                      <p className="text-sm text-gray-500 mt-2">Communication</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-2xl font-bold text-white">{averageRatings.reliability}</p>
-                      <p className="text-sm text-neutral-400 mt-2">Reliability</p>
+                      <p className="text-2xl font-bold text-gray-900">{averageRatings.reliability}</p>
+                      <p className="text-sm text-gray-500 mt-2">Reliability</p>
                     </div>
                     <div className="text-center">
-                      <p className="text-2xl font-bold text-white">{averageRatings.accuracy}</p>
-                      <p className="text-sm text-neutral-400 mt-2">Vehicle Accuracy</p>
+                      <p className="text-2xl font-bold text-gray-900">{averageRatings.accuracy}</p>
+                      <p className="text-sm text-gray-500 mt-2">Vehicle Accuracy</p>
                     </div>
                   </div>
                 </CardContent>
@@ -563,10 +563,10 @@ export default function ProfilePage() {
           {/* My Garage Tab */}
           <TabsContent value="garage">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold text-white">My Garage</h2>
+              <h2 className="text-2xl font-bold text-gray-900">My Garage</h2>
               <Dialog open={showGarageDialog} onOpenChange={setShowGarageDialog}>
                 <DialogTrigger asChild>
-                  <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+                  <Button className="bg-gray-900 hover:bg-black">
                     <Plus className="w-4 h-4 mr-2" />
                     Add Vehicle
                   </Button>
@@ -698,7 +698,7 @@ export default function ProfilePage() {
                             )}
                           </Button>
                         </div>
-                        <p className="text-xs text-neutral-500 mt-1">
+                        <p className="text-xs text-gray-400 mt-1">
                           Auto-fill using AI valuation tool
                         </p>
                       </div>
@@ -744,7 +744,7 @@ export default function ProfilePage() {
                       <Button variant="outline" onClick={() => setShowGarageDialog(false)} className="flex-1">
                         Cancel
                       </Button>
-                      <Button onClick={handleAddGarageVehicle} className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]">
+                      <Button onClick={handleAddGarageVehicle} className="flex-1 bg-gray-900 hover:bg-black">
                         Add to Garage
                       </Button>
                     </div>
@@ -757,11 +757,11 @@ export default function ProfilePage() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <Car className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">Your Garage is Empty</h3>
-                  <p className="text-neutral-400 mb-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Your Garage is Empty</h3>
+                  <p className="text-gray-500 mb-6">
                     Add vehicles you own to keep track of your collection
                   </p>
-                  <Button onClick={() => setShowGarageDialog(true)} className="bg-[#26C090] hover:bg-[#1FA87C]">
+                  <Button onClick={() => setShowGarageDialog(true)} className="bg-gray-900 hover:bg-black">
                     <Plus className="w-4 h-4 mr-2" />
                     Add First Vehicle
                   </Button>
@@ -774,10 +774,10 @@ export default function ProfilePage() {
                     <CardContent className="p-6">
                       <div className="flex justify-between items-start mb-4">
                         <div>
-                          <h3 className="text-xl font-bold text-white">
+                          <h3 className="text-xl font-bold text-gray-900">
                             {vehicle.year} {vehicle.make} {vehicle.model}
                           </h3>
-                          <p className="text-sm text-neutral-400">{vehicle.color} • {vehicle.mileage?.toLocaleString()} miles</p>
+                          <p className="text-sm text-gray-500">{vehicle.color} • {vehicle.mileage?.toLocaleString()} miles</p>
                         </div>
                         <Button
                           variant="ghost"
@@ -791,27 +791,27 @@ export default function ProfilePage() {
 
                       <div className="space-y-2 mb-4">
                         <div className="flex justify-between text-sm">
-                          <span className="text-neutral-400">VIN:</span>
-                          <span className="font-mono text-white">{vehicle.vin || 'N/A'}</span>
+                          <span className="text-gray-500">VIN:</span>
+                          <span className="font-mono text-gray-900">{vehicle.vin || 'N/A'}</span>
                         </div>
                         <div className="flex justify-between text-sm">
-                          <span className="text-neutral-400">Body Type:</span>
-                          <span className="text-white capitalize">{vehicle.body_type}</span>
+                          <span className="text-gray-500">Body Type:</span>
+                          <span className="text-gray-900 capitalize">{vehicle.body_type}</span>
                         </div>
                         <div className="flex justify-between text-sm">
-                          <span className="text-neutral-400">Transmission:</span>
-                          <span className="text-white capitalize">{vehicle.transmission}</span>
+                          <span className="text-gray-500">Transmission:</span>
+                          <span className="text-gray-900 capitalize">{vehicle.transmission}</span>
                         </div>
                         {vehicle.estimated_value && (
                           <div className="flex justify-between text-sm">
-                            <span className="text-neutral-400">Estimated Value:</span>
-                            <span className="font-bold text-[#1FA87C]">${vehicle.estimated_value.toLocaleString()}</span>
+                            <span className="text-gray-500">Estimated Value:</span>
+                            <span className="font-bold text-amber-600">${vehicle.estimated_value.toLocaleString()}</span>
                           </div>
                         )}
                       </div>
 
                       {vehicle.notes && (
-                        <p className="text-sm text-neutral-400 mb-4 p-3 bg-[#161616] rounded-lg">
+                        <p className="text-sm text-gray-500 mb-4 p-3 bg-white rounded-lg">
                           {vehicle.notes}
                         </p>
                       )}
@@ -834,10 +834,10 @@ export default function ProfilePage() {
           {/* Wishlist Tab */}
           <TabsContent value="wishlist">
             <div className="flex justify-between items-center mb-6">
-              <h2 className="text-2xl font-bold text-white">My Wishlist</h2>
+              <h2 className="text-2xl font-bold text-gray-900">My Wishlist</h2>
               <Dialog open={showWishlistDialog} onOpenChange={setShowWishlistDialog}>
                 <DialogTrigger asChild>
-                  <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+                  <Button className="bg-gray-900 hover:bg-black">
                     <Plus className="w-4 h-4 mr-2" />
                     Add to Wishlist
                   </Button>
@@ -940,7 +940,7 @@ export default function ProfilePage() {
                       <Button variant="outline" onClick={() => setShowWishlistDialog(false)} className="flex-1">
                         Cancel
                       </Button>
-                      <Button onClick={handleAddWishlistItem} className="flex-1 bg-[#26C090] hover:bg-[#1FA87C]">
+                      <Button onClick={handleAddWishlistItem} className="flex-1 bg-gray-900 hover:bg-black">
                         Add to Wishlist
                       </Button>
                     </div>
@@ -953,11 +953,11 @@ export default function ProfilePage() {
               <Card className="border-none shadow-lg">
                 <CardContent className="p-16 text-center">
                   <Heart className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-white mb-2">Your Wishlist is Empty</h3>
-                  <p className="text-neutral-400 mb-6">
+                  <h3 className="text-xl font-bold text-gray-900 mb-2">Your Wishlist is Empty</h3>
+                  <p className="text-gray-500 mb-6">
                     Add vehicles you're looking for to get matched with potential swaps or sales
                   </p>
-                  <Button onClick={() => setShowWishlistDialog(true)} className="bg-[#26C090] hover:bg-[#1FA87C]">
+                  <Button onClick={() => setShowWishlistDialog(true)} className="bg-gray-900 hover:bg-black">
                     <Plus className="w-4 h-4 mr-2" />
                     Add First Item
                   </Button>
@@ -970,7 +970,7 @@ export default function ProfilePage() {
                     <CardContent className="p-6">
                       <div className="flex justify-between items-start mb-4">
                         <div>
-                          <h3 className="text-xl font-bold text-white">
+                          <h3 className="text-xl font-bold text-gray-900">
                             {item.make} {item.model || '(Any Model)'}
                           </h3>
                           <Badge className={
@@ -994,34 +994,34 @@ export default function ProfilePage() {
                       <div className="space-y-2 mb-4">
                         {(item.min_year || item.max_year) && (
                           <div className="flex justify-between text-sm">
-                            <span className="text-neutral-400">Year Range:</span>
-                            <span className="text-white">
+                            <span className="text-gray-500">Year Range:</span>
+                            <span className="text-gray-900">
                               {item.min_year || 'Any'} - {item.max_year || 'Present'}
                             </span>
                           </div>
                         )}
                         {item.max_mileage && (
                           <div className="flex justify-between text-sm">
-                            <span className="text-neutral-400">Max Mileage:</span>
-                            <span className="text-white">{item.max_mileage.toLocaleString()} miles</span>
+                            <span className="text-gray-500">Max Mileage:</span>
+                            <span className="text-gray-900">{item.max_mileage.toLocaleString()} miles</span>
                           </div>
                         )}
                         {item.max_budget && (
                           <div className="flex justify-between text-sm">
-                            <span className="text-neutral-400">Max Budget:</span>
-                            <span className="font-bold text-[#1FA87C]">${item.max_budget.toLocaleString()}</span>
+                            <span className="text-gray-500">Max Budget:</span>
+                            <span className="font-bold text-amber-600">${item.max_budget.toLocaleString()}</span>
                           </div>
                         )}
                         {item.transmission !== 'any' && (
                           <div className="flex justify-between text-sm">
-                            <span className="text-neutral-400">Transmission:</span>
-                            <span className="text-white capitalize">{item.transmission}</span>
+                            <span className="text-gray-500">Transmission:</span>
+                            <span className="text-gray-900 capitalize">{item.transmission}</span>
                           </div>
                         )}
                       </div>
 
                       {item.notes && (
-                        <p className="text-sm text-neutral-400 p-3 bg-[#161616] rounded-lg">
+                        <p className="text-sm text-gray-500 p-3 bg-white rounded-lg">
                           {item.notes}
                         </p>
                       )}
@@ -1070,7 +1070,7 @@ function SubscriptionManagement({ user }) {
       trialing: 'bg-blue-100 text-blue-800',
       unpaid: 'bg-red-100 text-red-800'
     };
-    return colors[status] || 'bg-[#242424] text-neutral-200';
+    return colors[status] || 'bg-gray-100 text-neutral-200';
   };
 
   const getPlatformLabel = (platform) => {
@@ -1089,7 +1089,7 @@ function SubscriptionManagement({ user }) {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold text-white">Subscription Management</h2>
+        <h2 className="text-2xl font-bold text-gray-900">Subscription Management</h2>
         <Link to={createPageUrl("ManageSubscription")}>
           <Button className="bg-blue-600 hover:bg-blue-700">
             Manage Subscriptions
@@ -1101,12 +1101,12 @@ function SubscriptionManagement({ user }) {
         <Card className="border-none shadow-lg">
           <CardContent className="p-16 text-center">
             <Star className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-xl font-bold text-white mb-2">No Active Subscriptions</h3>
-            <p className="text-neutral-400 mb-6">
+            <h3 className="text-xl font-bold text-gray-900 mb-2">No Active Subscriptions</h3>
+            <p className="text-gray-500 mb-6">
               Subscribe to unlock full access to SWAPEX features
             </p>
             <Link to={createPageUrl("Pricing")}>
-              <Button className="bg-[#26C090] hover:bg-[#1FA87C]">
+              <Button className="bg-gray-900 hover:bg-black">
                 View Plans
               </Button>
             </Link>
@@ -1125,7 +1125,7 @@ function SubscriptionManagement({ user }) {
                       <CardTitle className="text-lg">
                         {getPlatformLabel(subscription.platform)}
                       </CardTitle>
-                      <p className="text-sm text-neutral-400 mt-1">
+                      <p className="text-sm text-gray-500 mt-1">
                         {plan?.name || subscription.plan_id}
                       </p>
                     </div>
@@ -1137,12 +1137,12 @@ function SubscriptionManagement({ user }) {
                 <CardContent className="space-y-4">
                   <div className="grid md:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-sm text-neutral-400">Billing Cycle</p>
-                      <p className="font-medium text-white capitalize">{subscription.billing_cycle}</p>
+                      <p className="text-sm text-gray-500">Billing Cycle</p>
+                      <p className="font-medium text-gray-900 capitalize">{subscription.billing_cycle}</p>
                     </div>
                     <div>
-                      <p className="text-sm text-neutral-400">Current Period</p>
-                      <p className="font-medium text-white">
+                      <p className="text-sm text-gray-500">Current Period</p>
+                      <p className="font-medium text-gray-900">
                         {new Date(subscription.current_period_start).toLocaleDateString()} - {new Date(subscription.current_period_end).toLocaleDateString()}
                       </p>
                     </div>
@@ -1157,10 +1157,10 @@ function SubscriptionManagement({ user }) {
 
                   {plan && (
                     <div className="pt-4 border-t">
-                      <p className="text-sm text-neutral-400 mb-2">Plan Features:</p>
+                      <p className="text-sm text-gray-500 mb-2">Plan Features:</p>
                       <ul className="space-y-1">
                         {plan.features?.slice(0, 3).map((feature, idx) => (
-                          <li key={idx} className="text-sm text-neutral-400 flex items-center gap-2">
+                          <li key={idx} className="text-sm text-gray-500 flex items-center gap-2">
                             <span className="text-emerald-500">✓</span>
                             {feature}
                           </li>
@@ -1177,8 +1177,8 @@ function SubscriptionManagement({ user }) {
 
       <Card className="border-none shadow-lg bg-blue-50">
         <CardContent className="p-6">
-          <h3 className="font-semibold text-white mb-2">Need Help?</h3>
-          <p className="text-sm text-neutral-400 mb-4">
+          <h3 className="font-semibold text-gray-900 mb-2">Need Help?</h3>
+          <p className="text-sm text-gray-500 mb-4">
             For billing inquiries or to update payment methods, visit the Manage Subscription page.
           </p>
           <Link to={createPageUrl("ManageSubscription")}>

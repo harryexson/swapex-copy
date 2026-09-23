@@ -143,15 +143,15 @@ export default function FreeTrialPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between py-12 px-4 selection:bg-[#26C090] selection:text-black">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between py-12 px-4 selection:bg-amber-400 selection:text-gray-900">
       <div className="max-w-3xl mx-auto w-full">
         {/* Header */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-3 mb-4">
             <img src={SWAPEX_LOGO_URL} alt={BRAND_NAME} className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 p-2" />
-            <span className="text-2xl font-bold text-white tracking-wide">{BRAND_NAME}</span>
+            <span className="text-2xl font-bold text-gray-900 tracking-wide">{BRAND_NAME}</span>
           </Link>
-          <h1 className="text-3xl font-extrabold text-white">Start Your 14-Day Free Trial</h1>
+          <h1 className="text-3xl font-extrabold text-gray-900">Start Your 14-Day Free Trial</h1>
           <p className="text-slate-400 text-sm mt-1">Full access to verified swaps, marketplace listings, and AI vehicle matchmaking.</p>
         </div>
 
@@ -166,14 +166,14 @@ export default function FreeTrialPage() {
             <div key={item.num} className="flex items-center gap-2">
               <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                 step === item.num 
-                  ? 'bg-[#26C090] text-slate-950 ring-4 ring-[#26C090]/20' 
+                  ? 'bg-gray-900 text-white ring-4 ring-amber-400/20' 
                   : step > item.num 
                   ? 'bg-emerald-500 text-white' 
                   : 'bg-slate-800 text-slate-500'
               }`}>
                 {step > item.num ? <Check className="w-4 h-4" /> : item.num}
               </div>
-              <span className={`text-xs font-semibold hidden sm:inline ${step >= item.num ? 'text-white' : 'text-slate-500'}`}>
+              <span className={`text-xs font-semibold hidden sm:inline ${step >= item.num ? 'text-gray-900' : 'text-slate-500'}`}>
                 {item.label}
               </span>
               {item.num < 4 && <div className="w-6 sm:w-10 h-[2px] bg-slate-800 mx-1" />}
@@ -195,7 +195,7 @@ export default function FreeTrialPage() {
                   className="space-y-6"
                 >
                   <div>
-                    <h2 className="text-xl font-bold text-white mb-2">Choose Your Free Trial Tier</h2>
+                    <h2 className="text-xl font-bold text-gray-900 mb-2">Choose Your Free Trial Tier</h2>
                     <p className="text-xs text-slate-400">Zero charges today. Enjoy full premium privileges for 14 days.</p>
                   </div>
 
@@ -206,22 +206,22 @@ export default function FreeTrialPage() {
                         onClick={() => setSelectedPlan(p.id)}
                         className={`cursor-pointer p-5 rounded-2xl border transition-all relative ${
                           selectedPlan === p.id 
-                            ? 'bg-gradient-to-b from-[#26C090]/10 to-slate-900 border-[#26C090] ring-2 ring-[#26C090]/30' 
+                            ? 'bg-gradient-to-b from-amber-400/10 to-slate-900 border-amber-400 ring-2 ring-amber-400/30' 
                             : 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
                         }`}
                       >
                         {p.popular && (
-                          <Badge className="absolute -top-3 right-4 bg-[#26C090] text-slate-950 text-[10px] font-extrabold">
+                          <Badge className="absolute -top-3 right-4 bg-gray-900 text-white text-[10px] font-extrabold">
                             MOST POPULAR
                           </Badge>
                         )}
-                        <h3 className="font-bold text-white text-base">{p.name}</h3>
-                        <p className="text-lg font-extrabold text-[#26C090] mt-1">{p.price}</p>
+                        <h3 className="font-bold text-gray-900 text-base">{p.name}</h3>
+                        <p className="text-lg font-extrabold text-amber-500 mt-1">{p.price}</p>
                         <p className="text-[11px] text-slate-500 mb-4">{p.subtext}</p>
                         <div className="space-y-2 border-t border-slate-800/80 pt-3">
                           {p.features.map((f, i) => (
                             <div key={i} className="flex items-center gap-2 text-xs text-slate-300">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                               <span>{f}</span>
                             </div>
                           ))}
@@ -241,12 +241,12 @@ export default function FreeTrialPage() {
                           placeholder="you@email.com"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                          className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                         />
                       </div>
                     </div>
 
-                    <Button type="submit" className="w-full bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-6 rounded-xl shadow-lg shadow-[#26C090]/20">
+                    <Button type="submit" className="w-full bg-gray-900 hover:bg-black text-white font-bold py-6 rounded-xl shadow-lg shadow-gray-900/20">
                       Continue to Verification
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
@@ -264,12 +264,12 @@ export default function FreeTrialPage() {
                   className="space-y-6"
                 >
                   <div className="text-center">
-                    <div className="w-14 h-14 bg-[#26C090]/10 text-[#26C090] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[#26C090]/20">
+                    <div className="w-14 h-14 bg-amber-400/10 text-amber-500 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-400/20">
                       <KeyRound className="w-7 h-7" />
                     </div>
-                    <h2 className="text-xl font-bold text-white mb-1">Verify Your Email Address</h2>
+                    <h2 className="text-xl font-bold text-gray-900 mb-1">Verify Your Email Address</h2>
                     <p className="text-xs text-slate-400 max-w-sm mx-auto">
-                      We sent a 6-digit confirmation code to <span className="text-white font-semibold">{formData.email}</span>.
+                      We sent a 6-digit confirmation code to <span className="text-gray-900 font-semibold">{formData.email}</span>.
                     </p>
                   </div>
 
@@ -283,20 +283,20 @@ export default function FreeTrialPage() {
                         placeholder="849201"
                         value={formData.verificationCode}
                         onChange={(e) => setFormData({ ...formData, verificationCode: e.target.value })}
-                        className="bg-slate-950 border-slate-800 text-center tracking-[0.5em] text-2xl font-mono text-[#26C090] py-6 rounded-xl"
+                        className="bg-slate-950 border-slate-800 text-center tracking-[0.5em] text-2xl font-mono text-amber-500 py-6 rounded-xl"
                       />
                       {codeError && <p className="text-xs text-red-400 mt-2 text-center">{codeError}</p>}
                     </div>
 
                     <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-center">
-                      <p className="text-xs text-slate-400">💡 Demo instant bypass code: <span className="font-mono text-[#26C090] font-bold">849201</span></p>
+                      <p className="text-xs text-slate-400">💡 Demo instant bypass code: <span className="font-mono text-amber-500 font-bold">849201</span></p>
                     </div>
 
                     <div className="flex gap-3 pt-2">
                       <Button type="button" variant="outline" onClick={() => setStep(1)} className="border-slate-800 text-slate-400">
                         <ArrowLeft className="w-4 h-4 mr-1" /> Back
                       </Button>
-                      <Button type="submit" className="flex-1 bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
+                      <Button type="submit" className="flex-1 bg-gray-900 hover:bg-black text-white font-bold py-5 rounded-xl">
                         Confirm & Continue
                       </Button>
                     </div>
@@ -314,7 +314,7 @@ export default function FreeTrialPage() {
                   className="space-y-6"
                 >
                   <div>
-                    <h2 className="text-xl font-bold text-white mb-1">Create Your Trader Identity</h2>
+                    <h2 className="text-xl font-bold text-gray-900 mb-1">Create Your Trader Identity</h2>
                     <p className="text-xs text-slate-400">Set your username and secure password to log in anytime.</p>
                   </div>
 
@@ -328,7 +328,7 @@ export default function FreeTrialPage() {
                           placeholder="e.g. apex_trader"
                           value={formData.username}
                           onChange={(e) => setFormData({ ...formData, username: e.target.value.toLowerCase().replace(/\s+/g, '_') })}
-                          className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                          className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                         />
                       </div>
                     </div>
@@ -340,7 +340,7 @@ export default function FreeTrialPage() {
                         placeholder="e.g. Donna Freeman"
                         value={formData.fullName}
                         onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                        className="bg-slate-950 border-slate-800 text-white py-5 rounded-xl mt-1.5"
+                        className="bg-slate-950 border-slate-800 text-gray-900 py-5 rounded-xl mt-1.5"
                       />
                     </div>
 
@@ -355,7 +355,7 @@ export default function FreeTrialPage() {
                             placeholder="••••••••"
                             value={formData.password}
                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                            className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                            className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                           />
                         </div>
                       </div>
@@ -370,7 +370,7 @@ export default function FreeTrialPage() {
                             placeholder="••••••••"
                             value={formData.confirmPassword}
                             onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                            className="bg-slate-950 border-slate-800 pl-10 text-white py-5 rounded-xl"
+                            className="bg-slate-950 border-slate-800 pl-10 text-gray-900 py-5 rounded-xl"
                           />
                         </div>
                       </div>
@@ -380,7 +380,7 @@ export default function FreeTrialPage() {
                       <Button type="button" variant="outline" onClick={() => setStep(2)} className="border-slate-800 text-slate-400">
                         <ArrowLeft className="w-4 h-4 mr-1" /> Back
                       </Button>
-                      <Button type="submit" className="flex-1 bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-bold py-5 rounded-xl">
+                      <Button type="submit" className="flex-1 bg-gray-900 hover:bg-black text-white font-bold py-5 rounded-xl">
                         Continue to Profile Setup
                       </Button>
                     </div>
@@ -398,7 +398,7 @@ export default function FreeTrialPage() {
                   className="space-y-6"
                 >
                   <div>
-                    <h2 className="text-xl font-bold text-white mb-1">Finalize Your Profile & Trading Hub</h2>
+                    <h2 className="text-xl font-bold text-gray-900 mb-1">Finalize Your Profile & Trading Hub</h2>
                     <p className="text-xs text-slate-400">Configure your location so AI matching connects you with nearby traders.</p>
                   </div>
 
@@ -410,7 +410,7 @@ export default function FreeTrialPage() {
                           placeholder="+1 (555) 000-0000"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="bg-slate-950 border-slate-800 text-white py-5 rounded-xl mt-1.5"
+                          className="bg-slate-950 border-slate-800 text-gray-900 py-5 rounded-xl mt-1.5"
                         />
                       </div>
                       <div>
@@ -419,7 +419,7 @@ export default function FreeTrialPage() {
                           placeholder="e.g. Chicago"
                           value={formData.city}
                           onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          className="bg-slate-950 border-slate-800 text-white py-5 rounded-xl mt-1.5"
+                          className="bg-slate-950 border-slate-800 text-gray-900 py-5 rounded-xl mt-1.5"
                         />
                       </div>
                       <div>
@@ -428,7 +428,7 @@ export default function FreeTrialPage() {
                           placeholder="e.g. IL"
                           value={formData.state}
                           onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                          className="bg-slate-950 border-slate-800 text-white py-5 rounded-xl mt-1.5"
+                          className="bg-slate-950 border-slate-800 text-gray-900 py-5 rounded-xl mt-1.5"
                         />
                       </div>
                     </div>
@@ -439,14 +439,14 @@ export default function FreeTrialPage() {
                         placeholder="e.g. Looking to swap my 2024 sports coupe or buy an exotic SUV"
                         value={formData.targetCarGoal}
                         onChange={(e) => setFormData({ ...formData, targetCarGoal: e.target.value })}
-                        className="bg-slate-950 border-slate-800 text-white py-5 rounded-xl mt-1.5"
+                        className="bg-slate-950 border-slate-800 text-gray-900 py-5 rounded-xl mt-1.5"
                       />
                     </div>
 
                     <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-2xl flex items-center gap-3">
-                      <ShieldCheck className="w-8 h-8 text-emerald-400 flex-shrink-0" />
+                      <ShieldCheck className="w-8 h-8 text-emerald-600 flex-shrink-0" />
                       <div>
-                        <p className="text-xs font-bold text-white">14-Day Free Trial Activated</p>
+                        <p className="text-xs font-bold text-gray-900">14-Day Free Trial Activated</p>
                         <p className="text-[11px] text-slate-400">No payment method required to get started today.</p>
                       </div>
                     </div>
@@ -458,7 +458,7 @@ export default function FreeTrialPage() {
                       <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="flex-1 bg-[#26C090] hover:bg-[#1FA87C] text-slate-950 font-extrabold py-6 rounded-xl shadow-lg shadow-[#26C090]/25"
+                        className="flex-1 bg-gray-900 hover:bg-black text-white font-extrabold py-6 rounded-xl shadow-lg shadow-gray-900/25"
                       >
                         {isSubmitting ? "Activating Trial..." : "Complete Setup & Enter Dashboard"}
                         <Zap className="w-4 h-4 ml-2 fill-current" />
@@ -473,7 +473,7 @@ export default function FreeTrialPage() {
 
         {/* Footer info */}
         <p className="text-center text-xs text-slate-500 mt-6">
-          Already have an account? <Link to="/Login" className="text-[#26C090] hover:underline font-semibold">Sign in here</Link>
+          Already have an account? <Link to="/Login" className="text-amber-500 hover:underline font-semibold">Sign in here</Link>
         </p>
       </div>
     </div>
